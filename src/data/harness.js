@@ -31,7 +31,7 @@ export const icons = {
 };
 
 export const harness = {
-  counted: '25 November 2026',
+  counted: '30 November 2026',
 
   stats: [
     { n: '57% → 84%', label: 'of the skills a prompt needs that Claude loads, before and after my router hook, on prompts the rules were never tuned on' },
@@ -42,10 +42,10 @@ export const harness = {
   journey: [
     { icon: icons.type, title: 'I answer in a few words', text: 'In French, often just “go” (run the plan you showed me) or “pousse” (commit and push). The plan, the ticket and my earlier messages are already in the session.' },
     { icon: icons.route, title: 'A router picks the skills', text: 'A hook names the skills that fit the prompt, from rules written in my own words.' },
-    { icon: icons.rules, title: 'The rules load', text: 'One instruction file, capped by a hook, versioned and synced to every machine.' },
+    { icon: icons.rules, title: 'The rules load', text: 'One short instruction file, capped by a hook, versioned and synced to every machine. Detailed rules are scoped to the files they cover.' },
     { icon: icons.brains, title: 'The right model answers', text: 'A router picks Haiku, Sonnet or Opus for each prompt. The local 180B model takes bulk jobs (triage, summaries, first drafts) and work that must stay on the machine.' },
     { icon: icons.shield, title: 'Hooks guard the exits', text: 'A secret in a push, or a new file at the root of my home folder: refused. A “shall I run it?” about something I already asked for: sent back to work once, unless it involves money, a password, publishing, a Piktechs release or a deletion.' },
-    { icon: icons.eye, title: 'Done means observed', text: 'Screenshots at the widths I use, a browser agent acting as a real user, and a SQL query on the database that decides pass or fail.' },
+    { icon: icons.eye, title: 'Done means observed', text: 'Screenshots at the widths I use, a browser agent acting as a real user, a SQL query on the database that decides pass or fail. On a big change, a second agent that never saw my conclusion replays the checks.' },
     { icon: icons.memory, title: 'It becomes memory', text: 'The session is indexed. Next time I say “do you remember”, the answer quotes the old session.' },
   ],
 
@@ -57,7 +57,8 @@ export const harness = {
         'One global file, <b>capped at 120 lines by a hook</b> that counts after every edit.',
         'Each rule says the behavior, its limit and why, so the model can apply it to cases I never listed.',
         'The workspace is a <b>git repository</b>: correct a rule on the laptop, the mini PC knows it at its next session.',
-        'A <b>weekly pass reads my sessions</b> for corrections I repeat and commits new rules to that repository. Its summary opens my next session, and each change is one revert away.',
+        'A <b>weekly pass reads my sessions</b> for corrections I repeat and commits new rules to that repository. Each rule is a <b>bet that a correction will drop</b>, settled 21 days later.',
+        'When a long session is compacted, a hook <b>reads the working rules back in</b> and adds the exact state of the task, extracted without a model.',
         'opencode, a second coding agent, reads <b>the same files</b> and runs the same hooks through a plugin.',
       ],
       incident: 'The weekly learning pass exited with code 0 for three weeks while doing nothing: its login had expired. It now runs as a routine like the others, so a failure reaches my phone.',
@@ -218,6 +219,7 @@ export const harness = {
     { h: 8.5, time: '08:30', what: 'Scan for dead paths left behind by renames' },
     { h: 8.67, time: '08:40', what: 'Compare what runs with the registries, alert on any difference' },
     { hs: [9, 21], time: '09:00, 21:00', what: 'Alert if any backup is older than 26 hours' },
+    { h: 10, time: '1st, 10:00', what: 'Monthly harness review from January 2027: new papers and threads, measurements, safe fixes' },
     { h: 14, time: 'Mon 14:00', what: 'Freshness check on my accounting data, with a reminder if it is stale' },
     { h: 21, time: 'Sun 21:00', what: 'Weekly learning pass over my corrections' },
     { ring: true, time: 'Every 15 min', what: 'Send the replies I approved, nothing else (the dotted ring)' },
@@ -255,6 +257,7 @@ export const harness = {
 
   lessons: [
     { title: 'Name things for what they do.', text: 'Renaming later touches paths, docs, links and backups, so I plan a rename like a migration, and a scan every morning catches the dead paths it leaves.' },
+    { title: 'A rule written down is not a rule that holds.', text: '22 of the 29 repeat corrections I counted came after a rule already existed. Each new rule now carries a prediction, and one that changes nothing is proposed for removal.' },
     { title: 'Ask who feeds each registry, and when.', text: 'Once a quarter, one layer at a time. Asking it found my dead backup.' },
   ],
 };

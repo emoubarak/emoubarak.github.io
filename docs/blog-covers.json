@@ -63,6 +63,10 @@
     "the-question-at-the-end": {
       "scene": "A smartphone lying on a desk, its screen showing a chat: a grey speech bubble on the left and a light blue speech bubble on the right whose last element is a large orange question mark. A friendly hand holds a pair of scissors next to the screen, about to snip the question mark off the blue bubble. Beside the phone, a small neat stack of three blue speech bubbles, each with a small orange check mark. Abstract lines inside bubbles, no letters.",
       "alt": "A phone on a desk showing a speech bubble that ends in a large orange question mark, a hand holding scissors about to cut the question mark off, and a small stack of approved bubbles with check marks beside it."
+    },
+    "seven-papers-one-harness": {
+      "scene": "A tidy desk seen from slightly above. On the left, a neat stack of seven research papers with abstract grey lines, the top one open and held flat. In the centre a laptop whose screen shows a short checklist of five abstract lines, three of them with orange check marks and one crossed out. To the right, a smaller second monitor shows a large magnifying glass hovering over the same checklist, as if a second reviewer is checking it. A mug and a pencil. No people.",
+      "alt": "A desk with a stack of seven research papers, one of them open beside a laptop whose screen shows a short checklist; a second, smaller screen beside it shows a magnifying glass over the same checklist."
     }
   }
 }
