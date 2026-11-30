@@ -7,7 +7,7 @@ cover: "/blog/seven-papers-one-harness.webp"
 coverAlt: "A desk with a stack of seven research papers, one of them open beside a laptop whose screen shows a short checklist; a second, smaller screen beside it shows a magnifying glass over the same checklist."
 tldr:
   - "Seven recent arXiv papers on agent harnesses, read against my own setup: five changed something, one only confirmed what I had, and I declined the advice of the last one on purpose."
-  - "Changes: a shorter instruction file (26% fewer bytes loaded at startup), a hook that reloads my working rules after a compaction, a reviewer agent that never sees my conclusion, and a prediction attached to every new rule."
+  - "Changes: lighter instructions at startup (26% fewer bytes), a hook that reloads my working rules after a compaction, a reviewer agent that never sees my conclusion, and a prediction attached to every new rule."
   - "My own data mattered as much as the papers: 22 of the 29 repeat corrections I counted came after a rule already existed. Writing more rules was the wrong lever."
 ---
 
@@ -21,7 +21,7 @@ So on 29 November I had Claude read the recent papers on harness engineering, th
 
 My global instruction file held rules for everything: how to word a public text, how to file away a downloaded installer, how to handle scraped data. A hook already caps it at 120 lines. The audit moved the rules that only matter in one kind of work to rule files scoped to matching paths, or into the skill that does that work, and left a one-line pointer in the main file.
 
-Measured today, the files loaded at the start of every session went from 21,118 bytes to 15,686, about 26% less. Every rule still exists; a table maps each old line to its new place.
+Measured today, the instruction files loaded at the start of every session went from 21,118 bytes to 15,686, about 26% less. The global file itself shrank less; most of the gain comes from rule files that now load only when they apply. Every rule still exists; a table maps each old line to its new place.
 
 ## Rules that survive compaction
 
@@ -38,7 +38,7 @@ A hook now runs after each compaction. It reads a short list of working rules ba
 
 [Rethinking Verification in Agent Harnesses](https://arxiv.org/abs/2610.34577) (Zhang et al.) compared 17 ways to check an agent's work, across seven coding models. Independent review by a critic gave the best trade: +5.9 to +9.5 points on Terminal-Bench for 1.13 to 1.25 times the baseline cost. Gates that force the agent itself to check before it stops gained more in some cases, at a much higher cost.
 
-My rules already asked for an independent review on Opus before calling a big change done, and each session wrote its own brief for it. Now the reviewer is an agent with a fixed definition. It gets my original request word for word and the diff, never the author's verdict. It can read and run things, and it cannot edit. Its instructions tell it to replay: run the tests, take the screenshots, redo my scenario.
+My rules already asked for an independent review on Opus before calling a big change done, and each session wrote its own brief for it. Now the reviewer is an agent with a fixed definition. It gets my original request word for word and the diff, never the author's verdict. It can read and run things, and it has no editing tools. Its instructions tell it to replay: run the tests, take the screenshots, redo my scenario.
 
 Its first job was the audit itself. One change loosened a hook that sends Claude back to work when it asks "shall I run it?" about something I already asked for. Messages like "is there a way to…" are ideas, and the hook should leave them alone. Claude replayed the new version on 4,594 of my real messages: 115 went from triggering the hook to silent. The reviewer read those 115 and found eight that were real orders ("and reorganize", "then start by generating"). The fix keeps those phrasings active. Nothing in the replay had flagged them.
 
@@ -46,7 +46,7 @@ Its first job was the audit itself. One change loosened a hook that sends Claude
 
 [Agentic Harness Engineering](https://arxiv.org/abs/2604.25850) (Lin et al.) lets an agent edit its own harness in a loop, with one constraint that interested me most: every edit comes with a prediction, checked against the next round's results. Ten rounds took Terminal-Bench 2 from 69.7% to 77.0%. The ablations put the gain in tools, middleware and memory, not in the system prompt.
 
-I measured my own loop before changing it. Over eight weeks I had made 390 corrections. Among the lessons that came back at least twice, 22 of the 29 repeats happened after a rule already existed, and 14 of the 16 lessons that had a rule saw the correction come back, after eight days in the median. None of those rules came from the weekly pass that reads my corrections: nine were written in the session that received the correction, three in a pass I started by hand.
+I measured my own loop before changing it. Over eight weeks I had made 237 corrections. I grouped the ones that blamed the same precise thing into lessons: among the repeats of those lessons, 22 of 29 happened after a rule already existed, and 14 of the 16 lessons that had a rule saw the correction come back, after eight days in the median. Of the twelve rules written after a lesson first appeared, none came from the weekly pass alone: nine were written in the session that received the correction, three in a pass I started by hand.
 
 Running the pass more often would have bought almost nothing. So the pass stays weekly, and every rule it writes now carries a bet: a pattern for the correction it targets, which should become rarer. After 21 days the pass counts again. A rule that changed nothing gets proposed for removal, since keeping a rule that does nothing still costs context.
 

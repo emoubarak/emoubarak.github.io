@@ -52,7 +52,7 @@ export const harness = {
   districts: [
     {
       id: 'rules', name: 'Rules', title: 'Instruction files', tag: 'capped by a hook', icon: icons.rules, layout: 'flip',
-      what: 'Every correction I make more than once ends up written down, in the narrowest place that works: a global file, a project file, a skill or a hook.',
+      what: 'A correction I make more than once gets written down, in the narrowest place that works: a global file, a project file, a skill or a hook.',
       points: [
         'One global file, <b>capped at 120 lines by a hook</b> that counts after every edit.',
         'Each rule says the behavior, its limit and why, so the model can apply it to cases I never listed.',
@@ -258,6 +258,7 @@ export const harness = {
   lessons: [
     { title: 'Name things for what they do.', text: 'Renaming later touches paths, docs, links and backups, so I plan a rename like a migration, and a scan every morning catches the dead paths it leaves.' },
     { title: 'A rule written down is not a rule that holds.', text: '22 of the 29 repeat corrections I counted came after a rule already existed. Each new rule now carries a prediction, and one that changes nothing is proposed for removal.' },
+    { title: 'Measure a loop before you speed it up.', text: 'Running my weekly learning pass every day would have prevented at most one repeat correction in eight weeks. It stayed weekly.' },
     { title: 'Ask who feeds each registry, and when.', text: 'Once a quarter, one layer at a time. Asking it found my dead backup.' },
   ],
 };
