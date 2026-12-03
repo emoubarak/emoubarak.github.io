@@ -24,7 +24,7 @@ export const identity = {
   // no public city since 2026-11-26: the site shows the country only.
   // Kept as a key because the knowledge base reads it; past places (IMT Nord Europe, ALTAO, Worldline) stay on their entries.
   city: null,
-  location: { en: 'France · Remote across Europe', fr: 'France · télétravail partout en Europe' },
+  location: { en: 'France · Remote worldwide, open to hybrid', fr: 'France · télétravail (monde entier), hybride possible' },
   email: 'elmahdi@moubarak.dev',
   website: 'https://moubarak.dev/',
   linkedin: 'https://linkedin.com/in/el-mahdi-moubarak',
@@ -32,11 +32,11 @@ export const identity = {
   calendly: 'https://calendly.com/moubarakelmahdipro/',
   languages: { en: 'French (native) · English (C1, TOEIC) · Spanish (professional)', fr: 'Français (natif) · Anglais (C1, TOEIC) · Espagnol (professionnel)' },
   // first production work in 2019 (Worldline internship); internships and work alongside the 2022 degree included.
-  // Public copy says "since 2019", never a year count a reader would recompute from the degree date.
+  // Public copy gives each role its dates (no "since 2019" since 2026-12-03), never a year count a reader would recompute from the degree date.
   experienceSince: 2019,
   domains: { en: 'healthcare, fintech and cybersecurity', fr: 'santé, fintech et cybersécurité' },
   rates: { maltDaily: '550 €/day', upworkHourly: '$55/hr' },
-  availability: { en: 'more than 30 h/week · remote; on-site only for a planned, grouped trip (mainland France, Belgium)', fr: 'plus de 30 h/semaine · télétravail ; présentiel seulement sur un déplacement groupé et planifié (France métropolitaine, Belgique)' },
+  availability: { en: 'more than 30 h/week · remote worldwide; hybrid and other arrangements open to discussion', fr: 'plus de 30 h/semaine · télétravail dans le monde entier ; hybride et autres formules à discuter' },
   clientSectors: { en: 'IT & digital services · software publishers · healthcare providers · banking & financial services', fr: 'services numériques et IT · édition de logiciels · fournisseurs de soins de santé · banques et services financiers' },
   entryOffer: { en: 'a paid audit or a 5-10 day proof of concept with one measurable deliverable', fr: 'un audit payant ou une preuve de concept de 5 à 10 jours, avec un livrable mesurable' },
 };
@@ -213,7 +213,7 @@ export const experiences = [
     location: "Paris (Hybrid)",
     summary: "AI training for the teams of DRIVECO, an electric-vehicle charging operator.",
     achievements: [
-      "Designed and delivered **two AI training sessions**, in French and English, including the ChatGPT workshop \"Make AI work for you\", with exercises built on the company's own processes and its OpenAI tools.",
+      "Designed and delivered **two AI training sessions**, in French and English, including the ChatGPT workshop \"Make AI work for you\", with ten hands-on exercises (sales, HR, finance, supply chain, support) on ChatGPT connectors (Notion, Outlook, SharePoint, Slack) and custom GPTs.",
     ],
     links: [
       { label: "Public testimonial on LinkedIn", href: "https://www.linkedin.com/posts/el-mahdi-moubarak_merci-%C3%A0-toute-l%C3%A9quipe-driveco-de-mavoir-share-7480266785208926210-AIX7/" },
