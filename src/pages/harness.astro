@@ -228,7 +228,7 @@ const benchMax = 10;
       <div class="grid lg:grid-cols-12 gap-x-16 gap-y-10 items-start">
         <div class="lg:col-span-5">
           <p class="t-eyebrow mb-4">Local inference</p>
-          <h2 class="t-h2">A smaller model, twice as fast</h2>
+          <h2 class="t-h2">A smaller model, faster on every test</h2>
           <p class="text-2 text-[1.1rem] leading-relaxed mt-5">{localModel.intro}</p>
           <p class="text-2 leading-relaxed mt-4">{localModel.week}</p>
           <aside class="incident">
@@ -240,12 +240,12 @@ const benchMax = 10;
           <div class="duel" role="table" aria-label="The 180B and the 35B on the same tests, same GPU">
             <div class="duel__head" role="row">
               <span role="columnheader">Same card, same tests</span>
-              <span role="columnheader">180B, until 4 Dec</span>
-              <span role="columnheader">35B, since</span>
+              <span role="columnheader">180B, run of 2 Dec</span>
+              <span role="columnheader">35B, run of 6 Dec</span>
             </div>
             {localModel.rows.map((r, i) => (
               <div class="duel__row" role="row" data-reveal style={`--i:${i}`}>
-                <span role="cell" class="duel__what">{r.what}<span class="t-meta"> {r.lower ? 'shorter is better' : r.unit === '/40' ? '' : 'higher is better'}</span></span>
+                <span role="cell" class="duel__what">{r.what}<span class="t-meta"> {r.note ?? (r.lower ? 'shorter is better' : 'higher is better')}</span></span>
                 <span role="cell" class="duel__v" data-l="180B">
                   <span class="bench__bar"><span style={`width:${(r.old / r.max) * 100}%`}></span></span>
                   <b>{r.old.toLocaleString('en-US')}</b><small>{r.unit}</small>

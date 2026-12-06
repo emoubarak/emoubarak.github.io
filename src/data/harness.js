@@ -35,7 +35,7 @@ export const harness = {
 
   stats: [
     { n: '57% → 84%', label: 'of the skills a prompt needs that Claude loads, before and after my router hook (November), on prompts the rules were never tuned on' },
-    { n: '96 → 191 tok/s', label: 'writing speed of my everyday local model on one 20 GB consumer GPU, after I replaced the 180B with a 35B that scores as well on my agent exam' },
+    { n: '111 → 191 tok/s', label: 'writing speed of my everyday local model on one 20 GB consumer GPU, after I replaced a 180B with a 35B that scores as well on my agent exam' },
     { n: '2 of 4', label: 'candidate vision models obeyed a prompt injection printed on a business card; the scanner uses one that resisted' },
   ],
 
@@ -90,7 +90,7 @@ export const harness = {
       id: 'brains', name: 'Brains', title: 'Models', tag: 'local and Claude', icon: icons.brains, layout: 'flip',
       what: 'Claude models answer from the cloud on my subscription. The local models run on an RTX 3080 20 GB plugged into the mini PC over OCuLink, and every local tool asks for the same model name.',
       points: [
-        '<b>A 35B model with 3B active per token</b> answers by default, entirely on the GPU, and reads images. The 180B loads only for jobs past 128k tokens of context, and leaves after five idle minutes.',
+        '<b>A 35B model with 3B active per token</b> answers by default and reads images. It holds about 18 GB of RAM where the 180B held 40. The 180B loads only for jobs past 128k tokens of context, and leaves after five idle minutes.',
         '<b>A small arbiter service</b> decides what sits on the GPU. A video render or a face swap reserves the card or the RAM first; the model steps aside and comes back when the job ends.',
         'A model or engine reaches production only after <b>A/B/A/B runs against the current one</b>, on the same prompts, with the bar written down before the results.',
         'Confidential tasks run on a separate browser-agent instance that <b>plans with the local model only</b>; the browser agent’s step decisions still go to its remote model.',
@@ -189,7 +189,7 @@ export const harness = {
       { name: 'video', icon: icons.video, text: 'A video studio: script, voice, music, footage, editing and render, with live price checks and a hard spending cap. Pilots before any batch.' },
       { name: 'cles-api', icon: icons.key, text: 'One capped API key per project, and a table of who spends what. Scheduled jobs use the subscription or the local model first.' },
     ],
-    shot: { src: '/harness/claude-setup.webp', w: 2880, h: 1800, alt: 'Harness app of the hub: what Claude Code has in every project (skills, hooks, plugins, MCP servers, connectors, agents, rules), each skill with a one-line summary and the number of sessions that used it. Project names are placeholders.' },
+    shot: { src: '/harness/claude-setup.webp', w: 2880, h: 1800, alt: 'Harness app of the hub: what Claude Code has in every project (skills, hooks, plugins, MCP servers, connectors, agents, rules), each skill with a one-line summary and the number of sessions that used it. Some project names are placeholders.' },
     shotCaption: 'The Harness app reads the setup of the machine at each load: skills grouped by use, sorted by the sessions that loaded them.',
     note: 'Borrowed skills (Anthropic, Emil Kowalski, Hardik Pandya\'s stop-slop and others) are credited in their folders and left off this list.',
   },
@@ -215,7 +215,7 @@ export const harness = {
     { when: 'After every reply', before: 'Replies kept ending with “shall I run it?” for things I had already asked for.', after: 'Sends the model back to work, once, unless the question is about money, a password, publishing, a Piktechs release or a deletion. The model can also keep its question by naming the reason.' },
     { when: 'Before writing a file', before: 'Sessions kept dropping reports, scripts and screenshots at the root of my home folder.', after: 'Refuses any new file there and says where it belongs: the project, or a scratch folder emptied after 30 days.' },
     { when: 'After editing the rules', before: 'The instruction file kept growing, and long files get skimmed by models too.', after: 'Counts the lines and refuses the edit that goes past the cap. A new rule has to replace an old one or move to a project.' },
-    { when: 'When I submit a prompt', before: 'Claude often skipped skills a request needed, and I don\'t remember all their names either.', after: 'Names the matching skills from rules written in my own words, then a small decision model drops the weak matches: precision 65% → 73% on 192 prompts it never saw, in under half a second.' },
+    { when: 'When I submit a prompt', before: 'Claude often skipped skills a request needed, and I don\'t remember all their names either.', after: 'Names the matching skills from rules written in my own words, then a small decision model drops the weak matches: precision 65% → 73% on 192 prompts it never saw, recall almost unchanged (73% → 71%), in under half a second.' },
     { when: 'Before creating a timer', before: 'Sessions scheduled jobs with hand-written cron lines that no page showed and no alert covered.', after: 'Refuses the cron line and asks for a job in Routines, my scheduler app, which keeps its history and sends a failure alert.' },
   ],
 
@@ -232,17 +232,17 @@ export const harness = {
   ],
 
   localModel: {
-    intro: 'Until December the local model was a 180B. I tested a new 35B (3B active per token) against it on my own exam and speed tests, and it took over on 4 December. It fits entirely on the 20 GB card, so the RAM it used to hold is free for renders.',
+    intro: 'Until December the local model was a 180B. I tested a new 35B (3B active per token) against it on my own exam and speed tests, and it took over on 4 December. It is faster on every speed test and needs about 18 GB of RAM instead of 40, which leaves room for a video render beside it.',
     rows: [
-      { what: 'Web-agent exam', unit: '/40', old: 36.5, now: 38, max: 40 },
-      { what: 'Writing prose', unit: 'tok/s', old: 96, now: 191, max: 200 },
-      { what: 'Writing code', unit: 'tok/s', old: 156, now: 229, max: 240 },
-      { what: 'Reading a long prompt', unit: 'tok/s', old: 2113, now: 4591, max: 4800 },
-      { what: 'Agent session', unit: 's', old: 24.8, now: 11.6, max: 26, lower: true },
+      { what: 'Web-agent exam', unit: '/40', old: 36.5, now: 38, max: 40, note: 'a tie: runs vary by 4 points' },
+      { what: 'Writing prose', unit: 'tok/s', old: 111, now: 191, max: 200 },
+      { what: 'Writing code', unit: 'tok/s', old: 157, now: 229, max: 240 },
+      { what: 'Reading a long prompt', unit: 'tok/s', old: 2403, now: 4591, max: 4800 },
+      { what: 'Agent session', unit: 's', old: 19.0, now: 11.6, max: 20, lower: true },
     ],
     week: 'The next day I ran about twenty challengers against production, A/B/A/B on the same prompts: community fine-tunes, other engines, other speculative decoders. Three changes went in: a merged adapter that ended stray Chinese characters in French answers (20 in 200 to none), a shallower draft depth (prose 9% faster, same output) and an engine update (same output, long prompts read 3% faster). An engine advertising 526 tok/s was six times slower on the agent test: its figure measured text copied word for word.',
     incident: 'Two variants that give identical greedy answers scored 34 and 38 on the exam. Four points is noise, so the exam can no longer separate challengers between 30 and 38. The bar I had written before the results still applied: the closest challenger fell five points short and stayed out.',
-    shot: { src: '/harness/local-bench.webp', w: 1960, h: 1704, alt: 'Benchmarks window of the Local inference page, Ranking tab: the 35B model and the 180B side by side, with exam scores, writing and reading speeds, and agent session time.' },
+    shot: { src: '/harness/local-bench.webp', w: 1960, h: 1704, alt: 'Benchmarks window of the Local inference page, Ranking tab: the 35B model and the 180B side by side, with exam scores, writing and reading speeds, and agent session time (the 180B row shows its latest run, slower than the 2 December run in the table).' },
   },
 
   bench: {
