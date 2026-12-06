@@ -69,8 +69,8 @@ def cards():
         "sub": "The setup I built to let AI agents work on my own machines, and the checks that tell me when a task is done.",
         "foot": "El Mahdi Moubarak",
         "images": [
-            {"src": f"{p}/harness/browser-profiles.webp", "w": 450, "x": 690, "y": 60, "r": -5},
-            {"src": f"{p}/harness/routines-schedule.webp", "w": 450, "x": 720, "y": 300, "r": 3},
+            {"src": f"{p}/harness/local-inference.webp", "w": 400, "x": 700, "y": 60, "r": -5},
+            {"src": f"{p}/harness/overview.webp", "w": 450, "x": 720, "y": 300, "r": 3},
         ],
     }
     yield "blog", {

@@ -7,7 +7,7 @@ import { harness } from '../data/harness.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const img = (p: string) => `${base}${p}`;
-const { counted, stats, journey, districts, agents, skills, sourcing, hooks, clock, bench, openSource, workshop, lessons } = harness;
+const { counted, stats, journey, districts, agents, skills, sourcing, hooks, clock, localModel, bench, openSource, workshop, lessons } = harness;
 
 // map of the hero: a 3 × 3 city, one block per district, roads between them
 const B = { w: 156, h: 132, gx: 36, gy: 34, x0: 14, y0: 14 };
@@ -43,8 +43,8 @@ const benchMax = 10;
 
 <Layout
   title="The harness - El Mahdi Moubarak"
-  description="How one person runs AI agents on a handful of machines: skills, hooks, routines, browser agents, memory and a local 180B model, with what each part checks and what broke."
-  ogImage="/og/harness.png?v=2"
+  description="How one person runs AI agents on a handful of machines: skills, hooks, routines, browser agents, memory and local models on one GPU, with what each part checks and what broke."
+  ogImage="/og/harness.png?v=3"
 >
   <PageHero eyebrow="Behind the work">
     <h1 class="t-page">
@@ -223,6 +223,47 @@ const benchMax = 10;
       </div>
     </section>
 
+    <!-- Local model swap -->
+    <section id="local-model" class="section wrap">
+      <div class="grid lg:grid-cols-12 gap-x-16 gap-y-10 items-start">
+        <div class="lg:col-span-5">
+          <p class="t-eyebrow mb-4">Local inference</p>
+          <h2 class="t-h2">A smaller model, twice as fast</h2>
+          <p class="text-2 text-[1.1rem] leading-relaxed mt-5">{localModel.intro}</p>
+          <p class="text-2 leading-relaxed mt-4">{localModel.week}</p>
+          <aside class="incident">
+            <p class="incident__head">Measurement report</p>
+            <p>{localModel.incident}</p>
+          </aside>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="duel" role="table" aria-label="The 180B and the 35B on the same tests, same GPU">
+            <div class="duel__head" role="row">
+              <span role="columnheader">Same card, same tests</span>
+              <span role="columnheader">180B, until 4 Dec</span>
+              <span role="columnheader">35B, since</span>
+            </div>
+            {localModel.rows.map((r, i) => (
+              <div class="duel__row" role="row" data-reveal style={`--i:${i}`}>
+                <span role="cell" class="duel__what">{r.what}<span class="t-meta"> {r.lower ? 'shorter is better' : r.unit === '/40' ? '' : 'higher is better'}</span></span>
+                <span role="cell" class="duel__v" data-l="180B">
+                  <span class="bench__bar"><span style={`width:${(r.old / r.max) * 100}%`}></span></span>
+                  <b>{r.old.toLocaleString('en-US')}</b><small>{r.unit}</small>
+                </span>
+                <span role="cell" class="duel__v is-now" data-l="35B">
+                  <span class="bench__bar"><span style={`width:${(r.now / r.max) * 100}%`}></span></span>
+                  <b>{r.now.toLocaleString('en-US')}</b><small>{r.unit}</small>
+                </span>
+              </div>
+            ))}
+          </div>
+          <a href={img(localModel.shot.src)} class="shot mt-6" target="_blank" rel="noopener">
+            <img src={img(localModel.shot.src)} alt={localModel.shot.alt} width={localModel.shot.w} height={localModel.shot.h} loading="lazy" decoding="async" />
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Agents -->
     <section id="agents" class="section wrap">
       <div class="grid lg:grid-cols-12 gap-x-16 gap-y-6 items-end">
@@ -271,6 +312,12 @@ const benchMax = 10;
         ))}
       </div>
       {skills.note && <p class="t-meta mt-6">{skills.note}</p>}
+      <figure class="mt-10">
+        <a href={img(skills.shot.src)} class="shot" target="_blank" rel="noopener">
+          <img src={img(skills.shot.src)} alt={skills.shot.alt} width={skills.shot.w} height={skills.shot.h} loading="lazy" decoding="async" />
+        </a>
+        <figcaption class="t-meta mt-4">{skills.shotCaption}</figcaption>
+      </figure>
     </section>
 
     <!-- Sourcing -->
@@ -593,6 +640,24 @@ const benchMax = 10;
   .hook__after { border-top: 1px solid var(--line); padding-top: 0.85rem; }
 
   /* ── bench ── */
+  .duel { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .duel__head, .duel__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.1fr); gap: 1rem; align-items: center; padding: 0.9rem 1.2rem; }
+  .duel__head { background: var(--bg-2); font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+  .duel__row { border-top: 1px solid var(--line); }
+  .duel__what { font-size: 0.95rem; line-height: 1.35; display: flex; flex-direction: column; }
+  .duel__what .t-meta { font-size: 0.75rem; }
+  .duel__v { display: flex; align-items: center; gap: 0.6rem; }
+  .duel__v b { font-family: var(--font-mono); font-size: 0.9rem; min-width: 3.2rem; text-align: right; }
+  .duel__v small { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); width: 2.6rem; }
+  .duel__v.is-now .bench__bar span { background: var(--orange); }
+  @media (max-width: 640px) {
+    .duel__head { display: none; }
+    .duel__row { grid-template-columns: 1fr; gap: 0.5rem; }
+    .duel__v::before { width: 2.6rem; }
+    .duel__what { grid-column: 1 / -1; }
+    .duel__v small { width: auto; }
+    .duel__v::before { content: attr(data-l); font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+  }
   .bench { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
   .bench__head, .bench__row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.2fr) 5.5rem; gap: 1rem; align-items: center; padding: 0.95rem 1.2rem; }
   .bench__head { background: var(--bg-2); font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }

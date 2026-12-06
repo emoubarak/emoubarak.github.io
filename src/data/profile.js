@@ -183,7 +183,7 @@ export const experiences = [
     achievements: [
       "**AI browser automation with jev:** my own task runner drives dedicated browsers from the terminal to enter, extract and update data in back-offices that have no API, hands over to me for logins, captchas and 2FA, and logs every step with a screenshot and its cost.",
       "**Client acquisition for Vyrion** (a consultancy for companies setting up in China): site redesign, ads, automated social-media content and the strategy around them (SEO, AI search, lead magnets); ==about ten clients signed since==.",
-      "**My own agent harness:** hooks that turn repeated corrections into enforced checks, scheduled routines that alert me when they fail, and a 180B mixture-of-experts model running locally on an RTX 3080 20 GB, with public benchmarks.",
+      "**My own agent harness:** hooks that turn repeated corrections into enforced checks, scheduled routines that alert me when they fail, and local models on an RTX 3080 20 GB, each benchmarked before it reaches production: a 35B mixture-of-experts for daily work, a 180B for long contexts.",
     ],
     stack: ["TypeScript", "Python", "Next.js", "Node.js", "Supabase", "Docker", "OpenAI, Claude, Gemini APIs", "MCP", "Browser Use", "Claude Code"],
     // the two articles already linked from "How I work with AI" on /cv are not repeated here

@@ -31,11 +31,11 @@ export const icons = {
 };
 
 export const harness = {
-  counted: '30 November 2026',
+  counted: '6 December 2026',
 
   stats: [
-    { n: '57% → 84%', label: 'of the skills a prompt needs that Claude loads, before and after my router hook, on prompts the rules were never tuned on' },
-    { n: '≈2,000 tok/s', label: 'reading speed of a 180B model on one 20 GB consumer GPU, in public benchmarks with the scripts to rerun them' },
+    { n: '57% → 84%', label: 'of the skills a prompt needs that Claude loads, before and after my router hook (November), on prompts the rules were never tuned on' },
+    { n: '96 → 191 tok/s', label: 'writing speed of my everyday local model on one 20 GB consumer GPU, after I replaced the 180B with a 35B that scores as well on my agent exam' },
     { n: '2 of 4', label: 'candidate vision models obeyed a prompt injection printed on a business card; the scanner uses one that resisted' },
   ],
 
@@ -43,7 +43,7 @@ export const harness = {
     { icon: icons.type, title: 'I answer in a few words', text: 'In French, often just “go” (run the plan you showed me) or “pousse” (commit and push). The plan, the ticket and my earlier messages are already in the session.' },
     { icon: icons.route, title: 'A router picks the skills', text: 'A hook names the skills that fit the prompt, from rules written in my own words.' },
     { icon: icons.rules, title: 'The rules load', text: 'One short instruction file, capped by a hook, versioned and synced to every machine. Detailed rules are scoped to the files they cover.' },
-    { icon: icons.brains, title: 'The right model answers', text: 'A router picks Haiku, Sonnet or Opus for each prompt. The local 180B model takes bulk jobs (triage, summaries, first drafts) and work that must stay on the machine.' },
+    { icon: icons.brains, title: 'The right model answers', text: 'A router picks Haiku, Sonnet or Opus for each prompt. The local model takes bulk jobs (triage, summaries, first drafts, form filling) and work that must stay on the machine.' },
     { icon: icons.shield, title: 'Hooks guard the exits', text: 'A secret in a push, or a new file at the root of my home folder: refused. A “shall I run it?” about something I already asked for: sent back to work once, unless it involves money, a password, publishing, a Piktechs release or a deletion.' },
     { icon: icons.eye, title: 'Done means observed', text: 'Screenshots at the widths I use, a browser agent acting as a real user, a SQL query on the database that decides pass or fail. On a big change, a second agent that never saw my conclusion replays the checks.' },
     { icon: icons.memory, title: 'It becomes memory', text: 'The session is indexed. Next time I say “do you remember”, the answer quotes the old session.' },
@@ -59,6 +59,7 @@ export const harness = {
         'The workspace is a <b>git repository</b>: correct a rule on the laptop, the mini PC knows it at its next session.',
         'A <b>weekly pass reads my sessions</b> for corrections I repeat and commits new rules to that repository. Each rule is a <b>bet that a correction will drop</b>, settled 21 days later.',
         'When a long session is compacted, a hook <b>reads the working rules back in</b> and adds the exact state of the task, extracted without a model.',
+        'A <b>packaged copy</b> (the method, six hooks, the reviewer agent, and an installer that never overwrites an existing config) now runs on a friend\'s machine.',
         'opencode, a second coding agent, reads <b>the same files</b> and runs the same hooks through a plugin.',
       ],
       incident: 'The weekly learning pass exited with code 0 for three weeks while doing nothing: its login had expired. It now runs as a routine like the others, so a failure reaches my phone.',
@@ -79,6 +80,7 @@ export const harness = {
       what: 'Every Claude Code session of my two main machines is collected and indexed by meaning, with project notes, rules and docs.',
       points: [
         '“Do you remember”, “where were we”, “like last time”: <b>the model searches before it answers</b>.',
+        'Since December, <b>every prompt is matched against my saved notes</b>, and a close one is added to the context unasked. Before a web search, the studies I already wrote on the subject come first.',
         'Before writing a new memory note, it checks that the note does not exist already.',
         'About <b>one message in twenty</b> I type corrects the model; those corrections feed the weekly pass.',
       ],
@@ -86,22 +88,24 @@ export const harness = {
     },
     {
       id: 'brains', name: 'Brains', title: 'Models', tag: 'local and Claude', icon: icons.brains, layout: 'flip',
-      what: 'Claude models answer from the cloud on my subscription. The local model runs on a GPU plugged into the mini PC over OCuLink.',
+      what: 'Claude models answer from the cloud on my subscription. The local models run on an RTX 3080 20 GB plugged into the mini PC over OCuLink, and every local tool asks for the same model name.',
       points: [
-        'Every local tool asks for the same model name, and <b>a small arbiter service</b> picks which model answers: the 180B by default, a 27B when memory runs short.',
-        'A video render <b>reserves RAM before it starts</b>: the arbiter switches to the 27B, and the RAM comes back when the render ends.',
+        '<b>A 35B model with 3B active per token</b> answers by default, entirely on the GPU, and reads images. The 180B loads only for jobs past 128k tokens of context, and leaves after five idle minutes.',
+        '<b>A small arbiter service</b> decides what sits on the GPU. A video render or a face swap reserves the card or the RAM first; the model steps aside and comes back when the job ends.',
+        'A model or engine reaches production only after <b>A/B/A/B runs against the current one</b>, on the same prompts, with the bar written down before the results.',
         'Confidential tasks run on a separate browser-agent instance that <b>plans with the local model only</b>; the browser agent’s step decisions still go to its remote model.',
       ],
-      visual: { kind: 'image', src: '/harness/services.webp', w: 2200, h: 1760, alt: 'Services page of the mini PC: RTX 3080 eGPU and RAM gauges, the RTX arbiter with its default target, and the local models that can be loaded on the GPU or the integrated graphics.' },
+      visual: { kind: 'image', src: '/harness/local-inference.webp', w: 2000, h: 1520, alt: 'Local inference page: the 35B model loaded by the arbiter on the RTX 3080, an embedding model on the integrated Radeon, two speech-to-text services on the processor, and the installed models grouped by use.' },
     },
     {
-      id: 'desk', name: 'Front desk', title: 'The dashboard', tag: 'one dashboard', icon: icons.desk, layout: 'wide',
-      what: 'Where my day starts: every open issue in my GitHub account and the organizations I work in, red CI, today\'s calendar, web terminals into running sessions, unpushed commits, and how much of my Claude plan is left this week.',
+      id: 'desk', name: 'Front desk', title: 'The hub', tag: 'one window', icon: icons.desk, layout: 'wide',
+      what: 'Every app of the setup sits in one window, on the PC and on the phone: the dashboard, routines, browser agents, inventory, local inference, and an overview page that opens on one question, “does anything need me?”',
       points: [
-        '<b>Only I move a ticket to “ready”</b>. Agents may create tickets, never promote them.',
+        'The overview lists <b>only what waits for a gesture</b>: a session asking a question, a service down, a failed routine or CI run, a stale backup. A session that just finished its turn is idle, not waiting.',
+        'The dashboard holds every open issue, red CI, the calendar and web terminals into running sessions. <b>Only I move a ticket to “ready”</b>. Agents may create tickets, never promote them.',
         'The local model <b>proposes closures and never closes</b> a ticket itself. A second agent argues for keeping each one open: it blocked an untouched bug the local model had rated “done, confidence 95”.',
       ],
-      visual: { kind: 'image', src: '/harness/dashboard.webp', w: 2880, h: 1800, alt: 'Dashboard in dark mode: repositories grouped by account, a "My day" panel with one issue in progress and seven pull requests with failing CI, and today\'s calendar. Project names and event titles are placeholders.' },
+      visual: { kind: 'image', src: '/harness/overview.webp', w: 2880, h: 1800, alt: 'The hub: one icon per app in the side bar, and the Overview page saying all calm, the sessions and routines working now, and every place grouped as business, tools and agents. Some session and project names are placeholders.' },
     },
     {
       id: 'clock', name: 'Clock', title: 'Scheduled jobs', tag: 'scheduled work', icon: icons.clock, layout: 'flip',
@@ -121,10 +125,10 @@ export const harness = {
         'One isolated worker per task. Every task records <b>who created it</b>: a routine, a session or me.',
         'Password, captcha or 2FA: <b>Telegram pings my phone</b> and I take over the remote browser by touch.',
         'Money stays out of reach: bank, taxes and payments only happen in my own browser.',
-        'Each task runs with the model that fits it: Sonnet, Haiku, DeepSeek or a local Qwen.',
+        'Each task runs with the model that fits it: Sonnet, Haiku, DeepSeek or the local model. Values typed into forms come from the local model first, with Haiku as fallback: same result on the 14 fields I measured.',
       ],
       incident: 'In a batch of searches, up to 90% of the pages came back blank and were counted as read. A page now counts only once its text is on screen, and is reloaded if it stays empty. The rerun had zero blank pages.',
-      visual: { kind: 'image', src: '/harness/browser-profiles.webp', w: 2880, h: 1720, alt: 'browser-agents back office, Profiles page: one card per account with its state (asleep or stopped), task count, last activity and purpose. Names and purposes are placeholders.' },
+      visual: { kind: 'image', src: '/harness/browser-profiles.webp', w: 2880, h: 1800, alt: 'browser-agents back office, Profiles page: one card per account, grouped by use, with its state, task count, last activity and purpose. Names, avatars and purposes are placeholders.' },
     },
     {
       id: 'ledger', name: 'Ledger', title: 'Inventory', tag: 'inventory', icon: icons.ledger, layout: 'flip',
@@ -166,9 +170,9 @@ export const harness = {
     hub: { title: 'Shared by Claude Code and opencode', items: ['Global and project instructions', 'The same hooks', 'Skills', 'Permission rules'] },
     list: [
       { name: 'Claude Code', icon: icons.type, role: 'Main engineering agent, three or four sessions in parallel.', brains: 'Haiku, Sonnet or Opus, picked per prompt by a router', rules: 'Rules, hooks, skills, memory' },
-      { name: 'opencode', icon: icons.route, role: 'Second coding agent, on the local model.', brains: 'Local 180B or 27B', rules: 'Same instruction files; same hooks through a plugin' },
+      { name: 'opencode', icon: icons.route, role: 'Second coding agent, on the local model.', brains: 'Local 35B, the 180B for long contexts', rules: 'Same instruction files; same hooks through a plugin' },
       { name: 'pi', icon: icons.shield, role: 'Small fixes delegated when code must stay on the machine, in a copy of the repository.', brains: 'Local model', rules: 'A short set of rules that protect the machine; Claude reviews the diff before anything is applied' },
-      { name: 'browser-agents', icon: icons.hands, role: 'Web work with no API, one dedicated browser per account.', brains: 'Sonnet, Haiku, DeepSeek or local Qwen', rules: 'Human hand-off for passwords; every task closed with its result' },
+      { name: 'browser-agents', icon: icons.hands, role: 'Web work with no API, one dedicated browser per account.', brains: 'Sonnet, Haiku, DeepSeek or the local model', rules: 'Human hand-off for passwords; every task closed with its result' },
       { name: 'Hermes gateway', icon: icons.brains, role: 'An agent gateway that lets routines and bots run on the local model instead of my Claude plan.', brains: 'The local model', rules: 'Runs as a service with a restart limit and a failure alert' },
       { name: 'Routines', icon: icons.clock, role: 'Scheduled jobs on the mini PC, each with its run history.', brains: 'Script, local model or Claude', rules: 'Outside-facing text waits in “To review”' },
     ],
@@ -179,12 +183,14 @@ export const harness = {
     items: [
       { name: 'web-access', icon: icons.globe, text: 'Which road to take to read or act on the web: an open data API first, a dedicated agent browser next, my own logged-in browser last.' },
       { name: 'site-vitrine', icon: icons.site, text: 'Websites from brief to live URL: layout rules, images, forms, SEO, and screenshots at the widths people use before anyone says done.' },
-      { name: 'create-issue', icon: icons.ticket, text: 'A GitHub ticket with a working reproduction, a screenshot for a bug, a priority and no duplicate.' },
+      { name: 'create-issue', icon: icons.ticket, text: 'A GitHub ticket with a working reproduction, a screenshot for a bug and a priority. Close tickets are found by meaning before a new one is opened.' },
       { name: 'model-router', icon: icons.route, text: 'Classifies each prompt and sends it to the cheapest model and effort that can handle it. The model only ever goes up during a conversation.' },
       { name: 'interface-outil', icon: icons.desk, text: 'Interfaces of my own tools: filters, sorting, statuses, empty states, one language per app, checked by searching the rendered text.' },
       { name: 'video', icon: icons.video, text: 'A video studio: script, voice, music, footage, editing and render, with live price checks and a hard spending cap. Pilots before any batch.' },
       { name: 'cles-api', icon: icons.key, text: 'One capped API key per project, and a table of who spends what. Scheduled jobs use the subscription or the local model first.' },
     ],
+    shot: { src: '/harness/claude-setup.webp', w: 2880, h: 1800, alt: 'Harness app of the hub: what Claude Code has in every project (skills, hooks, plugins, MCP servers, connectors, agents, rules), each skill with a one-line summary and the number of sessions that used it. Project names are placeholders.' },
+    shotCaption: 'The Harness app reads the setup of the machine at each load: skills grouped by use, sorted by the sessions that loaded them.',
     note: 'Borrowed skills (Anthropic, Emil Kowalski, Hardik Pandya\'s stop-slop and others) are credited in their folders and left off this list.',
   },
 
@@ -209,7 +215,7 @@ export const harness = {
     { when: 'After every reply', before: 'Replies kept ending with “shall I run it?” for things I had already asked for.', after: 'Sends the model back to work, once, unless the question is about money, a password, publishing, a Piktechs release or a deletion. The model can also keep its question by naming the reason.' },
     { when: 'Before writing a file', before: 'Sessions kept dropping reports, scripts and screenshots at the root of my home folder.', after: 'Refuses any new file there and says where it belongs: the project, or a scratch folder emptied after 30 days.' },
     { when: 'After editing the rules', before: 'The instruction file kept growing, and long files get skimmed by models too.', after: 'Counts the lines and refuses the edit that goes past the cap. A new rule has to replace an old one or move to a project.' },
-    { when: 'When I submit a prompt', before: 'Claude often skipped skills a request needed, and I don\'t remember all their names either.', after: 'Names the matching skills from rules written in my own words.' },
+    { when: 'When I submit a prompt', before: 'Claude often skipped skills a request needed, and I don\'t remember all their names either.', after: 'Names the matching skills from rules written in my own words, then a small decision model drops the weak matches: precision 65% → 73% on 192 prompts it never saw, in under half a second.' },
     { when: 'Before creating a timer', before: 'Sessions scheduled jobs with hand-written cron lines that no page showed and no alert covered.', after: 'Refuses the cron line and asks for a job in Routines, my scheduler app, which keeps its history and sends a failure alert.' },
   ],
 
@@ -225,8 +231,22 @@ export const harness = {
     { ring: true, time: 'Every 15 min', what: 'Send the replies I approved, nothing else (the dotted ring)' },
   ],
 
+  localModel: {
+    intro: 'Until December the local model was a 180B. I tested a new 35B (3B active per token) against it on my own exam and speed tests, and it took over on 4 December. It fits entirely on the 20 GB card, so the RAM it used to hold is free for renders.',
+    rows: [
+      { what: 'Web-agent exam', unit: '/40', old: 36.5, now: 38, max: 40 },
+      { what: 'Writing prose', unit: 'tok/s', old: 96, now: 191, max: 200 },
+      { what: 'Writing code', unit: 'tok/s', old: 156, now: 229, max: 240 },
+      { what: 'Reading a long prompt', unit: 'tok/s', old: 2113, now: 4591, max: 4800 },
+      { what: 'Agent session', unit: 's', old: 24.8, now: 11.6, max: 26, lower: true },
+    ],
+    week: 'The next day I ran about twenty challengers against production, A/B/A/B on the same prompts: community fine-tunes, other engines, other speculative decoders. Three changes went in: a merged adapter that ended stray Chinese characters in French answers (20 in 200 to none), a shallower draft depth (prose 9% faster, same output) and an engine update (same output, long prompts read 3% faster). An engine advertising 526 tok/s was six times slower on the agent test: its figure measured text copied word for word.',
+    incident: 'Two variants that give identical greedy answers scored 34 and 38 on the exam. Four points is noise, so the exam can no longer separate challengers between 30 and 38. The bar I had written before the results still applied: the closest challenger fell five points short and stayed out.',
+    shot: { src: '/harness/local-bench.webp', w: 1960, h: 1704, alt: 'Benchmarks window of the Local inference page, Ranking tab: the 35B model and the 180B side by side, with exam scores, writing and reading speeds, and agent session time.' },
+  },
+
   bench: {
-    intro: 'I wanted the local model to save my Claude plan by writing fixes that Claude would only review. So I took three real bug fixes from my dashboard, ran them five ways (2 to 5 runs per way), and had Sonnet score every result blind against the reference fix.',
+    intro: 'In November I wanted the local models of the time to save my Claude plan by writing fixes that Claude would only review. So I took three real bug fixes from my dashboard, ran them five ways (2 to 5 runs per way), and had Sonnet score every result blind against the reference fix.',
     verdict: 'Sonnet alone cost less of my plan than any delegation, half the cheapest one, and finished in a minute, but it scored 5.5 against 7.2 for Opus alone. Delegating code to the local model is now for weeks when my plan is nearly used up, or for code that must stay on the machine.',
     note: 'The local agent passed the tests 13 times out of 13 and still missed a function that was never wired in. Only Opus, reading the code, caught it.',
     rows: [
