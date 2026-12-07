@@ -655,6 +655,38 @@ const allProjects = [
     tags: ['HTML / CSS / JS', 'FR · EN · NL', 'Careers'],
   },
   {
+    title: 'Forest Pneus',
+    thumb: `${base}/work/forestpneus.webp`,
+    thumbAlt: 'Forest Pneus home page: a car on a lift in the workshop, headline in French: your tyres and your car, in good hands',
+    subtitle: 'forestpneus.be',
+    category: 'website',
+    categoryLabel: 'Website',
+    role: 'Client work · with THE ICON',
+    description: 'Website for a tyre centre and garage in Brussels, open since 1991: online booking of free slots, tyre, service and advice pages, and 301 redirects from the old site. Built for a client of THE ICON.',
+    previews: [
+      { label: 'Homepage', src: `${base}/portfolio/forestpneus-home.webp` },
+      { label: 'Live site', src: 'https://forestpneus.be' },
+    ],
+    url: 'https://forestpneus.be',
+    tags: ['HTML / CSS / JS', 'PHP · SQLite', 'Online booking'],
+  },
+  {
+    title: 'Meca Forest',
+    thumb: `${base}/work/mecaforest.webp`,
+    thumbAlt: 'Meca Forest home page: a car on a lift in a bright workshop, with the garage name',
+    subtitle: 'mecaforest.be',
+    category: 'website',
+    categoryLabel: 'Website',
+    role: 'Client work · with THE ICON',
+    description: 'Website for a car garage in Brussels (mechanics, diagnostics, electrics, bodywork, leasing cars), with online booking of free slots and calendar invites for the garage. Built for a client of THE ICON.',
+    previews: [
+      { label: 'Homepage', src: `${base}/portfolio/mecaforest-home.webp` },
+      { label: 'Live site', src: 'https://mecaforest.be' },
+    ],
+    url: 'https://mecaforest.be',
+    tags: ['HTML / CSS / JS', 'PHP · SQLite', 'Online booking'],
+  },
+  {
     title: 'Prestige Auto Ecoservice',
     // back on 2026-11-26: real agency clients, shown at Mehdi's request
     thumb: `${base}/work/prestige-auto.webp`,
@@ -757,7 +789,7 @@ const allProjects = [
 const order = [
   'Piktechs', 'browser-agents', 'account-state-check', 'Claude Skill Router', 'KSUR',
   'Vyrion International Consulting', 'Mon Jouet Montessori', 'THE ICON', 'Atandem Agency',
-  'Group BW Invest', 'ID Advise', 'Prestige Auto Ecoservice', 'Central Garage', 'Polymarket Up/Down Lab', 'A 180B Model on an eGPU',
+  'Group BW Invest', 'ID Advise', 'Forest Pneus', 'Meca Forest', 'Prestige Auto Ecoservice', 'Central Garage', 'Polymarket Up/Down Lab', 'A 180B Model on an eGPU',
   'Signal LLM Bot', 'Altao Discharge Summary Tool', 'Deuspi',
 ];
 const rank = (p) => { const i = order.indexOf(p.title); return i === -1 ? order.length : i; };
