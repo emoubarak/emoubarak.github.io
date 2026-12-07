@@ -201,7 +201,7 @@ export const experiences = [
     summary: "Web agency (agence-ksur.com) that builds websites for small businesses.",
     achievements: [
       "KSUR has built ==more than twenty client websites==, mostly in Morocco, plus La Réunion; I run the **technical side, delivery and hosting**.",
-      "**Partnership with THE ICON** (the-icon.be), a Belgian marketing and sales agency: KSUR built THE ICON's website, and the sites of two of its Belgian clients in French, English and Dutch.",
+      "**Partnership with THE ICON** (the-icon.be), a Belgian marketing and sales agency: KSUR built THE ICON's website, and the sites of several of its Belgian clients in French, English and Dutch.",
       "Run the agency's hosting: deployment on every push to GitHub, and a daily check that each client site's mailbox and contact form still work, with an alert when one fails.",
     ],
   },
@@ -477,7 +477,7 @@ const allProjects = [
     category: 'agency',
     categoryLabel: 'Agency',
     role: 'CTO',
-    description: 'Web agency for small businesses, where I am CTO. It has built more than twenty client websites, mostly in Morocco, plus La Réunion. Through a partnership with THE ICON, a Belgian marketing agency, KSUR also built THE ICON\'s website and the sites of two of its Belgian clients. I run the technical side, the delivery and the hosting.',
+    description: 'Web agency for small businesses, where I am CTO. It has built more than twenty client websites, mostly in Morocco, plus La Réunion. Through a partnership with THE ICON, a Belgian marketing agency, KSUR also built THE ICON\'s website and the sites of several of its Belgian clients. I run the technical side, the delivery and the hosting.',
     // agence-ksur.com sets frame-ancestors 'self', so it cannot be previewed in an iframe.
     previews: [
       { label: 'Homepage', src: `${base}/portfolio/ksur-home.webp` },
@@ -622,6 +622,8 @@ const allProjects = [
   },
   {
     title: 'Group BW Invest',
+    // portfolio keeps three client sites and links to the agency page for the rest (2026-12-07); /kit keeps it
+    hidden: true,
     // back on 2026-11-26: real agency clients, shown at Mehdi's request
     thumb: `${base}/work/groupbw.webp`,
     thumbAlt: 'Group BW Invest home page: a building under construction at sunset, headline in French: build, strengthen, raise',
@@ -639,6 +641,8 @@ const allProjects = [
   },
   {
     title: 'ID Advise',
+    // portfolio keeps three client sites and links to the agency page for the rest (2026-12-07); /kit keeps it
+    hidden: true,
     // back on 2026-11-26: real agency clients, shown at Mehdi's request
     thumb: `${base}/work/idadvise.webp`,
     thumbAlt: 'ID Advise home page: a modern house, headline in French: every trade of a project, one direction',
@@ -656,6 +660,8 @@ const allProjects = [
   },
   {
     title: 'Forest Pneus',
+    // portfolio keeps three client sites and links to the agency page for the rest (2026-12-07); /kit keeps it
+    hidden: true,
     thumb: `${base}/work/forestpneus.webp`,
     thumbAlt: 'Forest Pneus home page: a car on a lift in the workshop, headline in French: your tyres and your car, in good hands',
     subtitle: 'forestpneus.be',
@@ -672,6 +678,8 @@ const allProjects = [
   },
   {
     title: 'Meca Forest',
+    // portfolio keeps three client sites and links to the agency page for the rest (2026-12-07); /kit keeps it
+    hidden: true,
     thumb: `${base}/work/mecaforest.webp`,
     thumbAlt: 'Meca Forest home page: a car on a lift in a bright workshop, with the garage name',
     subtitle: 'mecaforest.be',
@@ -688,6 +696,8 @@ const allProjects = [
   },
   {
     title: 'Prestige Auto Ecoservice',
+    // portfolio keeps three client sites and links to the agency page for the rest (2026-12-07); /kit keeps it
+    hidden: true,
     // back on 2026-11-26: real agency clients, shown at Mehdi's request
     thumb: `${base}/work/prestige-auto.webp`,
     thumbAlt: 'Prestige Auto Ecoservice home page: BMW cars in the workshop, headline in French: car repair workshop',
@@ -705,6 +715,8 @@ const allProjects = [
   },
   {
     title: 'Central Garage',
+    // portfolio keeps three client sites and links to the agency page for the rest (2026-12-07); /kit keeps it
+    hidden: true,
     // back on 2026-11-26: real agency clients, shown at Mehdi's request
     thumb: `${base}/work/central-garage.webp`,
     thumbAlt: 'Central Garage home page: the garage front in Le Port, headline in French: general mechanics in Le Port',

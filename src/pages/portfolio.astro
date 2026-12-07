@@ -53,6 +53,7 @@ const fan = [
   <section class="wrap py-[clamp(2.5rem,5vw,4.5rem)] pb-[var(--section)]">
     <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-[clamp(1.25rem,2.4vw,2.25rem)]">
       {projects.map((p, i) => (
+        <>
         <article
           class="card portfolio-card cursor-pointer"
           data-previews={JSON.stringify(p.previews)}
@@ -77,6 +78,24 @@ const fan = [
             <span class="link-arrow mt-auto pt-7" aria-hidden="true">Preview <Icon name="arrow" /></span>
           </div>
         </article>
+        {p.title === 'Atandem Agency' && (
+          <article class="card portfolio-card cursor-pointer" data-category="website" data-reveal style={`--i:${(i + 1) % 2}`}>
+            <div class="card__media">
+              <img src={`${base}/work/agency-more.webp`} alt="Four more client websites built through the agency" width="1600" height="1000" loading="lazy" decoding="async" />
+            </div>
+            <div class="card__body">
+              <div class="flex items-center justify-between gap-3 t-meta">
+                <span>Website</span>
+                <span class="text-right">Client work · KSUR</span>
+              </div>
+              <h2 class="t-h3 card__title mt-4"><a class="card__hit" href="https://www.agence-ksur.com/realisations" target="_blank" rel="noopener">More client websites</a></h2>
+              <p class="t-meta mt-2">agence-ksur.com</p>
+              <p class="text-2 leading-relaxed mt-5">Websites for construction companies, garages and other businesses in Belgium and Morocco, on the agency's work page (in French).</p>
+              <span class="link-arrow mt-auto pt-7" aria-hidden="true">See all <Icon name="out" /></span>
+            </div>
+          </article>
+        )}
+        </>
       ))}
     </div>
     <p id="no-results" class="hidden text-center text-[var(--muted)] py-16">No project in this category.</p>
