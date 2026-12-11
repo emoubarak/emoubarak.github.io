@@ -37,7 +37,7 @@ The company, mapped to what runs:
 
 The city plan: roads are the private network, blocks are what each part owns, and the vault in the bottom right corner is the backup.
 
-[![Animated city plan of the harness: nine blocks named Instructions, Memory, Brains, Front desk, Clock, Hands, Ledger, Watchtower and Vault, on a grey road grid. Orange dots travel between blocks with labels such as "routine starts a browser task" and "task failed: ping the phone". Then the Vault block turns red with "last backup: 5 weeks ago, nobody was told", and finally green with "daily check at 08:40".](/blog/one-person-it-department/city-plan.gif)](/blog/one-person-it-department/city-plan.gif)
+![Animated city plan of the harness: nine blocks named Instructions, Memory, Brains, Front desk, Clock, Hands, Ledger, Watchtower and Vault, on a grey road grid. Orange dots travel between blocks with labels such as "routine starts a browser task" and "task failed: ping the phone". Then the Vault block turns red with "last backup: 5 weeks ago, nobody was told", and finally green with "daily check at 08:40".](/blog/one-person-it-department/city-plan.gif)
 
 ## The territory: the machines and a private road network
 
@@ -73,11 +73,11 @@ It is now a routine like the others, so its failure lands on my phone like the o
 
 The dashboard is where my day starts. Every open issue across my GitHub account and the organizations I work in, the pull requests whose CI is red, my day's calendar, web terminals into running sessions, the commits waiting to be pushed, and a gauge of how much of my Claude plan is left this week.
 
-[![Dashboard in dark mode, list view: a sidebar with GitHub organizations and repositories (lab, local-inference, inventory, browser-agents, routines, dashboard), a "My day" panel with one issue in progress and seven pull requests with failing CI, and a "Today" calendar column with events such as "Weekly ticket triage (local model)" and "Domain renewal". Project names and issue titles are placeholders.](/blog/one-person-it-department/dashboard.webp)](/blog/one-person-it-department/dashboard.webp)
+![Dashboard in dark mode, list view: a sidebar with GitHub organizations and repositories (lab, local-inference, inventory, browser-agents, routines, dashboard), a "My day" panel with one issue in progress and seven pull requests with failing CI, and a "Today" calendar column with events such as "Weekly ticket triage (local model)" and "Domain renewal". Project names and issue titles are placeholders.](/blog/one-person-it-department/dashboard.webp)
 
 The board view is a kanban across every repository. The header of the real one said "last 7 days: 90 closed, 258 created" when I took this capture.
 
-[![The dashboard switching from the list view to the kanban board (To do, In progress, To review, Done) and back. Issue titles are fake, for example "Hero is 101% of the screen height. Again." and "Backup silently dead since October".](/blog/one-person-it-department/dashboard-list-board.gif)](/blog/one-person-it-department/dashboard-list-board.gif)
+![The dashboard switching from the list view to the kanban board (To do, In progress, To review, Done) and back. Issue titles are fake, for example "Hero is 101% of the screen height. Again." and "Backup silently dead since October".](/blog/one-person-it-department/dashboard-list-board.gif)
 
 The issue titles in the capture are invented. They are also, I regret to say, all based on real tickets.
 
@@ -85,7 +85,7 @@ The issue titles in the capture are invented. They are also, I regret to say, al
 
 Routines is the shift-work office: everything scheduled on the mini PC, what is running, what waits for my approval, what failed.
 
-[![Routines, "Today" page: 1 running, 0 drafts to review, 5 failures in 7 days. The running task is "Tickets: weekly triage". The next 24 hours list content stats collection, approved replies, a /tmp cleanup and a browser cookies backup.](/blog/one-person-it-department/routines-today.webp)](/blog/one-person-it-department/routines-today.webp)
+![Routines, "Today" page: 1 running, 0 drafts to review, 5 failures in 7 days. The running task is "Tickets: weekly triage". The next 24 hours list content stats collection, approved replies, a /tmp cleanup and a browser cookies backup.](/blog/one-person-it-department/routines-today.webp)
 
 Each task says what it runs on, in this order of preference:
 
@@ -95,7 +95,7 @@ Each task says what it runs on, in this order of preference:
 
 My scheduled routines hold no model API key of their own: they run on the Claude subscription or the local GPU. The browser agents and the projects that serve other people have their own keys, and each project's OpenRouter key has a spending cap.
 
-[![Routines, "Schedule" page: seventeen tasks with their timing, next run and last result, such as "Claude workspace: weekly learning pass" every Sunday at 21:00 and "Weekly channel report" every Monday at 11:00, with filters for the source of the task (Routines, PC timers, browser agents).](/blog/one-person-it-department/routines-schedule.webp)](/blog/one-person-it-department/routines-schedule.webp)
+![Routines, "Schedule" page: seventeen tasks with their timing, next run and last result, such as "Claude workspace: weekly learning pass" every Sunday at 21:00 and "Weekly channel report" every Monday at 11:00, with filters for the source of the task (Routines, PC timers, browser agents).](/blog/one-person-it-department/routines-schedule.webp)
 
 Reports arrive on Telegram: the night's ticket fixes in the morning, a failed routine the moment it fails. I fixed two scheduling bugs that day. The Monday report on my channels used to start at 11:00 sharp, whether or not the three stats collections it summarizes had finished; it now waits for them. And a browser task left "running" with no worker behind it now fails after 24 hours instead of running forever. Five such zombies were cleaned up on the spot, and up to three "failed" notifications may have reached my phone at breakfast to celebrate.
 
@@ -105,13 +105,13 @@ Anything a routine writes for the outside world lands in "To review" first. Repl
 
 Browser agents do the work that has no API: web consoles and dashboards behind a login, on my own accounts. I wrote about the agent itself in [Browser Agents at Work](/blog/browser-agents-at-work-jev). What changed since is the organization around it.
 
-[![browser-agents back office, "Profiles" page: twelve profiles shown as cards (channel-a, channel-b, partner-fr, channel-c, partner-en, calculator-site, agency, research, console, subcontractor, shop, sandbox) with their task count and last activity. Avatars are blanked.](/blog/one-person-it-department/browser-profiles.webp)](/blog/one-person-it-department/browser-profiles.webp)
+![browser-agents back office, "Profiles" page: twelve profiles shown as cards (channel-a, channel-b, partner-fr, channel-c, partner-en, calculator-site, agency, research, console, subcontractor, shop, sandbox) with their task count and last activity. Avatars are blanked.](/blog/one-person-it-department/browser-profiles.webp)
 
 **One profile per identity, fed as projects come.** A new rule: when a project needs an account on some platform, the account goes into a profile once. Cookies are copied from my own browser, and for the sites that refuse copied cookies, a "log in again" task opens a real browser where I only type the password, the captcha or the 2FA code. Then the account is declared, monitored, and tested with a silent read. From then on, every task on that account goes through the agents instead of my personal browser. My own browser keeps the bank, taxes, payments and anything that moves money. The temp agency does not get the company card.
 
 **Every task now says who created it.** A routine, a scheduled job, a Claude session or me in the back office. Before, nothing recorded it. The 890 tasks that existed before this change are labeled "Unknown", which is also the honest answer.
 
-[![The tasks page of the back office filtering by source: from "All sources" to "Claude session (1)", then back. Task goals are fake, such as "Read the 20 newest comments and draft replies for review".](/blog/one-person-it-department/browser-tasks-source.gif)](/blog/one-person-it-department/browser-tasks-source.gif)
+![The tasks page of the back office filtering by source: from "All sources" to "Claude session (1)", then back. Task goals are fake, such as "Read the 20 newest comments and draft replies for review".](/blog/one-person-it-department/browser-tasks-source.gif)
 
 The same day, the small tool that drives my real browser kept bringing its window to the front while I was typing. I asked it to stop at four in the morning, with a lot of exclamation marks and one very long "a". The fix makes it refuse to open a tab in another profile, turn "open in new tab" links into navigation in the same background tab, and block anything that raises a window. The agent fixing it closed my browser by mistake while testing. Later, the same tool closed a tab I had opened myself, twice, in two different sessions. Those two incidents got a ticket and a rule: it closes only the tabs it opened, and like every agent here it stops before a payment and leaves passwords to me.
 
@@ -125,7 +125,7 @@ The inventory exists because I got lost. Too many hosts, registrars, mailboxes, 
 
 The first version listed my repositories. My correction is now the first line of the app's own instructions: *a project is not a repo*. A project is a thing that exists in the world (a SaaS, a client site, a channel) and owns several repositories, a domain, a mailbox, a host and some bills.
 
-[![Inventory, "Projects" page: seventeen project cards with a status (Live, Archived, In progress, Paused), a description, a link and the services behind them (Cloudflare, Supabase, Hetzner, Vercel, GitHub Pages). Names and links are fake, for example "Crypto Regret: web game on serverless workers" and "Coinflip Lab: trading bots that turned every edge back into lead".](/blog/one-person-it-department/inventory.webp)](/blog/one-person-it-department/inventory.webp)
+![Inventory, "Projects" page: seventeen project cards with a status (Live, Archived, In progress, Paused), a description, a link and the services behind them (Cloudflare, Supabase, Hetzner, Vercel, GitHub Pages). Names and links are fake, for example "Crypto Regret: web game on serverless workers" and "Coinflip Lab: trading bots that turned every edge back into lead".](/blog/one-person-it-department/inventory.webp)
 
 A hook keeps it up to date: at the end of every Claude session, it records any new repository the session created, so the inventory no longer depends on me remembering it exists. The app collects every six hours, checks about 180 links, reads expiry dates from the registries, and flags problems. While filling it in, the agent found a contact address displayed on one of my sites that had never existed as a mailbox. Every email sent to it had been lost, for as long as the site had been online. The site now shows the one mailbox that exists. The app paid for itself before I finished configuring it.
 
@@ -218,7 +218,7 @@ The rule is now written down: **the local model proposes, it never closes.** In 
 
 I run Qwen3.8-Flash-Next, a 180B mixture-of-experts model (about 6B active per token), with the [Strata](https://github.com/Niko1221/Strata) inference engine on an RTX 3080 20 GB and 64 GB of RAM. It writes 110 to 204 tokens per second and reads about 2,000 per second on long prompts ([benchmarks](https://github.com/emoubarak/strata-flash-next-rtx3080-20gb)).
 
-[![Services page of the mini PC: RTX 3080 eGPU at 93% memory with the 180B model loaded, RAM at 84%, processor at 19%, and a "Local AI" section with the model switcher, the RTX arbiter ("Target: Strata, default") and the list of models that can be loaded on the GPU.](/blog/one-person-it-department/services.webp)](/blog/one-person-it-department/services.webp)
+![Services page of the mini PC: RTX 3080 eGPU at 93% memory with the 180B model loaded, RAM at 84%, processor at 19%, and a "Local AI" section with the model switcher, the RTX arbiter ("Target: Strata, default") and the list of models that can be loaded on the GPU.](/blog/one-person-it-department/services.webp)
 
 ### One name, several brains
 

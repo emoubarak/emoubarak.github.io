@@ -23,7 +23,7 @@ They only write the draft. Every reply waits in a page called To review until I 
 4. **Approving.** I read the exchange as chat bubbles and tap Approve, Like only, Reject or Stop conversation.
 5. **Sending.** A sender posts only what I approved, one reply at a time, and checks each one afterwards.
 
-[![The To review page with sample data: four drafts, each shown as a short conversation. On the left the comment ("This one hit home."), on the right the drafted reply ("Glad it landed. What part of it resonated most?"), with Approve, Like only, Reject and Stop conversation buttons and a character counter such as "121 / 150 characters".](/blog/the-question-at-the-end/to-review.webp)](/blog/the-question-at-the-end/to-review.webp)
+![The To review page with sample data: four drafts, each shown as a short conversation. On the left the comment ("This one hit home."), on the right the drafted reply ("Glad it landed. What part of it resonated most?"), with Approve, Like only, Reject and Stop conversation buttons and a character counter such as "121 / 150 characters".](/blog/the-question-at-the-end/to-review.webp)
 
 The capture uses invented accounts and comments. Two of the drafts in it are real ones, the others are close to real.
 

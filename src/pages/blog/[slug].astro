@@ -102,7 +102,76 @@ const others = (await getCollection('blog', ({ data }) => !data.draft))
     </section>
   )}
 
+  <!-- full-size viewer for the cover and every image in the post body -->
+  <dialog class="zoom" data-zoom aria-label="Image at full size">
+    <button type="button" class="zoom__close" data-zoom-close aria-label="Close">&times;</button>
+    <div class="zoom__stage" data-zoom-stage>
+      <img alt="" data-zoom-img tabindex="0" role="button" aria-label="Zoom in or out" />
+    </div>
+    <p class="zoom__bar"><span data-zoom-hint hidden><span class="zoom__in">Tap the image to zoom in</span><span class="zoom__out">Tap to fit the screen</span> ·</span> <a data-zoom-file target="_blank" rel="noopener">Open the file</a></p>
+  </dialog>
+
   <script is:inline>
+    (function () {
+      var dlg = document.querySelector('[data-zoom]');
+      if (!dlg || !dlg.showModal) return;
+      var big = dlg.querySelector('[data-zoom-img]');
+      var stage = dlg.querySelector('[data-zoom-stage]');
+      var file = dlg.querySelector('[data-zoom-file]');
+      var opener = null;
+      function open(img, el) {
+        opener = el;
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt;
+        file.href = img.currentSrc || img.src;
+        dlg.classList.remove('is-actual');
+        dlg.showModal();
+        stage.scrollTo(0, 0);
+        var hint = dlg.querySelector('[data-zoom-hint]');
+        hint.hidden = true;
+        function check() { hint.hidden = !(big.naturalWidth > big.clientWidth * 1.15); }
+        if (big.complete) check(); else big.addEventListener('load', check, { once: true });
+      }
+      // a click on the picture switches between "fit the screen" and its real size (pan by scrolling)
+      big.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (!dlg.classList.contains('is-actual') && big.naturalWidth <= big.clientWidth * 1.15) return;
+        var r = big.getBoundingClientRect();
+        var fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+        dlg.classList.toggle('is-actual');
+        if (dlg.classList.contains('is-actual')) {
+          stage.scrollTo(fx * big.offsetWidth - stage.clientWidth / 2, fy * big.offsetHeight - stage.clientHeight / 2);
+        }
+      });
+      big.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); big.click(); }
+      });
+      stage.addEventListener('click', function (e) { if (e.target === stage) dlg.close(); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      dlg.querySelector('[data-zoom-close]').addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('close', function () { big.removeAttribute('src'); if (opener) opener.focus({ preventScroll: true }); });
+
+      document.querySelectorAll('.prose-content img').forEach(function (img) {
+        var link = img.closest('a');
+        if (link) {
+          // a picture linked to its own file opens in the viewer; a link elsewhere keeps its target
+          if (link.getAttribute('href') !== img.getAttribute('src')) return;
+          link.addEventListener('click', function (e) { e.preventDefault(); open(img, link); });
+          return;
+        }
+        img.classList.add('is-zoomable');
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', 'Open full size: ' + img.alt);
+        img.addEventListener('click', function () { open(img, img); });
+        img.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img, img); }
+        });
+      });
+      var cover = document.querySelector('.post-cover');
+      if (cover) cover.addEventListener('click', function (e) { e.preventDefault(); open(cover.querySelector('img'), cover); });
+    })();
+
     (function () {
       var bar = document.querySelector('[data-progress]');
       var body = document.querySelector('.prose-content');

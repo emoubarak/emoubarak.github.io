@@ -879,6 +879,23 @@
     background: var(--bg-2);
     margin-top: 2em;
   }
+  .prose-content img.is-zoomable { cursor: zoom-in; }
+  .prose-content img.is-zoomable:focus-visible { outline: 2px solid #14161a; outline-offset: 3px; }
+  /* full-size viewer of a post's images ([slug].astro) */
+  .zoom { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(12 13 16 / 0.98); color: #fff; overflow: hidden; }
+  .zoom::backdrop { background: transparent; }
+  html:has(.zoom[open]) { overflow: hidden; }
+  .zoom__stage { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; display: grid; padding: 3.5rem 1rem 3rem; }
+  .zoom__stage img { margin: auto; max-width: 100%; max-height: calc(100dvh - 6.5rem); width: auto; height: auto; border-radius: 8px; background: #fff; cursor: zoom-in; }
+  .zoom.is-actual .zoom__stage img { max-width: none; max-height: none; cursor: zoom-out; }
+  .zoom__close { position: absolute; top: 0.6rem; right: 0.75rem; z-index: 2; width: 2.75rem; height: 2.75rem; border-radius: 999px; font-size: 1.9rem; line-height: 1; color: #fff; background: rgb(255 255 255 / 0.12); }
+  .zoom__close:hover, .zoom__close:focus-visible { background: rgb(255 255 255 / 0.25); }
+  .zoom__bar { position: absolute; bottom: 0.9rem; left: 0; right: 0; z-index: 2; text-align: center; font-size: 0.85rem; color: rgb(255 255 255 / 0.75); pointer-events: none; }
+  .zoom__bar > * { background: rgb(12 13 16 / 0.85); padding: 0.3rem 0.5rem; border-radius: 6px; }
+  .zoom__bar > [data-zoom-hint] { padding-right: 0; border-radius: 6px 0 0 6px; }
+  .zoom__out, .zoom.is-actual .zoom__in { display: none; }
+  .zoom.is-actual .zoom__out { display: inline; }
+  .zoom__bar a { color: inherit; text-decoration: underline; pointer-events: auto; }
   /* memes (scripts/memes.py): at their own small size, centred, never stretched to the column */
   .prose-content img[src*="/blog/memes/"] { width: auto; max-width: min(100%, 28rem); margin-inline: auto; }
   .prose-content img + em, .prose-content p:has(> img) + p > em:only-child {
