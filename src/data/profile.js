@@ -177,7 +177,6 @@ export const experiences = [
     location: "France · Remote",
     summary: "Independent software engineering practice: web apps, SaaS and AI automation for founders, SMEs and agencies.",
     achievements: [
-      "**Client acquisition for Vyrion** (a consultancy for companies setting up in China): site redesign, ads, SEO and automated social-media content.",
       "**browser-agents**, my own task runner: it runs AI browser agents on accounts that stay signed in, and hands over to me for logins and 2FA.",
     ],
     stack: ["TypeScript", "Python", "Next.js", "Node.js", "Supabase", "Docker", "MCP", "Claude Code"],
@@ -191,6 +190,7 @@ export const experiences = [
     summary: "Web agency for small businesses (agence-ksur.com).",
     achievements: [
       "I run the **technical side, delivery and hosting**.",
+      "**Client acquisition for Vyrion** (a consultancy for companies setting up in China): site redesign, ads, SEO and automated social-media content; ==about ten clients signed since==.",
       "**Partner of THE ICON** (the-icon.be), a Belgian marketing and sales agency.",
     ],
   },
@@ -581,8 +581,8 @@ const allProjects = [
     subtitle: 'vyrioncapital.com',
     category: 'website',
     categoryLabel: 'Website',
-    role: 'Client work · through EMM',
-    description: 'For a consultancy that helps companies set up and operate in China, I run client acquisition through EMM: the redesign of its trilingual site (English, French, Chinese), ads, automated social-media content, and the strategy around them (SEO, AI search, lead magnets such as a quiz on each service page that emails a checklist PDF). About ten clients signed since.',
+    role: 'Client work · KSUR',
+    description: 'For a consultancy that helps companies set up and operate in China, I run client acquisition through KSUR: the redesign of its trilingual site (English, French, Chinese), ads, automated social-media content, and the strategy around them (SEO, AI search, lead magnets such as a quiz on each service page that emails a checklist PDF). About ten clients signed since.',
     // vyrioncapital.com sends X-Frame-Options: DENY, so it cannot be previewed in an iframe.
     previews: [
       { label: 'Homepage', src: `${base}/portfolio/vyrion-home.webp` },
