@@ -358,21 +358,21 @@ Stack : Python, Chromium, WebRTC, SQLite, Docker
 Compétences : AI Agents · Browser Automation · Large Language Models (LLM) · Software Architecture · Python · Docker`,
   },
   {
-    label: 'A 180B Model on an eGPU',
+    label: 'Local AI Harness',
     project: 'strata',
-    link: 'https://github.com/emoubarak/strata-flash-next-rtx3080-20gb',
-    en: `A 180B Model on an eGPU - https://github.com/emoubarak/strata-flash-next-rtx3080-20gb
-Benchmarks and working config for running a 180B mixture-of-experts model (about 6B active per token) on a mini PC with an external RTX 3080. Open source (MIT).
+    link: 'https://moubarak.dev/harness',
+    en: `Local AI Harness - https://moubarak.dev/harness
+The complete setup my AI agents run on, on my own mini PC and GPU: local models next to Claude, scheduled routines, browser agents, shared memory and a dashboard.
 
-Stack: Strata, CUDA, Python, Linux
+Stack: Python, llama.cpp, llama-swap, CUDA, Linux
 
-Skills: Large Language Models (LLM) · Performance Tuning · Benchmarking · Linux · Python · Open-Source Software`,
-    fr: `Un modèle de 180B sur eGPU - https://github.com/emoubarak/strata-flash-next-rtx3080-20gb
-Mesures et configuration complète pour faire tourner un modèle de 180B à mélange d'experts (environ 6B actifs par token) sur un mini PC avec une RTX 3080 externe. Open source (MIT).
+Skills: AI Agents · Large Language Models (LLM) · Automation · Linux · Python`,
+    fr: `Harness IA local - https://moubarak.dev/harness
+L'installation complète sur laquelle tournent mes agents IA, sur mon mini PC et ma carte graphique : modèles locaux à côté de Claude, routines planifiées, agents navigateur, mémoire partagée et tableau de bord.
 
-Stack : Strata, CUDA, Python, Linux
+Stack : Python, llama.cpp, llama-swap, CUDA, Linux
 
-Compétences : Large Language Models (LLM) · Performance Tuning · Benchmarking · Linux · Python · Open-Source Software`,
+Compétences : AI Agents · Large Language Models (LLM) · Automation · Linux · Python`,
   },
   {
     label: 'Signal LLM Bot',
@@ -1309,10 +1309,13 @@ const assetGroups = [
   },
   {
     key: 'strata',
-    name: 'A 180B model on an eGPU',
-    link: 'https://github.com/emoubarak/strata-flash-next-rtx3080-20gb',
+    name: 'Local AI Harness',
+    link: 'https://moubarak.dev/harness',
     assets: [
-      { label: 'Card thumbnail (portfolio)', file: 'work/strata.webp', type: 'Thumbnail' },
+      { label: 'Card thumbnail (portfolio)', file: 'work/local-harness.webp', type: 'Thumbnail' },
+      { label: 'Dashboard', file: 'harness/overview.webp', type: 'Screenshot' },
+      { label: 'Routines', file: 'harness/routines-schedule.webp', type: 'Screenshot' },
+      { label: 'Earlier benchmark card', file: 'work/strata.webp', type: 'Thumbnail' },
       { label: 'Repository · RTX 3080 20 GB', file: 'portfolio/strata-repo.webp', type: 'Screenshot' },
       { label: 'What it measures · illustration, measured numbers', file: 'portfolio/strata-illustration.webp', type: 'Diagram' },
       { label: '8 GB vs 20 GB · chart', file: 'portfolio/strata-8gb-vs-20gb.webp', type: 'Diagram' },
@@ -1558,7 +1561,7 @@ const projectFilterGroups = [
     { key: 'jev', label: 'jev · browser agents' },
     { key: 'hindsight', label: 'Hindsight' },
     { key: 'skill-router', label: 'Skill Router' },
-    { key: 'strata', label: '180B on eGPU' },
+    { key: 'strata', label: 'Local harness' },
     { key: 'signal-bot', label: 'Signal Bot' },
     { key: 'polymarket', label: 'Polymarket Lab' },
     { key: 'text-to-video', label: 'Text-to-Video' },
@@ -1601,7 +1604,8 @@ account-state-check (open source): https://github.com/emoubarak/account-state-ch
 Hindsight (open source): https://github.com/emoubarak/hindsight
 Claude Skill Router (open source): https://github.com/emoubarak/claude-skill-router
 Voice Browser (open source): https://github.com/emoubarak/voice-browser
-A 180B model on an eGPU (benchmarks): https://github.com/emoubarak/strata-flash-next-rtx3080-20gb
+Local AI Harness: https://moubarak.dev/harness
+Local model benchmarks: https://github.com/emoubarak/strata-flash-next-rtx3080-20gb
 Signal LLM Bot: https://github.com/emoubarak/signal-bot
 Case studies: https://moubarak.dev/blog#case-studies
 Mon Jouet Montessori: https://mon-jouet-montessori.com/

@@ -32,6 +32,7 @@ SOURCES = {
     "ksur": "portfolio/ksur-home.webp",
     "polymarket": "portfolio/polymarket-illustration.webp",
     "strata": "portfolio/strata-illustration.webp",
+    "local-harness": "harness/overview.webp",
     "signal-bot": "portfolio/signal-bot-illustration.webp",
     "calcpit": "portfolio/calcpit-home.webp",
     "lumber": "portfolio/lumber-three.webp",

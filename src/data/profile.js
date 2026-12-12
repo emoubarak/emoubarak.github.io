@@ -450,7 +450,7 @@ const allProjects = [
     category: 'tool',
     categoryLabel: 'Internal tool',
     role: 'Author',
-    description: 'Task runner for browser agents. Each of my accounts gets its own persistent browser profile, logged in once by me. Tasks are written in plain English from the terminal or a back-office and run on Claude, OpenRouter models or a local Qwen. When a site asks for a login, a captcha or a 2FA code, the task pauses and a phone notification opens the live browser; the agent resumes once I have done that step.',
+    description: 'Task runner for browser agents. Each of my accounts gets its own persistent browser profile, logged in once by me. Tasks are written in plain English from the terminal or a back-office and run on Claude, OpenRouter models or a local model. When a site asks for a login, a captcha or a 2FA code, the task pauses and a phone notification opens the live browser; the agent resumes once I have done that step.',
     previews: [
       { label: 'Profiles', src: `${base}/harness/browser-profiles.webp` },
       { label: 'How it works', src: `${base}/portfolio/jev-administrator-illustration.webp` },
@@ -493,21 +493,21 @@ const allProjects = [
     tags: ['Python', 'Backtesting', 'Paper trading', 'Out-of-sample tests'],
   },
   {
-    title: 'A 180B Model on an eGPU',
-    thumb: `${base}/work/strata.webp`,
-    thumbAlt: 'Benchmark summary: a 180B model on a mini PC with an eGPU dock, with speeds on an RTX 3060 Ti 8 GB and an RTX 3080 20 GB',
-    subtitle: 'github.com/emoubarak/strata-flash-next-rtx3080-20gb',
-    category: 'research',
-    categoryLabel: 'Research',
-    role: 'Solo · MIT',
-    description: 'Dated benchmarks and the full working config for running Qwen3.8-Flash-Next 180B (about 6B active per token) with Strata on a mini PC whose only strong GPU sits in an OCuLink dock. With an RTX 3080 20 GB: about 2,000 tokens/s prompt read and 110 to 204 tokens/s generation, up to 262k context. Two public repos, one per GPU, with frozen prompts and the scripts to reproduce every number. I also published WebJev-35B-A3B-GGUF, a GGUF conversion of a browser-agent decision model: 409 downloads on Hugging Face (Nov 2026), and its 4-bit file makes the same decisions as the 8-bit one on 52 of 54 steps replayed from real tasks.',
+    // no model named here on purpose: the model behind it changes every few weeks (2026-12-13)
+    title: 'Local AI Harness',
+    thumb: `${base}/work/local-harness.webp`,
+    thumbAlt: 'Dashboard of the harness: what is running now, and every app and agent with its status',
+    subtitle: 'moubarak.dev/harness',
+    category: 'tool',
+    categoryLabel: 'Internal tool',
+    role: 'Author',
+    description: 'The complete setup my AI agents run on, on my own mini PC and GPU: local models next to Claude, scheduled routines, browser agents, shared memory and a dashboard to watch it all. Every tool calls the same local address, so the model behind it can change without touching them.',
     previews: [
-      { label: 'What it measures', src: `${base}/portfolio/strata-illustration.webp` },
-      { label: '8 GB vs 20 GB', src: `${base}/portfolio/strata-8gb-vs-20gb.webp` },
-      { label: 'Repository', src: `${base}/portfolio/strata-repo.webp` },
+      { label: 'Dashboard', src: `${base}/harness/overview.webp` },
+      { label: 'Routines', src: `${base}/harness/routines-schedule.webp` },
     ],
-    url: 'https://github.com/emoubarak/strata-flash-next-rtx3080-20gb',
-    tags: ['Local LLM', 'CUDA', 'Benchmarks', 'eGPU', 'GGUF'],
+    url: 'https://moubarak.dev/harness',
+    tags: ['Local LLM', 'AI agents', 'Automation', 'Self-hosted'],
   },
   {
     title: 'Signal LLM Bot',
@@ -790,7 +790,7 @@ const allProjects = [
 const order = [
   'Piktechs', 'browser-agents', 'account-state-check', 'Claude Skill Router', 'KSUR',
   'Vyrion International Consulting', 'Mon Jouet Montessori', 'THE ICON', 'Atandem Agency',
-  'Group BW Invest', 'ID Advise', 'Forest Pneus', 'Meca Forest', 'Prestige Auto Ecoservice', 'Central Garage', 'Polymarket Up/Down Lab', 'A 180B Model on an eGPU',
+  'Group BW Invest', 'ID Advise', 'Forest Pneus', 'Meca Forest', 'Prestige Auto Ecoservice', 'Central Garage', 'Polymarket Up/Down Lab', 'Local AI Harness',
   'Signal LLM Bot', 'Altao Discharge Summary Tool', 'Deuspi',
 ];
 const rank = (p) => { const i = order.indexOf(p.title); return i === -1 ? order.length : i; };
