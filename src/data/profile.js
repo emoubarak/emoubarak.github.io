@@ -200,7 +200,7 @@ export const experiences = [
     location: "France · Morocco",
     summary: "Web agency (agence-ksur.com) that builds websites for small businesses.",
     achievements: [
-      "KSUR has built ==more than twenty client websites==, mostly in Morocco, plus La Réunion; I run the **technical side, delivery and hosting**.",
+      "KSUR builds client websites, mostly in Morocco, plus La Réunion; I run the **technical side, delivery and hosting**.",
       "**Partnership with THE ICON** (the-icon.be), a Belgian marketing and sales agency: KSUR built THE ICON's website, and the sites of several of its Belgian clients in French, English and Dutch.",
       "Run the agency's hosting: deployment on every push to GitHub, and a daily check that each client site's mailbox and contact form still work, with an alert when one fails.",
     ],
@@ -477,7 +477,7 @@ const allProjects = [
     category: 'agency',
     categoryLabel: 'Agency',
     role: 'CTO',
-    description: 'Web agency for small businesses, where I am CTO. It has built more than twenty client websites, mostly in Morocco, plus La Réunion. Through a partnership with THE ICON, a Belgian marketing agency, KSUR also built THE ICON\'s website and the sites of several of its Belgian clients. I run the technical side, the delivery and the hosting.',
+    description: 'Web agency for small businesses, where I am CTO. It builds client websites, mostly in Morocco, plus La Réunion. Through a partnership with THE ICON, a Belgian marketing agency, KSUR also built THE ICON\'s website and the sites of several of its Belgian clients. I run the technical side, the delivery and the hosting.',
     // agence-ksur.com sets frame-ancestors 'self', so it cannot be previewed in an iframe.
     previews: [
       { label: 'Homepage', src: `${base}/portfolio/ksur-home.webp` },
