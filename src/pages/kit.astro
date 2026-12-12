@@ -1,11 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
-import { identity as canon, education as canonEducation, certifications as canonCerts, aiApproach } from '../data/profile.js';
+import { identity as canon, education as canonEducation, certifications as canonCerts } from '../data/profile.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-// absolute link to the place where a reader can check a principle
-const proofUrl = (pr) => (pr.proof.href.startsWith('/') ? 'https://moubarak.dev' + pr.proof.href : pr.proof.href);
 
 // ===== Identity =====
 // The "Copy all" text is generated from identityFields (below), itself read from profile.js,
@@ -20,29 +18,25 @@ const bios = [
   },
   {
     label: 'Short bio',
-    en: `Software and AI engineer. I write the specs, design the architecture, then write the code and deploy it, often as the only engineer on the project. I spent three years on a cyber-rating SaaS, built a hospital platform as its only engineer, and have experimented with LLMs since ChatGPT launched in November 2022. I work with founders and agencies: a SaaS v1, an AI feature inside an existing product, or the websites of an agency's clients.`,
-    fr: `Ingénieur logiciel et IA. Je rédige les spécifications, conçois l'architecture, puis j'écris le code et je le déploie, souvent comme seul ingénieur du projet. J'ai passé trois ans sur un SaaS de notation cyber, construit une plateforme hospitalière comme seul ingénieur, et j'expérimente avec les LLM depuis le lancement de ChatGPT en novembre 2022. Je travaille avec des fondateurs et des agences : la première version d'un SaaS, une fonctionnalité IA dans un produit existant, ou les sites des clients d'une agence.`,
+    en: `Software and AI engineer. I write the specs, design the architecture, then write the code and deploy it, often as the only engineer on the project. I spent three years on a cyber-rating SaaS and built a hospital platform as its only engineer. I work with founders and agencies: a SaaS v1, an AI feature inside an existing product, or the websites of an agency's clients.`,
+    fr: `Ingénieur logiciel et IA. Je rédige les spécifications, conçois l'architecture, puis j'écris le code et je le déploie, souvent comme seul ingénieur du projet. J'ai passé trois ans sur un SaaS de notation cyber et construit une plateforme hospitalière comme seul ingénieur. Je travaille avec des fondateurs et des agences : la première version d'un SaaS, une fonctionnalité IA dans un produit existant, ou les sites des clients d'une agence.`,
   },
   {
     label: 'Long bio',
     en: `I'm El Mahdi Moubarak, a software and AI engineer based in France. I write the specs, design the architecture, then write the code and deploy it.
 
-I have experimented with LLMs since ChatGPT launched in November 2022. At Board of Cyber I spent three years on Security Rating®, a SaaS cyber-rating platform used by 200+ organizations, mostly on the front end, in a team of 20 developers. At ALTAO Santé I was the only software engineer on a new medical platform that processed 5,000+ hospital discharge summaries; the Data Science team supplied the ML models, which I integrated.
+At Board of Cyber I spent three years on Security Rating®, a SaaS cyber-rating platform used by 200+ organizations, mostly on the front end, in a team of 20 developers. At ALTAO Santé I was the only software engineer on a new medical platform that processed 5,000+ hospital discharge summaries.
 
-Today I run EMM, my independent practice. I'm also co-founder and CTO of Piktechs (B2B SaaS for field sales teams: digital business cards, lead capture, team workspaces) and CTO of KSUR (agence-ksur.com), a web agency whose client sites I build and host. For DRIVECO's teams I ran two ChatGPT workshops (FR/EN): ten exercises on connectors (Notion, Outlook, SharePoint, Slack) and custom GPTs.
-
-How I work with AI: I build in Claude Code. jev, Browser Use's browser agent, signs in to the deployed app as each kind of user, and a SQL query on the database checks each result. I write up these projects, with what went wrong, on moubarak.dev.
+Today I run EMM, my independent practice. I'm also co-founder and CTO of Piktechs (B2B SaaS for field sales teams: digital business cards, lead capture, team workspaces) and CTO of KSUR (agence-ksur.com), a web agency whose client sites I build and host. For DRIVECO's teams I ran two ChatGPT workshops, in French and English.
 
 Stack: TypeScript, React, Next.js, React Native, Angular, Vue.js, Python/Django, PostgreSQL, Supabase, AWS, Docker, plus AI agents, browser agents, LLM APIs and OCR/Vision pipelines.
 
 Engineering degree from IMT Nord Europe (CS, Networks & Telecoms). French (native), English (C1), Spanish (professional). Available for freelance missions, SaaS and AI development, automation and tech consulting. To start: a paid audit or a 5 to 10 day proof of concept with one measurable deliverable.`,
     fr: `Je suis El Mahdi Moubarak, ingénieur logiciel et IA basé en France. Je rédige les spécifications, conçois l'architecture, puis j'écris le code et je le déploie.
 
-J'expérimente avec les LLM depuis le lancement de ChatGPT en novembre 2022. Chez Board of Cyber, j'ai passé trois ans sur Security Rating®, plateforme SaaS d'évaluation cyber utilisée par plus de 200 organisations, surtout côté front-end, dans une équipe de 20 développeurs. Chez ALTAO Santé, j'étais le seul ingénieur logiciel d'une nouvelle plateforme médicale qui a traité plus de 5 000 comptes rendus d'hospitalisation ; l'équipe Data Science fournissait les modèles ML, que j'ai intégrés.
+Chez Board of Cyber, j'ai passé trois ans sur Security Rating®, plateforme SaaS d'évaluation cyber utilisée par plus de 200 organisations, surtout côté front-end, dans une équipe de 20 développeurs. Chez ALTAO Santé, j'étais le seul ingénieur logiciel d'une nouvelle plateforme médicale qui a traité plus de 5 000 comptes rendus d'hospitalisation.
 
-Aujourd'hui, je dirige EMM, mon activité indépendante. Je suis aussi cofondateur et CTO de Piktechs (SaaS B2B pour les équipes commerciales terrain : cartes de visite numériques, capture de leads, espaces d'équipe) et CTO de KSUR (agence-ksur.com), une agence web dont je réalise et héberge les sites clients. Pour les équipes de DRIVECO, j'ai animé deux ateliers ChatGPT (FR/EN) : dix exercices sur les connecteurs (Notion, Outlook, SharePoint, Slack) et les GPT personnalisés.
-
-Ma façon de travailler avec l'IA : je développe dans Claude Code. jev, l'agent navigateur de Browser Use, se connecte à l'app déployée sous chaque type de compte, et une requête SQL sur la base vérifie chaque résultat. Je raconte ces projets, avec ce qui a raté, sur moubarak.dev.
+Aujourd'hui, je dirige EMM, mon activité indépendante. Je suis aussi cofondateur et CTO de Piktechs (SaaS B2B pour les équipes commerciales terrain : cartes de visite numériques, capture de leads, espaces d'équipe) et CTO de KSUR (agence-ksur.com), une agence web dont je réalise et héberge les sites clients. Pour les équipes de DRIVECO, j'ai animé deux ateliers ChatGPT, en français et en anglais.
 
 Stack : TypeScript, React, Next.js, React Native, Angular, Vue.js, Python/Django, PostgreSQL, Supabase, AWS, Docker, ainsi que des agents IA, des agents navigateur, des API LLM et des pipelines OCR/Vision.
 
@@ -60,38 +54,6 @@ Based in France, working remotely, open to hybrid.`,
 Je suis le seul ingénieur de Piktechs, un SaaS B2B de cartes de visite numériques : facturation Stripe en production, espaces de travail multi-locataires, application Android sur Google Play. Avant, trois ans chez Board of Cyber sur Security Rating®, et une plateforme médicale pour les comptes rendus d'hospitalisation chez ALTAO Santé.
 
 Basé en France, en télétravail, hybride possible.`,
-  },
-  {
-    label: 'How I work with AI (CV, LinkedIn Featured, proposals)',
-    // EN is generated from profile.js (aiApproach), so the CV page and this block can't drift apart.
-    // FR is the hand translation of the same principles, in the same order; its links come from profile.js too.
-    en: 'How I work with AI\n\n' + aiApproach.principles.map((pr) => `${pr.title}\n${pr.text}\nSee: ${proofUrl(pr)}`).join('\n\n'),
-    fr: "Ma façon de travailler avec l'IA\n\n" + [
-      {
-        title: "« Fini » veut dire que je l'ai vu marcher",
-        text: "Avant de dire qu'une tâche est finie, je la vérifie sur le produit : des captures aux largeurs d'écran que les gens utilisent, et un agent navigateur qui se connecte à l'app de test sous un type de compte donné. Une requête sur la base vérifie ensuite le résultat.",
-      },
-      {
-        title: 'Une fonctionnalité IA commence par son modèle de menace',
-        text: "Un modèle peut lire un texte écrit par un attaquant : une carte de visite, un e-mail, une page web. Avant d'écrire le prompt, je liste ce que la fonctionnalité ne doit jamais faire, puis je choisis le modèle qui passe ces tests.",
-      },
-      {
-        title: 'Des contrôles en plus là où un bug passerait inaperçu',
-        text: "Sur Piktechs, chaque changement passe les tests unitaires et Playwright en CI, et je suis le seul à valider une mise en production. La facturation, les permissions et tout ce qui touche aux données d'un autre compte ont en plus des vérifications obligatoires et une relecture par un autre modèle que celui qui a écrit le code.",
-      },
-      {
-        title: 'Mesurer avant de croire',
-        text: "Les modèles donnent des réponses différentes au même prompt, et les backtests surestiment les résultats. Je répète chaque test de nombreuses fois, je teste hors échantillon et j'essaie de casser un résultat avant de m'y fier. Ma recherche sur Polymarket n'a trouvé aucun avantage exploitable ; le dépôt publie la méthode et les résultats.",
-      },
-      {
-        title: 'Mettre chaque correction là où la session suivante la lit',
-        text: "J'écris chaque correction dans un fichier que la session d'agent suivante lit (une règle CLAUDE.md, un skill ou une mémoire de projet), le plus ciblé qui marche. Si une règle écrite échoue deux fois, je la remplace par un hook qui bloque l'erreur.",
-      },
-      {
-        title: 'Automatiser ce que je fais deux fois',
-        text: "J'automatise toute tâche que j'ai faite deux fois. Un agent ne tourne seul qu'avec une condition d'arrêt, un budget, un moyen de vérifier son propre travail et un moyen de me joindre, et il s'arrête pour demander avant de dépasser son budget et avant tout mot de passe, publication, mise en production ou suppression irréversible.",
-      },
-    ].map((pr, i) => `${pr.title}\n${pr.text}` + (aiApproach.principles[i] ? `\nVoir (en anglais) : ${proofUrl(aiApproach.principles[i])}` : '')).join('\n\n'),
   },
 ];
 
@@ -111,12 +73,9 @@ Skills: AI Agents · Artificial Intelligence (AI) · Automation · Large Languag
     fr: `Fondateur & Ingénieur IA / Full-Stack - EMM
 Mars 2026 – Aujourd'hui · France
 
-Activité indépendante de conception logicielle : applications web, SaaS et automatisation par l'IA pour des fondateurs, des PME et des agences. Ce que je propose : des agents IA hébergés sur le serveur du client, avec des skills et des connexions MCP sur mesure, la reprise d'applications faites avec des générateurs d'apps IA ou des agents de code (Lovable, Bolt, Cursor, Claude Code), et des fonctionnalités LLM dans des produits existants.
+Activité indépendante de conception logicielle : applications web, SaaS et automatisation par l'IA pour des fondateurs, des PME et des agences.
 
-• Automatisation de navigateur par l'IA avec jev, l'agent navigateur de Browser Use : mon propre orchestrateur de tâches, en service depuis octobre 2026, pilote des navigateurs dédiés depuis le terminal pour saisir, extraire et mettre à jour des données dans des back-offices sans API. Il passe la main à un humain pour les connexions, les captchas et la double authentification, et garde une trace de chaque étape avec sa capture et son coût.
-• Mon propre environnement d'agents, versionné et partagé entre mes machines : des hooks qui transforment une correction que je répète en vérification automatique, des tâches planifiées qui m'alertent quand elles échouent, et des modèles locaux sur une RTX 3080 20 Go : un 35B à mélange d'experts (environ 3B actifs par token) au quotidien et un 180B pour les longs contextes, chacun mesuré avant d'entrer en production. Un hook de routage que j'ai écrit a fait passer la part des skills nécessaires qui se chargent de 57 % à 84 % sur des prompts mis de côté. Visite guidée (en anglais) : https://moubarak.dev/harness
-
-Stack : TypeScript · Python · Next.js · Node.js · Supabase · Docker · API OpenAI, Claude, Gemini · MCP · Browser Use · Claude Code
+Stack : TypeScript · Python · Next.js · Node.js · Supabase · Docker · MCP · Claude Code
 
 Compétences : AI Agents · Artificial Intelligence (AI) · Automation · Large Language Models (LLM) · Software Architecture · Full-Stack Development · Software as a Service (SaaS) · Web Development`,
   },
@@ -139,9 +98,14 @@ Skills: Artificial Intelligence (AI) · Large Language Models (LLM) · Software 
     fr: `Cofondateur & CTO - Piktechs
 Mars 2026 – Aujourd'hui · France
 
-Activité indépendante de conception logicielle : applications web, SaaS et automatisation par l'IA pour des fondateurs, des PME et des agences.
+SaaS B2B pour les équipes commerciales terrain : cartes de visite numériques (NFC/QR), capture et qualification de leads, synchronisation avec le CRM et espaces d'équipe.
 
-Stack : TypeScript · Python · Next.js · Node.js · Supabase · Docker · MCP · Claude Code
+• Seul ingénieur, d'un prototype de deux semaines à un produit en production, avec une application Android sur Google Play depuis le même code (Capacitor).
+• Facturation Stripe en production (portail client, webhooks, offres d'équipe facturées par siège) et espaces de travail multi-locataires protégés par la sécurité au niveau des lignes (RLS) de Postgres.
+• Scanner de cartes de visite par IA : modèle de vision avec quota par utilisateur et OCR sur l'appareil en repli.
+• Tests automatisés dans la CI à chaque push, et un agent navigateur qui vérifie les permissions de chaque offre sur l'app déployée.
+
+Stack : React · TypeScript · Supabase (Postgres, RLS, Edge Functions) · Stripe · Capacitor · Playwright · GitHub Actions · Cloudflare Pages · Claude Code
 
 Compétences : Artificial Intelligence (AI) · Large Language Models (LLM) · Software as a Service (SaaS) · Software Architecture · Full-Stack Development · Supabase · Stripe (Software) · TypeScript · React.js · DevOps`,
   },
@@ -157,14 +121,7 @@ Skills: Web Development · Full-Stack Development · Software Architecture · De
     fr: `CTO - KSUR
 Mars 2026 – Aujourd'hui · France · Maroc
 
-SaaS B2B pour les équipes commerciales terrain : cartes de visite numériques (NFC/QR), capture et qualification de leads, synchronisation avec le CRM et espaces d'équipe.
-
-• Seul ingénieur, d'un prototype de deux semaines à un produit en production, avec une application Android sur Google Play depuis le même code (Capacitor).
-• Facturation Stripe en production (portail client, webhooks, offres d'équipe facturées par siège) et espaces de travail multi-locataires protégés par la sécurité au niveau des lignes (RLS) de Postgres.
-• Scanner de cartes de visite par IA : modèle de vision avec quota par utilisateur et OCR sur l'appareil en repli.
-• Tests automatisés dans la CI à chaque push, et un agent navigateur qui vérifie les permissions de chaque offre sur l'app déployée.
-
-Stack : React · TypeScript · Supabase (Postgres, RLS, Edge Functions) · Stripe · Capacitor · Playwright · GitHub Actions · Cloudflare Pages · Claude Code
+Agence web pour les petites entreprises (agence-ksur.com). J'en dirige la partie technique, la livraison et l'hébergement. Partenaire de THE ICON (the-icon.be), agence belge de marketing et d'accompagnement commercial.
 
 Compétences : Web Development · Full-Stack Development · Software Architecture · DevOps · E-Commerce · Odoo · Search Engine Optimization (SEO) · Internationalization`,
   },
@@ -183,7 +140,10 @@ Skills: Corporate Training · Employee Training · Prompt Engineering · Generat
     fr: `Formateur IA - DRIVECO
 Juillet 2026 · Paris (hybride)
 
-Agence web pour les petites entreprises (agence-ksur.com). J'en dirige la partie technique, la livraison et l'hébergement. Partenaire de THE ICON (the-icon.be), agence belge de marketing et d'accompagnement commercial.
+Deux ateliers ChatGPT, « Make AI work for you », en français et en anglais, pour les équipes de DRIVECO, opérateur de recharge de véhicules électriques.
+
+• Conception des supports dans les deux langues : un deck et dix exercices pratiques (ventes, RH, finance, supply chain, support) sur les connecteurs ChatGPT (Notion, Outlook, SharePoint, Slack) et les GPT personnalisés.
+• Animation des deux sessions, du premier prompt à l'automatisation d'un processus métier complet.
 
 Compétences : Corporate Training · Employee Training · Prompt Engineering · Generative AI · Large Language Models (LLM) · Public Speaking`,
   },
@@ -219,9 +179,8 @@ Compétences : Front-End Development · TypeScript · Python · Web Development 
     en: `Full-Stack & AI Engineer - ALTAO Santé
 September 2021 – September 2022 · Lille
 
-Only software engineer on a new medical platform that helps hospitals correct their discharge summaries.
+Only software engineer on a new medical platform that helps hospitals correct their discharge summaries: 5,000+ documents processed.
 
-• Processed 5,000+ documents through the platform; tests on past documents before rollout estimated the savings for hospitals at €700,000.
 • Ran requirement sessions with doctors, wrote the specs and designed the screens.
 • Integrated the ML prediction models and rule engines supplied by the Data Science team.
 • Deployed and monitored the AWS infrastructure myself (EC2, Route53, Amplify).
@@ -232,9 +191,8 @@ Skills: Vue.js · DevOps · Amazon Web Services (AWS) · PostgreSQL · Python ·
     fr: `Ingénieur Full-Stack & IA - ALTAO Santé
 Septembre 2021 – Septembre 2022 · Lille
 
-Seul ingénieur logiciel d'une nouvelle plateforme médicale qui aide les hôpitaux à corriger leurs comptes rendus de sortie.
+Seul ingénieur logiciel d'une nouvelle plateforme médicale qui aide les hôpitaux à corriger leurs comptes rendus de sortie : plus de 5 000 documents traités.
 
-• Plus de 5 000 documents traités par la plateforme, et 700 000 € d'économies estimées pour les hôpitaux lors des tests sur des documents passés, avant la mise en production.
 • Recueil des besoins avec les médecins, rédaction des spécifications et conception des écrans.
 • Intégration des modèles de prédiction ML et des moteurs de règles fournis par l'équipe Data Science.
 • Déploiement et supervision de l'infrastructure AWS, que je gérais seul (EC2, Route53, Amplify).
@@ -277,7 +235,7 @@ April 2019 – August 2019 · Seclin
 
 Internal R&D tool for the team's MQTT-based interactive payment demos, which it had been debugging by hand.
 
-• Designed and built a dashboard to create, store and replay payment test sets, in place of MQTT requests written by hand; tests before rollout estimated the gain in the team's development speed at 70%.
+• Designed and built a dashboard to create, store and replay payment test sets, in place of MQTT requests written by hand.
 
 Stack: Vue.js, Spring Boot, Java, MQTT, Docker
 
@@ -287,7 +245,7 @@ Avril 2019 – Août 2019 · Seclin
 
 Outil interne de R&D pour les démos de paiement interactives de l'équipe, basées sur MQTT, qu'elle déboguait jusque-là à la main.
 
-• Conception et développement d'un tableau de bord pour créer, stocker et rejouer des jeux de tests de paiement, à la place des requêtes MQTT écrites à la main ; les tests menés avant la mise en production estimaient le gain de vitesse de développement de l'équipe à 70 %.
+• Conception et développement d'un tableau de bord pour créer, stocker et rejouer des jeux de tests de paiement, à la place des requêtes MQTT écrites à la main.
 
 Stack : Vue.js, Spring Boot, Java, MQTT, Docker
 
@@ -336,15 +294,15 @@ Compétences : AI Agents · Test Automation · Software Testing · Large Languag
     project: 'hindsight',
     link: 'https://github.com/emoubarak/hindsight',
     en: `Hindsight - https://github.com/emoubarak/hindsight
-Open-source Claude Code plugin (MIT): a hook searches past session transcripts by meaning and puts the best matches in context. Corrections you keep repeating are logged, and Claude proposes the narrowest place to write the fix (a hook, a skill, a CLAUDE.md rule or a project memory); nothing is written before you say yes. Runs locally with no server or account, and secrets are redacted before anything is written.
+A hook that searches past Claude Code sessions by meaning and puts the best matches in context, and turns repeated corrections into rules you approve. Runs locally. Open source (MIT).
 
-Stack: Python, Claude Code hooks and skills, BM25, embeddings (optional), reciprocal rank fusion
+Stack: Python, Claude Code hooks and skills
 
 Skills: AI Agents · Large Language Models (LLM) · Information Retrieval · Python · Open-Source Software`,
     fr: `Hindsight - https://github.com/emoubarak/hindsight
-Plugin Claude Code open source (MIT) : un hook cherche par le sens dans les anciennes conversations et place les meilleurs passages dans le contexte. Les corrections répétées sont notées, et Claude propose l'endroit le plus ciblé où écrire la correction (un hook, un skill, une règle CLAUDE.md ou une mémoire de projet) ; rien n'est écrit sans votre accord. Tourne en local, sans serveur ni compte, et les secrets sont masqués avant toute écriture.
+Un hook qui cherche par le sens dans les anciennes sessions Claude Code, place les meilleurs passages dans le contexte et transforme les corrections répétées en règles que vous validez. Tourne en local. Open source (MIT).
 
-Stack : Python, hooks et skills Claude Code, BM25, embeddings (optionnels), fusion de classements
+Stack : Python, hooks et skills Claude Code
 
 Compétences : AI Agents · Large Language Models (LLM) · Information Retrieval · Python · Open-Source Software`,
   },
@@ -370,15 +328,15 @@ Compétences : AI Agents · Large Language Models (LLM) · Benchmarking · Devel
     project: 'jev',
     link: 'https://github.com/emoubarak/voice-browser',
     en: `Voice Browser - https://github.com/emoubarak/voice-browser
-Open-source browser extension (MIT), built on jev, Browser Use's browser agent: say a task out loud and it is carried out in your own Chromium profile, already signed in to your accounts. Claude turns the sentence into one or two narrow goals, then jev acts one click or keystroke at a time. No chrome.debugger and no remote-debugging port; it stops on a login, a captcha or a code.
+Browser extension: say a task out loud and an AI agent carries it out in your own browser. Open source (MIT).
 
-Stack: Chrome extension (side panel, native messaging), Python, Claude, jev-ultrafast, Deepgram on Cloudflare Workers AI
+Stack: Chrome extension, Python, Claude, jev (Browser Use), Deepgram
 
 Skills: AI Agents · Browser Automation · Speech Recognition · Large Language Models (LLM) · Python · Open-Source Software`,
     fr: `Voice Browser - https://github.com/emoubarak/voice-browser
-Extension de navigateur open source (MIT), bâtie sur jev, l'agent navigateur de Browser Use : on dit une tâche à voix haute et elle s'exécute dans votre propre profil Chromium, déjà connecté à vos comptes. Claude transforme la phrase en un ou deux objectifs précis, puis jev agit un clic ou une frappe à la fois. Ni chrome.debugger ni port de débogage à distance ; l'extension s'arrête sur une connexion, un captcha ou un code.
+Extension de navigateur : on dit une tâche à voix haute et un agent IA l'exécute dans votre propre navigateur. Open source (MIT).
 
-Stack : extension Chrome (panneau latéral, native messaging), Python, Claude, jev-ultrafast, Deepgram sur Cloudflare Workers AI
+Stack : extension Chrome, Python, Claude, jev (Browser Use), Deepgram
 
 Compétences : AI Agents · Browser Automation · Speech Recognition · Large Language Models (LLM) · Python · Open-Source Software`,
   },
@@ -421,15 +379,15 @@ Compétences : Large Language Models (LLM) · Performance Tuning · Benchmarking
     project: 'signal-bot',
     link: 'https://github.com/emoubarak/signal-bot',
     en: `Signal LLM Bot - https://github.com/emoubarak/signal-bot
-Bot for Signal group chats, called by name in plain language, with no commands to learn; maintained since April 2026 and in use in one group chat since October 2026. It summarizes what was said, explains a message, transcribes voice notes, makes and edits images, searches the web, does exact maths and posts reminders at the time you set. No message is lost while it restarts, and a reminder that came due meanwhile is posted when it is back. Runs in Docker on OpenRouter models, or on a local model through any OpenAI-compatible server, with nothing leaving the machine.
+Bot for Signal group chats, called by name in plain language: summaries, voice-note transcripts, images, web search and reminders. Runs on OpenRouter models or a local one.
 
-Stack: Python, OpenRouter (DeepSeek, Gemini, image models), signal-cli, Docker, tool calling
+Stack: Python, OpenRouter, signal-cli, Docker
 
 Skills: Chatbot Development · Large Language Models (LLM) · AI Agents · Python · Docker`,
     fr: `Signal LLM Bot - https://github.com/emoubarak/signal-bot
-Bot pour les groupes Signal, appelé par son nom en langage courant, sans commande à apprendre ; maintenu depuis avril 2026 et utilisé dans un groupe depuis octobre 2026. Il résume ce qui s'est dit, explique un message, transcrit les vocaux, crée et retouche des images, cherche sur le web, fait des calculs exacts et poste des rappels à l'heure dite. Aucun message n'est perdu pendant un redémarrage, et un rappel arrivé à échéance entre-temps est posté au retour. Tourne dans Docker sur des modèles OpenRouter, ou sur un modèle local via n'importe quel serveur compatible OpenAI, sans que rien ne quitte la machine.
+Bot pour les groupes Signal, appelé par son nom en langage courant : résumés, transcription des vocaux, images, recherche web et rappels. Tourne sur des modèles OpenRouter ou en local.
 
-Stack : Python, OpenRouter (DeepSeek, Gemini, modèles d'image), signal-cli, Docker, appels d'outils
+Stack : Python, OpenRouter, signal-cli, Docker
 
 Compétences : Chatbot Development · Large Language Models (LLM) · AI Agents · Python · Docker`,
   },
@@ -438,15 +396,15 @@ Compétences : Chatbot Development · Large Language Models (LLM) · AI Agents �
     project: 'calcpit',
     link: '',
     en: `CalcPit (archived project)
-Calculators for construction and landscaping (concrete, framing, roofing, electrical, HVAC) that give the quantity to order. Static site with no framework, one config per calculator and every formula tested against hand-worked cases.
+Calculators for construction and landscaping (concrete, framing, roofing, electrical, HVAC) that give the quantity to order.
 
-Stack: JavaScript, Node.js build, Cloudflare Pages and Functions, SEO
+Stack: JavaScript, Node.js, Cloudflare
 
 Skills: Web Development · Search Engine Optimization (SEO) · JavaScript · Product Development`,
     fr: `CalcPit (projet archivé)
-Calculateurs pour la construction et l'aménagement extérieur (béton, charpente, toiture, électricité, chauffage et clim) qui donnent la quantité à commander. Site statique sans framework, une configuration par calculateur et chaque formule testée contre des cas calculés à la main.
+Calculateurs pour la construction et l'aménagement extérieur (béton, charpente, toiture, électricité, chauffage et clim) qui donnent la quantité à commander.
 
-Stack : JavaScript, build Node.js, Cloudflare Pages et Functions, SEO
+Stack : JavaScript, Node.js, Cloudflare
 
 Compétences : Web Development · Search Engine Optimization (SEO) · JavaScript · Product Development`,
   },
@@ -455,15 +413,15 @@ Compétences : Web Development · Search Engine Optimization (SEO) · JavaScript
     project: 'calcpit',
     link: '',
     en: `Lumber Calculator (archived project)
-Android app of framing and sheet-goods calculators, generated from the same tested formulas as CalcPit. It reads feet and inches as people type them (8' 6 1/2"), saves results into jobs that export a material list, and works offline with no account and no network request.
+Android app of framing and sheet-goods calculators that exports a material list per job and works offline.
 
-Stack: React Native, Expo, JavaScript, Google Play
+Stack: React Native, Expo
 
 Skills: Mobile Application Development · React Native · Android Development · JavaScript`,
     fr: `Lumber Calculator (projet archivé)
-Application Android de calculateurs de charpente et de panneaux, générée à partir des mêmes formules testées que CalcPit. Elle lit les pieds et pouces tels qu'on les tape (8' 6 1/2"), range les résultats dans des chantiers qui exportent une liste de matériaux, et fonctionne hors ligne, sans compte ni requête réseau.
+Application Android de calculateurs de charpente et de panneaux, qui exporte une liste de matériaux par chantier et fonctionne hors ligne.
 
-Stack : React Native, Expo, JavaScript, Google Play
+Stack : React Native, Expo
 
 Compétences : Mobile Application Development · React Native · Android Development · JavaScript`,
   },
@@ -472,15 +430,15 @@ Compétences : Mobile Application Development · React Native · Android Develop
     project: 'pdfold',
     link: '',
     en: `PDFold (archived project)
-Vision-model pipeline converting PDFs to structured Markdown, built as a SaaS: long-running conversion jobs (streamed progress, quotas, cancellation) and Stripe subscriptions behind an idempotent webhook that handles refunds and disputes.
+SaaS that converted PDFs to structured Markdown with a vision model, with Stripe subscriptions.
 
-Stack: Next.js, TypeScript, OpenRouter, Stripe, Supabase, Netlify, Resend
+Stack: Next.js, TypeScript, OpenRouter, Stripe, Supabase
 
 Skills: Large Language Models (LLM) · Optical Character Recognition (OCR) · Software as a Service (SaaS) · Next.js · TypeScript · Stripe (Software)`,
     fr: `PDFold (projet archivé)
-Pipeline à modèle de vision qui convertit les PDF en Markdown structuré, construit comme un SaaS : conversions longues (progression en direct, quotas, annulation) et abonnements Stripe derrière un webhook idempotent qui gère remboursements et litiges.
+SaaS qui convertissait les PDF en Markdown structuré avec un modèle de vision, avec abonnements Stripe.
 
-Stack : Next.js, TypeScript, OpenRouter, Stripe, Supabase, Netlify, Resend
+Stack : Next.js, TypeScript, OpenRouter, Stripe, Supabase
 
 Compétences : Large Language Models (LLM) · Optical Character Recognition (OCR) · Software as a Service (SaaS) · Next.js · TypeScript · Stripe (Software)`,
   },
@@ -489,13 +447,13 @@ Compétences : Large Language Models (LLM) · Optical Character Recognition (OCR
     project: 'ai-visibility',
     link: 'https://apify.com/emoubarak/ai-search-visibility-tracker',
     en: `AI Search Visibility Tracker - https://apify.com/emoubarak/ai-search-visibility-tracker
-Self-service tool measuring how AI answer engines describe a brand across ChatGPT, Perplexity, Gemini and Google AI Overviews. It asks each prompt several times per engine (3 by default, up to 5) and reports rates with the sample count, Google AI Overviews results per market, and what changed since last week. Callable by AI agents through MCP.
+Measures how ChatGPT, Perplexity, Gemini and Google AI Overviews describe a brand, and what changed since last week. Callable by AI agents through MCP.
 
 Stack: TypeScript, Node.js, Apify, MCP, OpenRouter
 
 Skills: Generative Engine Optimization · Answer Engine Optimization · Search Engine Optimization (SEO) · Large Language Models (LLM) · AI Agents · Model Context Protocol (MCP) · TypeScript · Node.js`,
     fr: `AI Search Visibility Tracker - https://apify.com/emoubarak/ai-search-visibility-tracker
-Outil en libre-service qui mesure comment les moteurs de réponse IA décrivent une marque sur ChatGPT, Perplexity, Gemini et Google AI Overviews. Il pose chaque prompt plusieurs fois par moteur (3 par défaut, jusqu'à 5) et donne des taux avec le nombre d'essais, les résultats de Google AI Overviews par marché, et ce qui a changé depuis la semaine précédente. Un agent IA peut l'appeler via MCP.
+Mesure comment ChatGPT, Perplexity, Gemini et Google AI Overviews décrivent une marque, et ce qui a changé depuis la semaine précédente. Un agent IA peut l'appeler via MCP.
 
 Stack : TypeScript, Node.js, Apify, MCP, OpenRouter
 
@@ -524,13 +482,13 @@ Compétences : Automation · Generative AI · Python`,
     project: 'polymarket',
     link: 'https://github.com/emoubarak/polymarket-updown-lab',
     en: `Polymarket Up/Down Lab - Algorithmic Edge Research on Prediction Markets
-Backtests and live paper trading on Polymarket's 5 and 15 minute crypto markets: about 12,000 simulated trades across 75 configurations. Result: no tradable edge after fees.
+Backtests and live paper trading on Polymarket's 5 and 15 minute crypto markets. Result: no tradable edge after fees.
 
 Stack: Python, Go, WebSockets
 
 Skills: System Architecture · Algorithmic Trading · Quantitative Analytics · Data Analysis · Blockchain · WebSocket · Python · Go`,
     fr: `Polymarket Up/Down Lab - Recherche d'edge algorithmique sur les marchés de prédiction
-Backtests et trading simulé en conditions réelles sur les marchés crypto de 5 et 15 minutes de Polymarket : environ 12 000 trades simulés sur 75 configurations. Résultat : aucun avantage exploitable après les frais.
+Backtests et trading simulé en conditions réelles sur les marchés crypto de 5 et 15 minutes de Polymarket. Résultat : aucun avantage exploitable après les frais.
 
 Stack : Python, Go, WebSockets
 
@@ -681,15 +639,15 @@ Compétences : Web Development · Web Design · Local SEO`,
     project: 'the-icon',
     link: 'https://the-icon.be/',
     en: `THE ICON - https://the-icon.be/
-Client work. Website for THE ICON, a Belgian digital marketing and sales support agency: their services, three offer tiers, method and results, plus two calculators (ad ROI, lost leads). Swiss brutalist design in static HTML, CSS and JS with no build step, deployed to OVH on every push.
+Client work. Website for THE ICON, a Belgian digital marketing and sales support agency: services, offers, results and two calculators (ad ROI, lost leads).
 
-Stack: HTML, CSS, JavaScript (GSAP, Lenis), GitHub Actions, OVH
+Stack: HTML, CSS, JavaScript, GitHub Actions, OVH
 
 Skills: Web Development · Web Design · Lead Generation · Search Engine Optimization (SEO)`,
     fr: `THE ICON - https://the-icon.be/
-Projet client. Site de THE ICON, agence belge de marketing digital et d'accompagnement commercial : leurs services, trois formules, leur méthode et leurs résultats, plus deux calculateurs (rentabilité publicitaire, demandes perdues). Design suisse brutaliste en HTML, CSS et JS statiques sans étape de build, mis en ligne sur OVH à chaque push.
+Projet client. Site de THE ICON, agence belge de marketing digital et d'accompagnement commercial : services, formules, résultats et deux calculateurs (rentabilité publicitaire, demandes perdues).
 
-Stack : HTML, CSS, JavaScript (GSAP, Lenis), GitHub Actions, OVH
+Stack : HTML, CSS, JavaScript, GitHub Actions, OVH
 
 Compétences : Web Development · Web Design · Lead Generation · Search Engine Optimization (SEO)`,
   },
@@ -796,15 +754,15 @@ Compétences : Web Development · Web Design · Pre-Sales`,
     project: 'atandem',
     link: 'https://atandemagency.com/',
     en: `Atandem Agency - https://atandemagency.com/
-Client work. Website for T&EM, an integrated agency in Vienna: a scroll-driven horizontal journey on the home page, an interactive 3D tandem bike on the contact page, and a small admin to add, hide or back up languages (English live, German ready and hidden). Cookie consent with analytics off by default.
+Client work. Website for T&EM, an integrated agency in Vienna: a horizontal scroll journey, an interactive 3D tandem bike and a small admin for the languages.
 
-Stack: Astro, Three.js, PHP (translation admin), Vitest, Playwright, Hostinger
+Stack: Astro, Three.js, PHP
 
 Skills: Web Development · Web Design · Three.js · Internationalization`,
     fr: `Atandem Agency - https://atandemagency.com/
-Projet client. Site de T&EM, agence intégrée à Vienne : un parcours horizontal piloté par le défilement sur l'accueil, un tandem en 3D interactif sur la page contact, et une petite administration pour ajouter, masquer ou sauvegarder les langues (anglais en ligne, allemand prêt et masqué). Bandeau de consentement avec mesure d'audience désactivée par défaut.
+Projet client. Site de T&EM, agence intégrée à Vienne : un parcours horizontal au défilement, un tandem en 3D interactif et une petite administration des langues.
 
-Stack : Astro, Three.js, PHP (administration des traductions), Vitest, Playwright, Hostinger
+Stack : Astro, Three.js, PHP
 
 Compétences : Web Development · Web Design · Three.js · Internationalization`,
   },
@@ -813,15 +771,15 @@ Compétences : Web Development · Web Design · Three.js · Internationalization
     project: 'driveco',
     link: '',
     en: `DRIVECO ChatGPT workshop material
-Material for two corporate sessions, in French and English, for DRIVECO, an EV charging operator: a deck in both languages and a bilingual site of hands-on demos (partner email, sales, marketing, HR, finance, supply chain, support, building a custom GPT live, Deep Research, Canvas), most with their setup, sample data, prompt and expected output, plus custom GPT examples, a FAQ assistant and a quiz.
+Material for two corporate sessions, in French and English: a deck and a bilingual site of hands-on demos (sales, marketing, HR, finance, supply chain, support, custom GPTs).
 
-Stack: HTML, CSS, JavaScript, ChatGPT, GitHub Actions
+Stack: HTML, CSS, JavaScript, ChatGPT
 
 Skills: Corporate Training · Prompt Engineering · Generative AI · Public Speaking`,
     fr: `Support de l'atelier ChatGPT pour DRIVECO
-Supports de deux sessions en entreprise, en français et en anglais, pour DRIVECO, opérateur de recharge de véhicules électriques : un deck dans les deux langues et un site bilingue de démos pratiques (e-mail partenaire, ventes, marketing, RH, finance, supply chain, support, création d'un GPT personnalisé en direct, Deep Research, Canvas), la plupart avec leur mise en place, leurs données d'exemple, leur prompt et le résultat attendu, plus des exemples de GPT personnalisés, un GPT de FAQ et un quiz.
+Supports de deux sessions en entreprise, en français et en anglais : un deck et un site bilingue de démos pratiques (ventes, marketing, RH, finance, supply chain, support, GPT personnalisés).
 
-Stack : HTML, CSS, JavaScript, ChatGPT, GitHub Actions
+Stack : HTML, CSS, JavaScript, ChatGPT
 
 Compétences : Corporate Training · Prompt Engineering · Generative AI · Public Speaking`,
   },
@@ -830,15 +788,15 @@ Compétences : Corporate Training · Prompt Engineering · Generative AI · Publ
     project: 'emm',
     link: '',
     en: `EMM company admin tool (private)
-Back-office for my own company, which issues all its quotes and invoices: PDF quotes and invoices whose legal mentions follow the client's type and country, supplier bills, expense notes, accounting, and VAT return lines computed from the data. Every edit is committed to git automatically.
+Back-office of my own company: quotes, invoices, supplier bills, expense notes, accounting and VAT.
 
-Stack: HTML, CSS, JavaScript, pdf-lib, Node.js, Docker, git
+Stack: HTML, CSS, JavaScript, Node.js, Docker
 
 Skills: Full-Stack Development · Accounting Software · JavaScript`,
     fr: `Outil de gestion d'EMM (privé)
-Back-office de ma société, qui émet tous ses devis et factures : devis et factures PDF dont les mentions légales suivent le type et le pays du client, factures fournisseurs, notes de frais, comptabilité, et lignes de déclaration de TVA calculées à partir des données. Chaque modification est enregistrée dans git automatiquement.
+Back-office de ma société : devis, factures, factures fournisseurs, notes de frais, comptabilité et TVA.
 
-Stack : HTML, CSS, JavaScript, pdf-lib, Node.js, Docker, git
+Stack : HTML, CSS, JavaScript, Node.js, Docker
 
 Compétences : Full-Stack Development · Accounting Software · JavaScript`,
   },
@@ -847,17 +805,15 @@ Compétences : Full-Stack Development · Accounting Software · JavaScript`,
     project: 'ksur',
     link: '',
     en: `KSUR internal tools (private)
-- Quote and invoice generator for the agency (VAT in dirhams, delivery notes, PDF export).
-- Agency hosting: one Apache VPS (Let's Encrypt) serving the agency site, its demo subdomains and five client sites, with push-to-deploy by GitHub webhook and a daily check of each client site's mailbox and contact form, with an alert when one fails.
+Quote and invoice generator for the agency, and the hosting of its client sites, deployed on every push.
 
-Stack: JavaScript, jsPDF, html2canvas, bash, Apache, GitHub Actions
+Stack: JavaScript, bash, Apache, GitHub Actions
 
 Skills: DevOps · Linux · JavaScript · Web Hosting`,
     fr: `Outils internes de KSUR (privés)
-- Générateur de devis et factures de l'agence (TVA en dirhams, bons de livraison, export PDF).
-- Hébergement de l'agence : un VPS Apache (Let's Encrypt) qui sert le site de l'agence, ses sous-domaines de démo et cinq sites clients, avec déploiement au push par webhook GitHub et vérification quotidienne de la messagerie et du formulaire de contact de chaque site client, avec une alerte en cas d'échec.
+Générateur de devis et factures de l'agence, et hébergement de ses sites clients, déployés à chaque push.
 
-Stack : JavaScript, jsPDF, html2canvas, bash, Apache, GitHub Actions
+Stack : JavaScript, bash, Apache, GitHub Actions
 
 Compétences : DevOps · Linux · JavaScript · Web Hosting`,
   },
@@ -906,15 +862,15 @@ Compétences : C (Programming Language) · Algorithms · Data Structures`,
     project: 'content',
     link: '',
     en: `Gravity Candy
-Channel of "satisfying" physics simulations for Shorts and TikTok, made from code, with no generative AI and no cost per video: vertical 1080×1920 at 60 fps, with a note on each collision (synthesized or recorded CC0 instruments). Formats include merges, escapes, pendulums, dominoes, a Galton board and sand; a "director" renders several seeds of each simulation and keeps the best one.
+Channel of "satisfying" physics simulations for Shorts and TikTok, made from code, with a note on each collision.
 
-Stack: Python, numpy, scipy, pymunk, skia-python, ffmpeg, audio synthesis and loudness normalization
+Stack: Python, numpy, pymunk, skia-python, ffmpeg
 
 Skills: Python · Simulation · Video Production · Content Creation · Audio Processing`,
     fr: `Gravity Candy
-Chaîne de simulations physiques « satisfaisantes » pour Shorts et TikTok, faites par le code, sans IA générative ni coût par vidéo : format vertical 1080×1920 à 60 i/s, avec une note sur chaque choc (instruments synthétisés ou enregistrés libres de droits). Parmi les formats : fusions, évasions, pendules, dominos, planche de Galton et sable ; un « réalisateur » lance plusieurs tirages (seeds) de chaque simulation et garde le meilleur.
+Chaîne de simulations physiques « satisfaisantes » pour Shorts et TikTok, faites par le code, avec une note sur chaque choc.
 
-Stack : Python, numpy, scipy, pymunk, skia-python, ffmpeg, synthèse audio et normalisation du volume
+Stack : Python, numpy, pymunk, skia-python, ffmpeg
 
 Compétences : Python · Simulation · Video Production · Content Creation · Audio Processing`,
   },
@@ -940,15 +896,15 @@ Compétences : Content Creation · Generative AI · Video Production · Storytel
     project: 'content',
     link: '',
     en: `Le Hotfix (discontinued)
-Satirical French tech-news channel on YouTube and TikTok in the style of Fireship, produced by a scripted pipeline: research, script, voice, memes, animated shots and editing, with an editing pace calibrated on Fireship's own videos. The accounts later became Gravity Candy.
+Satirical French tech-news channel on YouTube and TikTok, produced by a scripted pipeline: research, script, voice, animated shots and editing.
 
-Stack: Node.js, HyperFrames (HTML to MP4), Python, ElevenLabs, Gemini, ffmpeg
+Stack: Node.js, HyperFrames, Python, ElevenLabs, Gemini, ffmpeg
 
 Skills: Content Creation · Video Production · Generative AI · Automation`,
     fr: `Le Hotfix (arrêté)
-Chaîne francophone d'actu tech satirique sur YouTube et TikTok, dans l'esprit de Fireship, produite par un pipeline automatisé : recherche, script, voix, mèmes, plans animés et montage, avec un rythme de montage calé sur des vidéos de Fireship. Les comptes sont ensuite devenus Gravity Candy.
+Chaîne francophone d'actu tech satirique sur YouTube et TikTok, produite par un pipeline automatisé : recherche, script, voix, plans animés et montage.
 
-Stack : Node.js, HyperFrames (HTML vers MP4), Python, ElevenLabs, Gemini, ffmpeg
+Stack : Node.js, HyperFrames, Python, ElevenLabs, Gemini, ffmpeg
 
 Compétences : Content Creation · Video Production · Generative AI · Automation`,
   },
@@ -957,15 +913,15 @@ Compétences : Content Creation · Video Production · Generative AI · Automati
     project: 'internal',
     link: '',
     en: `car-sourcing-nl-fr (private tool)
-Car sourcing from the Netherlands for resale in France, built on browser-agents. It collects listings from Dutch and French marketplaces, reads plates and photos with a vision model, checks the Dutch vehicle register, then estimates the French resale price from the 15 closest comparables (median and a prudent first quartile), the repair costs and the margin after import costs.
+Finds cars in the Netherlands for resale in France: collects listings, reads photos with a vision model, checks the Dutch vehicle register and estimates the margin.
 
-Stack: Python, SQLite, browser agents (jev), OpenRouter vision model, RDW open data
+Stack: Python, SQLite, browser agents, OpenRouter
 
 Skills: Data Engineering · AI Agents · Python · Pricing Analysis`,
     fr: `car-sourcing-nl-fr (outil privé)
-Sourcing de voitures aux Pays-Bas pour la revente en France, bâti sur browser-agents. Il collecte les annonces de sites néerlandais et français, lit plaques et photos avec un modèle de vision, interroge le registre néerlandais des véhicules, puis estime le prix de revente en France à partir des 15 comparables les plus proches (médiane et premier quartile prudent), le coût des réparations et la marge après frais d'import.
+Repère des voitures aux Pays-Bas pour la revente en France : collecte des annonces, lecture des photos par un modèle de vision, registre néerlandais des véhicules et estimation de la marge.
 
-Stack : Python, SQLite, agents navigateur (jev), modèle de vision OpenRouter, données ouvertes RDW
+Stack : Python, SQLite, agents navigateur, OpenRouter
 
 Compétences : Data Engineering · AI Agents · Python · Pricing Analysis`,
   },
@@ -974,15 +930,15 @@ Compétences : Data Engineering · AI Agents · Python · Pricing Analysis`,
     project: 'internal',
     link: '',
     en: `Personal dashboard (private tool)
-Installable web app that gathers the GitHub tickets of all my accounts and organizations as a list and a kanban, a CalDAV calendar, notes and files per project, and terminals in the page. Each ticket can be handed to Claude or to a browser agent in one click.
+Web app that gathers my GitHub tickets, calendar, notes and terminals in one page.
 
-Stack: Python (standard library), GitHub GraphQL, CalDAV, xterm.js, vanilla JavaScript
+Stack: Python, GitHub GraphQL, CalDAV, JavaScript
 
 Skills: Full-Stack Development · Python · API Integration · Productivity Tools`,
     fr: `Tableau de bord personnel (outil privé)
-Application web installable qui rassemble les tickets GitHub de tous mes comptes et organisations en liste et en kanban, un agenda CalDAV, des notes et fichiers par projet, et des terminaux dans la page. Chaque ticket se confie à Claude ou à un agent navigateur en un clic.
+Application web qui rassemble mes tickets GitHub, mon agenda, mes notes et mes terminaux dans une page.
 
-Stack : Python (bibliothèque standard), GitHub GraphQL, CalDAV, xterm.js, JavaScript natif
+Stack : Python, GitHub GraphQL, CalDAV, JavaScript
 
 Compétences : Full-Stack Development · Python · API Integration · Productivity Tools`,
   },
@@ -991,15 +947,15 @@ Compétences : Full-Stack Development · Python · API Integration · Productivi
     project: 'internal',
     link: 'https://github.com/emoubarak/hindsight',
     en: `Claude Code workspace (private, public spin-off: Hindsight)
-My Claude Code setup, versioned and synced between my machines: global rules, my own skills and installed ones, catalogued with how often my sessions use each one, and hooks that guard the file system. Each week I review my sessions and turn the corrections I keep repeating into rules or hooks. The memory and learning part is open source as Hindsight. Tour: https://moubarak.dev/harness
+My Claude Code setup, versioned and synced between my machines: rules, skills and hooks.
 
-Stack: Python, bash, systemd, Claude Code hooks and skills
+Stack: Python, bash, systemd
 
 Skills: AI Agents · Developer Tools · Automation · Python`,
     fr: `Espace de travail Claude Code (privé, version publique : Hindsight)
-Ma configuration Claude Code, versionnée et synchronisée entre mes machines : règles globales, skills maison et skills installés, recensés avec le nombre de fois où mes sessions utilisent chacun, et des hooks qui protègent le système de fichiers. Chaque semaine, je relis mes sessions et je transforme les corrections que je répète en règles ou en hooks. La partie mémoire et apprentissage est en open source sous le nom Hindsight. Visite guidée (en anglais) : https://moubarak.dev/harness
+Ma configuration Claude Code, versionnée et synchronisée entre mes machines : règles, skills et hooks.
 
-Stack : Python, bash, systemd, hooks et skills Claude Code
+Stack : Python, bash, systemd
 
 Compétences : AI Agents · Developer Tools · Automation · Python`,
   },
@@ -1008,15 +964,15 @@ Compétences : AI Agents · Developer Tools · Automation · Python`,
     project: 'internal',
     link: '',
     en: `Home lab tooling (private)
-A service manager page (start, stop, enable at boot and logs for each service, with uptime monitors declared in a config file) and personal scripts, including a virtual screen for game streaming and encrypted backups with restic.
+Service manager page for my home server, with uptime monitoring and encrypted backups.
 
-Stack: Python, bash, systemd, podman-compose, Uptime Kuma, restic
+Stack: Python, bash, systemd, Podman, restic
 
 Skills: Linux · DevOps · Automation · Python`,
     fr: `Outillage du serveur maison (privé)
-Une page de gestion des services (démarrer, arrêter, lancer au démarrage et journaux pour chaque service, avec des sondes de disponibilité déclarées dans un fichier de configuration) et des scripts personnels, dont un écran virtuel pour le streaming de jeux et des sauvegardes chiffrées avec restic.
+Page de gestion des services de mon serveur maison, avec surveillance de disponibilité et sauvegardes chiffrées.
 
-Stack : Python, bash, systemd, podman-compose, Uptime Kuma, restic
+Stack : Python, bash, systemd, Podman, restic
 
 Compétences : Linux · DevOps · Automation · Python`,
   },
@@ -1025,15 +981,15 @@ Compétences : Linux · DevOps · Automation · Python`,
     project: 'strata',
     link: 'https://huggingface.co/emoubarak/WebJev-35B-A3B-GGUF',
     en: `Local inference lab - https://huggingface.co/emoubarak/WebJev-35B-A3B-GGUF
-Local LLM stack on a mini PC with an external GPU: llama.cpp (CUDA and Vulkan), llama-swap and Open WebUI, with dated benchmarks. Published WebJev-35B-A3B-GGUF, GGUF conversions of Lexmount's browser-agent decision model: 409 downloads on Hugging Face (Nov 2026), and its 4-bit file makes the same decisions as the 8-bit one on 52 of 54 browser steps replayed from real tasks.
+Local LLMs on a mini PC with an external GPU, and a published GGUF conversion of a browser-agent decision model.
 
-Stack: llama.cpp, llama-swap, CUDA, Vulkan, Open WebUI, bash
+Stack: llama.cpp, llama-swap, CUDA, Vulkan
 
 Skills: Large Language Models (LLM) · Performance Tuning · Benchmarking · Linux`,
     fr: `Laboratoire d'inférence locale - https://huggingface.co/emoubarak/WebJev-35B-A3B-GGUF
-Stack de LLM locaux sur un mini PC avec carte graphique externe : llama.cpp (CUDA et Vulkan), llama-swap et Open WebUI, avec des mesures datées. Publication de WebJev-35B-A3B-GGUF, des conversions GGUF du modèle de décision pour agents navigateur de Lexmount : 409 téléchargements sur Hugging Face (nov. 2026), et son fichier 4 bits prend les mêmes décisions que le 8 bits sur 52 des 54 étapes de navigation rejouées depuis de vraies tâches.
+LLM locaux sur un mini PC avec carte graphique externe, et une conversion GGUF publiée d'un modèle de décision pour agents navigateur.
 
-Stack : llama.cpp, llama-swap, CUDA, Vulkan, Open WebUI, bash
+Stack : llama.cpp, llama-swap, CUDA, Vulkan
 
 Compétences : Large Language Models (LLM) · Performance Tuning · Benchmarking · Linux`,
   },
@@ -1042,15 +998,15 @@ Compétences : Large Language Models (LLM) · Performance Tuning · Benchmarking
     project: 'polymarket',
     link: 'https://github.com/emoubarak/polymarket-updown-lab/tree/main/market-maker',
     en: `Polymarket BTC 5-minute market maker - https://github.com/emoubarak/polymarket-updown-lab/tree/main/market-maker
-Follow-up to the Polymarket lab: a Go market maker for the 5-minute Bitcoin Up/Down markets, quoting from Φ(d2) with EWMA volatility and Avellaneda-Stoikov inventory skew, signing its own EIP-712 orders, with a paper simulator that models queue position. Pricing path about 114 ns with zero allocations. No delta-neutral configuration out of 8 came out net-positive after fees.
+Follow-up to the Polymarket lab: a market maker in Go for the 5-minute Bitcoin markets, tested in a paper simulator.
 
-Stack: Go, WebSockets, secp256k1 / EIP-712
+Stack: Go, WebSockets
 
 Skills: Algorithmic Trading · Go · Low-Latency Systems · Quantitative Analytics`,
     fr: `Market maker Polymarket BTC 5 minutes - https://github.com/emoubarak/polymarket-updown-lab/tree/main/market-maker
-Suite du Polymarket Lab : un market maker en Go pour les marchés Bitcoin Up/Down de 5 minutes, qui cote à partir de Φ(d2) avec une volatilité EWMA et un décalage d'inventaire Avellaneda-Stoikov, signe lui-même ses ordres EIP-712 et s'accompagne d'un simulateur qui tient compte de la position dans la file d'attente. Calcul du prix en 114 ns environ sans allocation. Aucune des 8 configurations delta-neutres testées n'est rentable une fois les frais déduits.
+Suite du Polymarket Lab : un market maker en Go pour les marchés Bitcoin de 5 minutes, testé en simulation.
 
-Stack : Go, WebSockets, secp256k1 / EIP-712
+Stack : Go, WebSockets
 
 Compétences : Algorithmic Trading · Go · Low-Latency Systems · Quantitative Analytics`,
   },
@@ -1059,15 +1015,15 @@ Compétences : Algorithmic Trading · Go · Low-Latency Systems · Quantitative 
     project: 'research',
     link: '',
     en: `pump.fun data engine (private research)
-24/7 collector and pre-registered statistical research on Solana memecoin launches: what brings buyers to a new coin, and how the creator's own buys and sales change that flow. Collector lag p95 0.22 s. Of 24 pre-registered tests, 8 held after correction for multiple testing; with shuffled labels, none did.
+Data collector and statistical research on Solana token launches.
 
-Stack: Python, websockets, httpx, Parquet, DuckDB, scikit-learn, statsmodels, Helius
+Stack: Python, Parquet, DuckDB, scikit-learn
 
 Skills: Data Engineering · Statistics · Blockchain · Python`,
     fr: `Moteur de données pump.fun (recherche privée)
-Collecteur en continu et recherche statistique pré-enregistrée sur les lancements de memecoins Solana : ce qui attire des acheteurs sur un nouveau coin, et comment les achats et les ventes de son créateur modifient ce flux. Latence p95 du collecteur : 0,22 s. Sur 24 tests pré-enregistrés, 8 ont tenu après correction pour tests multiples ; avec des labels mélangés, aucun.
+Collecteur de données et recherche statistique sur les lancements de tokens Solana.
 
-Stack : Python, websockets, httpx, Parquet, DuckDB, scikit-learn, statsmodels, Helius
+Stack : Python, Parquet, DuckDB, scikit-learn
 
 Compétences : Data Engineering · Statistics · Blockchain · Python`,
   },
@@ -1076,13 +1032,13 @@ Compétences : Data Engineering · Statistics · Blockchain · Python`,
     project: 'research',
     link: '',
     en: `Fiverr keyword market study (private research)
-A complete extraction of Fiverr's keyword research data, to position my freelance offer, then a page-1 competition analysis ending in a shortlist of opportunities, each read and judged by hand.
+Study of Fiverr's keyword data and page-1 competition, to position my freelance offer.
 
 Stack: Python
 
 Skills: Market Research · Data Analysis · Python`,
     fr: `Étude de marché des mots-clés Fiverr (recherche privée)
-Extraction complète des données de recherche de mots-clés de Fiverr pour positionner mon offre freelance, puis une analyse de la concurrence en première page, jusqu'à une liste courte d'opportunités, chacune lue et jugée à la main.
+Étude des mots-clés de Fiverr et de la concurrence en première page, pour positionner mon offre freelance.
 
 Stack : Python
 
@@ -1171,22 +1127,14 @@ To get started: a paid audit or a 5 to 10 day proof of concept with one measurab
 Pour démarrer : un audit payant ou une preuve de concept de 5 à 10 jours, avec un livrable mesurable.`,
 };
 
-// ===== Measured proof (every number is verifiable; no rounding up; estimates stay in their experience block) =====
+// ===== Proof (kept to usage facts since 2026-12-12; the rest is for interviews) =====
 const proof = {
   en: `- ALTAO Santé, medical platform for hospitals where I was the only software engineer: 5,000+ documents processed.
 - Board of Cyber: three years on Security Rating®, a cyber-rating SaaS used by 200+ organizations.
-- Polymarket Up/Down Lab: about 12,000 paper trades across 75 strategy configurations (strategy, coin, time frame), settled against the Chainlink oracle; result: no tradable edge after fees.
-- Piktechs AI card scanner: of four cheap vision models tested on the same photos, two obeyed a prompt-injection card and one errored; the fallback is the one that resisted.
-- A 180B mixture-of-experts model (about 6B active per token) run locally on a mini PC with an RTX 3080 20 GB over OCuLink: about 2,000 tokens/s prompt read and 110 to 204 tokens/s generation, published with the scripts to reproduce them.
-- WebJev-35B-A3B-GGUF, my GGUF conversion of a browser-agent decision model: 409 downloads on Hugging Face (Nov 2026); its 4-bit file makes the same decisions as the 8-bit one on 52 of 54 browser steps replayed from real tasks.
-- DRIVECO: two paid ChatGPT workshops (FR/EN) for its teams, with a public testimonial from its Chief People Officer.`,
+- DRIVECO: two ChatGPT workshops (FR/EN) for its teams, with a public testimonial from its Chief People Officer.`,
   fr: `- ALTAO Santé, plateforme médicale pour les hôpitaux dont j'étais le seul ingénieur logiciel : plus de 5 000 documents traités.
 - Board of Cyber : trois ans sur Security Rating®, SaaS de notation cyber utilisé par plus de 200 organisations.
-- Polymarket Up/Down Lab : environ 12 000 trades simulés sur 75 configurations (stratégie, crypto, durée), réglés sur l'oracle Chainlink ; résultat : aucun avantage exploitable une fois les frais déduits.
-- Scanner de cartes IA de Piktechs : sur quatre modèles de vision bon marché testés sur les mêmes photos, deux ont obéi à une carte piégée par injection de prompt et un a planté ; le modèle de repli est celui qui a résisté.
-- Un modèle de 180B à mélange d'experts (environ 6B actifs par token) en local sur un mini PC avec une RTX 3080 20 Go en OCuLink : environ 2 000 tokens/s en lecture du prompt et 110 à 204 tokens/s en génération, publiés avec les scripts pour refaire les mesures.
-- WebJev-35B-A3B-GGUF, ma conversion GGUF d'un modèle de décision pour agents navigateur : 409 téléchargements sur Hugging Face (nov. 2026) ; son fichier 4 bits prend les mêmes décisions que le 8 bits sur 52 des 54 étapes de navigation rejouées depuis de vraies tâches.
-- DRIVECO : deux ateliers ChatGPT payés (FR/EN) pour ses équipes, avec un témoignage public de sa DRH.`,
+- DRIVECO : deux ateliers ChatGPT (FR/EN) pour ses équipes, avec un témoignage public de sa DRH.`,
 };
 
 // ===== Client words (published publicly by the people quoted) =====
@@ -2028,9 +1976,9 @@ const eduBlocks = pair(education);
     </div>
   </section>
 
-  <!-- Measured proof -->
+  <!-- Proof -->
   <section class="mb-12" data-section="proof">
-    <h2 class="font-mono text-xs font-bold text-muted uppercase tracking-widest mb-6">Measured proof</h2>
+    <h2 class="font-mono text-xs font-bold text-muted uppercase tracking-widest mb-6">Proof</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       {proofBlocks.map((b) => (
         <div class="b-border bg-paper dark:bg-dark-surface">

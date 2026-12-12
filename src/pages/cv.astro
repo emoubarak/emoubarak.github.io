@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
-import { identity, experiences, education, techGroups, interests, projects, aiApproach } from '../data/profile.js';
+import { identity, experiences, education, techGroups, interests, projects } from '../data/profile.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const href = (h: string) => (h.startsWith('/') ? `${base}${h}` : h);
@@ -14,7 +14,6 @@ const md = (t: string) => esc(t)
   .replace(/==(.+?)==/g, '<strong class="font-semibold text-[var(--accent)]">$1</strong>');
 const toc = [
   { id: 'profile', label: 'Profile' },
-  { id: 'ai', label: 'How I work with AI' },
   { id: 'experience', label: 'Experience' },
   { id: 'education', label: 'Education' },
   { id: 'skills', label: 'Technical expertise' },
@@ -54,25 +53,9 @@ const toc = [
       <section id="profile" data-toc-section>
         <p class="t-eyebrow mb-5">Profile</p>
         <p class="t-statement !text-[clamp(1.45rem,1.1rem+1.3vw,2.25rem)] !font-medium">
-          Full-stack and AI engineer. Three years on a cyber-rating SaaS used by 200+ organizations, one as the only engineer of a hospital platform, now CTO of a B2B SaaS in production. I have experimented with LLMs since ChatGPT launched in November 2022. I test my SaaS with a browser agent and choose the model behind an AI feature by attacking the candidates with prompt injection.
+          Full-stack and AI engineer. Three years on a cyber-rating SaaS used by 200+ organizations, one as the only engineer of a hospital platform, now CTO of a B2B SaaS in production.
         </p>
         <p class="t-meta mt-6">{identity.location.en} · {identity.languages.en}</p>
-      </section>
-
-      <!-- How I work with AI -->
-      <section id="ai" data-toc-section>
-        <p class="t-eyebrow mb-3">Approach</p>
-        <h2 class="t-h2">How I work with AI</h2>
-        <p class="text-2 text-[1.12rem] leading-relaxed mt-5 max-w-[60ch]">{aiApproach.intro.en}</p>
-        <div class="grid md:grid-cols-2 gap-x-12 mt-12">
-          {aiApproach.principles.map((pr, i) => (
-            <div class="py-8 border-t border-[var(--line)]" data-reveal style={`--i:${i % 2}`}>
-              <h3 class="t-h4">{pr.title}</h3>
-              <p class="text-2 leading-relaxed mt-3">{pr.text}</p>
-              <a href={href(pr.proof.href)} class="link-arrow mt-5 text-[0.95rem] !text-[var(--accent)]">{pr.proof.label} <Icon name="arrow" /></a>
-            </div>
-          ))}
-        </div>
       </section>
 
       <!-- Experience -->

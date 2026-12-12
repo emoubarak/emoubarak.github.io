@@ -95,28 +95,27 @@
 \vspace{20pt}
 
 \section*{PROFIL}
-Ingénieur full-stack et IA. Trois ans sur un SaaS de notation cyber, un an seul ingénieur d'une plateforme hospitalière, aujourd'hui CTO d'un SaaS B2B en production. J'expérimente avec les LLM depuis le lancement de ChatGPT en novembre 2022. Je teste mon SaaS avec un agent navigateur et je choisis le modèle d'une fonctionnalité IA après avoir attaqué les candidats par injection de prompt.
+Ingénieur full-stack et IA. Trois ans sur un SaaS de notation cyber utilisé par plus de 200 organisations, un an seul ingénieur d'une plateforme hospitalière, aujourd'hui CTO d'un SaaS B2B en production.
 
 \section*{EXPÉRIENCE}
 
 \role{Cofondateur et CTO}{\org{https://piktechs.com}{Piktechs}}{France}{Mars 2026 -- Aujourd'hui}
 \begin{itemize}
-    \item \textbf{Seul ingénieur :} prototype de deux semaines transformé en \textbf{SaaS B2B en production} pour les commerciaux terrain, avec une \textbf{application Android sur Google Play} issue du même code (Capacitor)
-    \item Espaces multi-locataires cloisonnés par la \textbf{RLS de Postgres} et \textbf{facturation Stripe en production} avec offres par siège, webhooks et rapprochement planifié ; chaque changement passe les tests unitaires et Playwright en CI, et un changement de facturation ou de permissions demande en plus une \textbf{relecture par un second modèle} et mon accord avant la production
-    \item \textbf{Scanner de cartes de visite IA} : modèle de vision avec sortie JSON stricte, quota par utilisateur et OCR sur l'appareil en dernier recours ; modèle de repli choisi par des \textbf{tests d'injection de prompt} (\m{2 modèles candidats sur 4} ont obéi à une carte piégée)
-    \item \textbf{QA agentique avec jev}, l'agent navigateur de Browser Use : il se connecte à l'application de test avec un compte dans chaque état (gratuit, Pro, expiré, membre d'équipe) et suit un objectif en langage naturel ; \textbf{une requête SQL sur la base décide ensuite si le test passe}. Des vérifications permanentes couvrent les accès de chaque offre et les droits de chacun. En open source : \link{https://github.com/emoubarak/account-state-check}{account-state-check}
+    \item \textbf{Seul ingénieur}, d'un prototype de deux semaines à un \textbf{SaaS B2B en production} pour les équipes commerciales terrain, avec une \textbf{application Android sur Google Play} issue du même code (Capacitor)
+    \item \textbf{Facturation Stripe en production} (portail client, webhooks, offres d'équipe par siège) et espaces multi-locataires protégés par la \textbf{RLS de Postgres}
+    \item \textbf{Scanner de cartes de visite par IA} : modèle de vision avec quota par utilisateur et OCR sur l'appareil en repli
+    \item Tests automatisés en CI à chaque push, et un \textbf{agent navigateur} qui vérifie les permissions de chaque offre sur l'app déployée
 \end{itemize}
-\stackline{React\sep TypeScript\sep Vite\sep Tailwind\sep Supabase (Postgres, RLS, Edge Functions)\sep Stripe\sep Capacitor\sep OpenRouter\sep Resend\sep Playwright, Vitest\sep jev (Browser Use)\sep GitHub Actions\sep Cloudflare Pages\sep Claude Code}
+\stackline{React\sep TypeScript\sep Supabase (Postgres, RLS, Edge Functions)\sep Stripe\sep Capacitor\sep Playwright\sep GitHub Actions\sep Cloudflare Pages\sep Claude Code}
 
 \expsep
 \role{Fondateur, ingénieur IA et full-stack}{\org{https://moubarak.dev}{EMM}}{ma société (SASU), France}{Mars 2026 -- Aujourd'hui}
 \begin{itemize}
-    \item \textbf{Conception et exploitation de mon environnement d'agents} : hooks qui transforment les corrections répétées en contrôles, routines planifiées qui m'alertent en cas d'échec, et des \textbf{modèles locaux} sur une RTX 3080 20 Go, chacun mesuré avant d'entrer en production : un 35B à mélange d'experts au quotidien, un 180B pour les longs contextes (\link{https://moubarak.dev/harness}{moubarak.dev/harness})
-    \item Conception et animation de \textbf{formations IA} pour DRIVECO (opérateur de bornes de recharge) : deux sessions (FR, EN) et dix exercices (connecteurs ChatGPT, GPT personnalisés), avec un \link{https://www.linkedin.com/posts/el-mahdi-moubarak_merci-\%C3\%A0-toute-l\%C3\%A9quipe-driveco-de-mavoir-share-7480266785208926210-AIX7/}{témoignage public} de sa DRH
-    \item \textbf{Acquisition de clients pour Vyrion} (cabinet d'implantation en Chine) : site, publicités, contenu automatisé, SEO ; \m{une dizaine de clients signés depuis}
-    \item Également CTO de \link{https://www.agence-ksur.com}{KSUR} (agence web), avec des clients surtout au Maroc et à La Réunion ; j'en dirige la partie technique, la livraison et l'hébergement. En partenariat avec \link{https://the-icon.be}{THE ICON} (Belgique), KSUR a réalisé le site de THE ICON et ceux de deux de ses clients belges
+    \item \textbf{Formation IA} pour DRIVECO (opérateur de bornes de recharge) : deux ateliers ChatGPT, en français et en anglais, avec un \link{https://www.linkedin.com/posts/el-mahdi-moubarak_merci-\%C3\%A0-toute-l\%C3\%A9quipe-driveco-de-mavoir-share-7480266785208926210-AIX7/}{témoignage public} de sa DRH
+    \item \textbf{Acquisition de clients pour Vyrion} (cabinet d'implantation en Chine) : refonte du site, publicités, SEO et contenu automatisé sur les réseaux sociaux
+    \item CTO de \link{https://www.agence-ksur.com}{KSUR}, agence web pour les petites entreprises : partie technique, livraison et hébergement ; partenaire de \link{https://the-icon.be}{THE ICON} (Belgique)
 \end{itemize}
-\stackline{TypeScript\sep Python\sep Next.js\sep Node.js\sep Supabase\sep Docker\sep API OpenAI, Claude, Gemini\sep MCP\sep Browser~Use\sep Claude Code}
+\stackline{TypeScript\sep Python\sep Next.js\sep Node.js\sep Supabase\sep Docker\sep MCP\sep Claude Code}
 
 \expsep
 \role{Ingénieur full-stack}{\org{https://www.boardofcyber.io}{Board of Cyber}}{Paris (télétravail)}{Mars 2023 -- Févr. 2026}
@@ -131,29 +130,27 @@ Ingénieur full-stack et IA. Trois ans sur un SaaS de notation cyber, un an seul
 \expsep
 \role{Ingénieur full-stack et IA}{\org{https://www.linkedin.com/company/altao---recherche-developpement-marketing-sante}{ALTAO Santé}}{Lille}{Sept. 2021 -- Sept. 2022}
 \begin{itemize}
-    \item \textbf{Seul ingénieur} d'une plateforme médicale partie de zéro, qui corrige les comptes rendus de sortie hospitaliers et remplace une chaîne éclatée entre plusieurs outils
-    \item Plus de \m{5~000 documents} traités par la plateforme ; \m{700~000~\texteuro{}} d'économies estimées pour les hôpitaux lors des tests sur des documents passés, avant la mise en production
+    \item \textbf{Seul ingénieur} d'une nouvelle plateforme médicale qui aide les hôpitaux à corriger leurs comptes rendus de sortie : \m{plus de 5~000 documents traités}
+    \item Recueil des besoins avec les médecins, spécifications et conception des écrans
     \item Intégration des \textbf{modèles de prédiction ML} et des moteurs de règles de l'équipe Data Science
-    \item Recueil des besoins avec les médecins, spécifications, déploiement et supervision de l'infra AWS
+    \item Déploiement et supervision de l'infrastructure AWS
 \end{itemize}
 \stackline{Vue.js\sep Django\sep Python\sep PostgreSQL\sep AWS (EC2, Route53, Amplify)}
 
 \expsep
 \role{Ingénieur full-stack}{\org{https://worldline.com}{Worldline}}{Seclin}{Avr. 2019 -- Août 2019}
 \begin{itemize}
-    \item Conception d'un outil interne de R\&D qui crée, stocke et rejoue des jeux de tests de paiement sur MQTT ; vitesse de développement de l'équipe \m{70\,\%} plus élevée, mesurée par des tests avant la mise en production
+    \item Conception d'un outil interne de R\&D qui crée, stocke et rejoue des jeux de tests de paiement sur MQTT, à la place de requêtes écrites à la main
 \end{itemize}
 \stackline{Vue.js\sep Spring Boot\sep Java\sep MQTT\sep Docker}
 
 \section*{OPEN SOURCE \& PROJETS}
 \begin{itemize}
-    \project{account-state-check}{https://github.com/emoubarak/account-state-check}{\textbf{skill d'agent open source (MIT)} pour Claude Code, Codex et OpenClaw, qui applique la \textbf{QA par agent navigateur} décrite plus haut à n'importe quelle application de préproduction \stack{Python, CDP}}
-    \project{browser-agents}{}{\textbf{orchestrateur auto-hébergé d'agents navigateur} (privé) : profils connectés persistants, un processus isolé par tâche, \textbf{reprise en main par un humain en direct} (WebRTC) pour les connexions et la 2FA, back-office de suivi \stack{Python, Podman, CDP}}
-    \project{Polymarket Up/Down Lab}{https://github.com/emoubarak/polymarket-updown-lab}{recherche en \textbf{paper trading} sur les marchés crypto à 5 et 15 minutes : backtests hors échantillon, puis \m{\textasciitilde12~000 transactions simulées} sur carnets d'ordres réels ; \textbf{aucun avantage après frais}}
-    \project{claude-skill-router}{https://github.com/emoubarak/claude-skill-router}{fait charger à Claude Code les skills dont un prompt a besoin ; sur un \textbf{banc d'essai qui rejoue mes propres sessions}, la part des skills utiles chargés passe de \m{57~\% à 84~\%} sur des prompts jamais vus au réglage}
-    \project{Mon Jouet Montessori}{https://mon-jouet-montessori.com}{ma \textbf{boutique Shopify} : thème Liquid et application Shopify sur mesure ; \m{18\,000\,\texteuro{} de chiffre d'affaires} et \m{plus de 1\,000 commandes} la première année, \textbf{puis revendue}}
-    \project{WebJev-35B-A3B-GGUF}{https://huggingface.co/emoubarak/WebJev-35B-A3B-GGUF}{\textbf{conversion GGUF} d'un modèle de décision pour agents navigateur, \m{409 téléchargements} sur Hugging Face (nov. 2026) ; en 4 bits, mêmes décisions qu'en 8 bits sur 52 des 54 étapes rejouées}
-    \project{À lire (en anglais)}{https://moubarak.dev/blog}{\link{https://moubarak.dev/cv\#ai}{ma méthode avec l'IA} ; études de cas : \link{https://moubarak.dev/blog/case-study-ai-card-scanner}{scanner de cartes IA}, \link{https://moubarak.dev/blog/case-study-jev-check}{QA agentique} et \link{https://moubarak.dev/blog/case-study-piktechs}{Piktechs}}
+    \project{account-state-check}{https://github.com/emoubarak/account-state-check}{un agent navigateur se connecte à une app de préproduction sous chaque type de compte, puis une requête SQL décide si le test passe ; skill d'agent open source (MIT) \stack{Python, SQL}}
+    \project{browser-agents}{}{fait tourner des agents navigateur IA sur des comptes qui restent connectés, avec reprise par un humain pour les connexions et la 2FA ; privé \stack{Python, WebRTC, Docker}}
+    \project{claude-skill-router}{https://github.com/emoubarak/claude-skill-router}{hook Claude Code qui nomme les skills dont un prompt a besoin ; open source (MIT) \stack{Python}}
+    \project{Modèle de 180B sur eGPU}{https://github.com/emoubarak/strata-flash-next-rtx3080-20gb}{mesures et configuration d'un modèle local à mélange d'experts ; open source (MIT) \stack{CUDA, Linux}}
+    \project{Mon Jouet Montessori}{https://mon-jouet-montessori.com}{ma \textbf{boutique Shopify}, avec thème et application sur mesure, développée par le SEO et le marketing, puis revendue}
 \end{itemize}
 
 \section*{COMPÉTENCES}

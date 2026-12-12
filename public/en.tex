@@ -94,28 +94,27 @@
 \vspace{20pt}
 
 \section*{SUMMARY}
-Full-stack and AI engineer. Three years on a cyber-rating SaaS used by 200+ organizations, one as the only engineer of a hospital platform, now CTO of a B2B SaaS in production. I have experimented with LLMs since ChatGPT launched in November 2022. I test my SaaS with a browser agent and choose the model behind an AI feature by attacking the candidates with prompt injection.
+Full-stack and AI engineer. Three years on a cyber-rating SaaS used by 200+ organizations, one as the only engineer of a hospital platform, now CTO of a B2B SaaS in production.
 
 \section*{EXPERIENCE}
 
 \role{Co-Founder \& CTO}{\org{https://piktechs.com}{Piktechs}}{France}{Mar 2026 -- Present}
 \begin{itemize}
-    \item \textbf{Sole engineer:} took a two-week prototype to a \textbf{B2B SaaS in production} for field sales lead capture, with an \textbf{Android app on Google Play} from the same codebase (Capacitor)
-    \item Multi-tenant workspaces isolated by \textbf{Postgres row-level security} and \textbf{live Stripe billing} with per-seat plans, webhooks and a scheduled reconciliation; every change runs the unit and Playwright tests in CI, and a billing or permission change also needs a \textbf{review by a second model} and my approval before production
-    \item Shipped an \textbf{AI business-card scanner}: vision LLM with strict JSON output, per-user quota and on-device OCR as last resort; chose the cross-provider fallback by \textbf{prompt-injection testing} (\m{2 of 4} candidate models obeyed an injected card)
-    \item \textbf{Agentic QA with jev}, Browser Use's browser agent: it signs in to the test app as a user in each account state (free, Pro, lapsed, team member) and follows a plain-English goal; \textbf{a SQL query on the database then decides pass or fail}. Permanent checks cover what each plan unlocks and who can do what. Open-sourced as \link{https://github.com/emoubarak/account-state-check}{account-state-check}
+    \item \textbf{Sole engineer}, from a two-week prototype to a \textbf{B2B SaaS in production} for field sales teams, with an \textbf{Android app on Google Play} from the same codebase (Capacitor)
+    \item \textbf{Live Stripe billing} (customer portal, webhooks, per-seat team plans) and multi-tenant workspaces secured by \textbf{Postgres row-level security}
+    \item \textbf{AI business-card scanner}: vision LLM with a per-user quota and an on-device OCR fallback
+    \item Automated tests in CI on every push, plus a \textbf{browser agent} that checks each plan's permissions on the deployed app
 \end{itemize}
-\stackline{React\sep TypeScript\sep Vite\sep Tailwind\sep Supabase (Postgres, RLS, Edge Functions)\sep Stripe\sep Capacitor\sep OpenRouter\sep Resend\sep Playwright, Vitest\sep jev (Browser Use)\sep GitHub Actions\sep Cloudflare Pages\sep Claude Code}
+\stackline{React\sep TypeScript\sep Supabase (Postgres, RLS, Edge Functions)\sep Stripe\sep Capacitor\sep Playwright\sep GitHub Actions\sep Cloudflare Pages\sep Claude Code}
 
 \expsep
 \role{Founder \& AI / Full-Stack Engineer}{\org{https://moubarak.dev}{EMM}}{my engineering company (SASU), France}{Mar 2026 -- Present}
 \begin{itemize}
-    \item \textbf{Built and run my own agent harness}: hooks that turn repeated corrections into enforced checks, scheduled routines that alert me when they fail, and \textbf{local models} on an RTX 3080 20 GB, each benchmarked before it reaches production: a 35B mixture-of-experts for daily work, a 180B for long contexts (\link{https://moubarak.dev/harness}{moubarak.dev/harness})
-    \item Designed and delivered \textbf{corporate AI training} for DRIVECO (EV charging operator): two sessions (FR, EN) and ten exercises on ChatGPT connectors (Notion, Outlook, SharePoint, Slack) and custom GPTs, with a \link{https://www.linkedin.com/posts/el-mahdi-moubarak_merci-\%C3\%A0-toute-l\%C3\%A9quipe-driveco-de-mavoir-share-7480266785208926210-AIX7/}{public testimonial} from its Chief People Officer
-    \item \textbf{Client acquisition for Vyrion} (China-entry consultancy): site redesign, ads, automated social content, SEO and lead magnets; \m{about ten clients signed since}
-    \item Also CTO of \link{https://www.agence-ksur.com}{KSUR} (web agency), with clients mostly in Morocco and La Réunion; I run the technical side, delivery and hosting. In partnership with \link{https://the-icon.be}{THE ICON} (Belgium), KSUR built THE ICON's website and the sites of two of its Belgian clients
+    \item \textbf{AI training} for DRIVECO (EV charging operator): two ChatGPT workshops, in French and English, with a \link{https://www.linkedin.com/posts/el-mahdi-moubarak_merci-\%C3\%A0-toute-l\%C3\%A9quipe-driveco-de-mavoir-share-7480266785208926210-AIX7/}{public testimonial} from its Chief People Officer
+    \item \textbf{Client acquisition for Vyrion} (China-entry consultancy): site redesign, ads, SEO and automated social content
+    \item CTO of \link{https://www.agence-ksur.com}{KSUR}, a web agency for small businesses: technical side, delivery and hosting; partner of \link{https://the-icon.be}{THE ICON} (Belgium)
 \end{itemize}
-\stackline{TypeScript\sep Python\sep Next.js\sep Node.js\sep Supabase\sep Docker\sep OpenAI, Claude, Gemini APIs\sep MCP\sep Browser~Use\sep Claude Code}
+\stackline{TypeScript\sep Python\sep Next.js\sep Node.js\sep Supabase\sep Docker\sep MCP\sep Claude Code}
 
 \expsep
 \role{Full-Stack Engineer}{\org{https://www.boardofcyber.io}{Board of Cyber}}{Paris (remote)}{Mar 2023 -- Feb 2026}
@@ -129,29 +128,27 @@ Full-stack and AI engineer. Three years on a cyber-rating SaaS used by 200+ orga
 \expsep
 \role{Full-Stack \& AI Engineer}{\org{https://www.linkedin.com/company/altao---recherche-developpement-marketing-sante}{ALTAO Santé}}{Lille}{Sep 2021 -- Sep 2022}
 \begin{itemize}
-    \item \textbf{Sole engineer} on a greenfield medical platform correcting hospital discharge summaries, replacing a workflow split across several tools
-    \item Processed \m{5,000+ documents} through the platform; tests on past documents before rollout estimated \m{\texteuro700,000} in savings for hospitals
-    \item Integrated the Data Science team's \textbf{ML prediction models} and rule engines into the production workflow
-    \item Ran requirement sessions with doctors, wrote the specs, deployed and monitored the AWS infrastructure
+    \item \textbf{Sole engineer} on a new medical platform that helps hospitals correct their discharge summaries: \m{5,000+ documents processed}
+    \item Ran requirement sessions with doctors, wrote the specs and designed the screens
+    \item Integrated the Data Science team's \textbf{ML prediction models} and rule engines
+    \item Deployed and monitored the AWS infrastructure
 \end{itemize}
 \stackline{Vue.js\sep Django\sep Python\sep PostgreSQL\sep AWS (EC2, Route53, Amplify)}
 
 \expsep
 \role{Full-Stack Engineer}{\org{https://worldline.com}{Worldline}}{Seclin}{Apr 2019 -- Aug 2019}
 \begin{itemize}
-    \item Built an internal R\&D tool to create, store and replay payment test sets over MQTT; tests before rollout measured the team's development speed \m{70\%} higher
+    \item Built an internal R\&D tool to create, store and replay payment test sets over MQTT, in place of requests written by hand
 \end{itemize}
 \stackline{Vue.js\sep Spring Boot\sep Java\sep MQTT\sep Docker}
 
 \section*{OPEN SOURCE \& PROJECTS}
 \begin{itemize}
-    \project{account-state-check}{https://github.com/emoubarak/account-state-check}{\textbf{open-source (MIT) agent skill} for Claude Code, Codex and OpenClaw: the \textbf{browser-agent QA} above, packaged for any staging app \stack{Python, CDP}}
-    \project{browser-agents}{}{\textbf{self-hosted orchestrator for browser agents} (private): persistent logged-in browser profiles, one isolated worker per task, \textbf{live human hand-off} over WebRTC for logins and 2FA, back-office with a task timeline \stack{Python, Podman, CDP}}
-    \project{Polymarket Up/Down Lab}{https://github.com/emoubarak/polymarket-updown-lab}{\textbf{paper-trading research} on 5- and 15-minute crypto markets: out-of-sample backtests, then \m{\textasciitilde12,000 simulated trades} on live order books; \textbf{no edge after fees}}
-    \project{claude-skill-router}{https://github.com/emoubarak/claude-skill-router}{makes Claude Code load the skills a prompt needs; on a \textbf{bench replayed from my own sessions}, the share of needed skills loaded rose from \m{57\% to 84\%} on prompts the rules were never tuned on \stack{Python, Claude Code hooks}}
-    \project{Mon Jouet Montessori}{https://mon-jouet-montessori.com}{my own \textbf{Shopify store}: custom Liquid theme and a custom Shopify app; \m{\texteuro18,000 in revenue} and \m{1,000+ orders} in its first year, \textbf{then sold}}
-    \project{WebJev-35B-A3B-GGUF}{https://huggingface.co/emoubarak/WebJev-35B-A3B-GGUF}{\textbf{GGUF conversion} of a browser-agent decision model, \m{409 downloads} on Hugging Face (Nov 2026); its 4-bit file makes the same decisions as the 8-bit one on 52 of 54 steps replayed from real tasks}
-    \project{Further reading}{https://moubarak.dev/blog}{\link{https://moubarak.dev/cv\#ai}{how I work with AI}; case studies on \link{https://moubarak.dev/blog/case-study-ai-card-scanner}{the AI card scanner}, \link{https://moubarak.dev/blog/case-study-jev-check}{browser-agent QA} and \link{https://moubarak.dev/blog/case-study-piktechs}{Piktechs}}
+    \project{account-state-check}{https://github.com/emoubarak/account-state-check}{a browser agent signs in to a staging app as each kind of account, then a SQL query decides pass or fail; open-source agent skill (MIT) \stack{Python, SQL}}
+    \project{browser-agents}{}{runs AI browser agents on accounts that stay signed in, with a human hand-off for logins and 2FA; private \stack{Python, WebRTC, Docker}}
+    \project{claude-skill-router}{https://github.com/emoubarak/claude-skill-router}{Claude Code hook that names the skills a prompt needs; open source (MIT) \stack{Python}}
+    \project{180B model on an eGPU}{https://github.com/emoubarak/strata-flash-next-rtx3080-20gb}{benchmarks and working config for a local mixture-of-experts model; open source (MIT) \stack{CUDA, Linux}}
+    \project{Mon Jouet Montessori}{https://mon-jouet-montessori.com}{my own \textbf{Shopify store}, with a custom theme and app, grown through SEO and marketing, then sold}
 \end{itemize}
 
 \section*{SKILLS}

@@ -41,14 +41,13 @@ export const identity = {
   entryOffer: { en: 'a paid audit or a 5-10 day proof of concept with one measurable deliverable', fr: 'un audit payant ou une preuve de concept de 5 à 10 jours, avec un livrable mesurable' },
 };
 
-// Measured, verifiable numbers, never rounded up. Two are estimates from tests run before rollout (ALTAO, Worldline):
-// the tools then went to production and the companies' own figures are not available to him. They say so.
+// Read by the knowledge base only. The two pre-rollout estimates (ALTAO savings, Worldline speed) left every public
+// text on 2026-12-12, with most figures: Mehdi explains them in interviews.
 export const proof = [
-  { claim: { en: 'Medical platform for hospitals, sole engineer: 5,000+ documents processed; tests on past documents before rollout estimated €700,000 in savings for hospitals.', fr: "Plateforme médicale pour hôpitaux, seul ingénieur : 5 000+ documents traités ; 700 000 € d'économies estimées pour les hôpitaux lors des tests sur des documents passés, avant la mise en production." }, source: 'ALTAO Santé' },
+  { claim: { en: 'Medical platform for hospitals, sole engineer: 5,000+ documents processed.', fr: "Plateforme médicale pour hôpitaux, seul ingénieur : 5 000+ documents traités." }, source: 'ALTAO Santé' },
   { claim: { en: 'Security Rating®, a cyber-rating SaaS used by 200+ organizations.', fr: 'Security Rating®, SaaS de cyber-notation utilisé par 200+ organisations.' }, source: 'Board of Cyber' },
   { claim: { en: "Agentic QA with jev, Browser Use's browser agent: permanent checks on what each plan unlocks and who can do what, each one decided by a SQL query on the database.", fr: "QA par agent navigateur avec jev, l'agent navigateur de Browser Use : des vérifications permanentes sur ce que débloque chaque offre et qui a le droit de faire quoi, chacune tranchée par une requête SQL sur la base." }, source: 'Piktechs' },
   { claim: { en: 'AI card scanner: of four candidate vision models, two obeyed a prompt-injection card and one errored; the fallback is the one that resisted.', fr: "Scanner de cartes IA : sur quatre modèles de vision candidats, deux ont obéi à une carte piégée par injection de prompt et un a planté ; le repli est celui qui a résisté." }, source: 'Piktechs' },
-  { claim: { en: "Internal R&D tool to create, store and replay payment test sets; tests before rollout measured the team's development speed 70% higher.", fr: "Outil interne de R&D pour créer, stocker et rejouer des jeux de tests de paiement ; les tests avant la mise en production ont mesuré une vitesse de développement de l'équipe 70 % plus élevée." }, source: 'Worldline' },
   { claim: { en: 'Paper trading only: ~12,000 simulated trades across 75 strategy configurations (strategy, coin, time frame), settled against the Chainlink oracle; no edge after fees.', fr: "En paper trading seulement : ~12 000 trades simulés sur 75 configurations (stratégie, crypto, durée), réglés contre l'oracle Chainlink ; aucun avantage après frais." }, source: 'Polymarket Up/Down Lab' },
   // PDFold (archived, no paying user) left on 2026-11-26; Mon Jouet Montessori came back the same day with its figures
   // (emoubarak.github.io-runs/affirmations-cv.md); /kit keeps both projects.
@@ -57,7 +56,7 @@ export const proof = [
 
 // How I work with AI: principles, each with the place where a reader can check it.
 // No vanity numbers here on purpose: the proof is the linked work, not a count.
-// /cv renders it; /kit generates its EN copy block from it.
+// Off /cv and /kit since 2026-12-12 (short texts, nothing that reads like a justification); the knowledge base still reads it.
 export const aiApproach = {
   intro: { en: "Six rules I follow when I build with AI, each with a link to the work that shows it." },
   // /cv shows these next to the Piktechs entry, which carries the "SQL query decides pass or fail" wording:
@@ -161,17 +160,14 @@ export const experiences = [
     location: "France",
     summary: "B2B SaaS for field sales teams: digital business cards (NFC/QR), lead capture and qualification, CRM sync and team workspaces.",
     achievements: [
-      "**Sole engineer:** took a two-week prototype to a **B2B SaaS in production** for field sales lead capture, with an **Android app on Google Play** from the same codebase (Capacitor).",
-      "Multi-tenant workspaces isolated by **Postgres row-level security**, with role-based permissions, and **live Stripe billing** with per-seat team plans, webhooks and a scheduled reconciliation with Stripe. Every code change runs the unit and Playwright tests in CI; a billing or permission change also needs a **review by a second model** and my approval before production.",
-      "Shipped an **AI business-card scanner**: vision LLM with strict JSON output, a per-user quota and on-device OCR as the last resort; chose the cross-provider fallback by **prompt-injection testing** (==2 of 4== candidate models obeyed an injected card).",
-      "**Agentic QA with jev**, Browser Use's browser agent: it signs in to the test app as a user in each account state (free, Pro, lapsed, team member, frozen team) and follows a plain-English goal; **a SQL query on the database then decides pass or fail**. Permanent checks cover what each plan unlocks and who can do what. Open-sourced as account-state-check.",
+      "**Sole engineer**, from a two-week prototype to a **B2B SaaS in production**, with an **Android app on Google Play** from the same codebase (Capacitor).",
+      "**Live Stripe billing** (customer portal, webhooks, per-seat team plans) and multi-tenant workspaces secured by **Postgres row-level security**.",
+      "**AI business-card scanner**: vision LLM with a per-user quota and an on-device OCR fallback.",
+      "Automated tests in CI on every push, plus a **browser agent** that checks each plan's permissions on the deployed app.",
     ],
-    stack: ["React", "TypeScript", "Vite", "Tailwind", "Supabase (Postgres, RLS, Edge Functions)", "Stripe", "Capacitor", "OpenRouter", "Resend", "Playwright", "Vitest", "jev (Browser Use)", "GitHub Actions", "Cloudflare Pages", "Claude Code"],
+    stack: ["React", "TypeScript", "Supabase (Postgres, RLS, Edge Functions)", "Stripe", "Capacitor", "Playwright", "GitHub Actions", "Cloudflare Pages", "Claude Code"],
     links: [
       { label: "Case study: Piktechs", href: "/blog/case-study-piktechs" },
-      { label: "Case study: account-state-check", href: "/blog/case-study-jev-check" },
-      { label: "Case study: the AI card scanner", href: "/blog/case-study-ai-card-scanner" },
-      { label: "account-state-check on GitHub", href: "https://github.com/emoubarak/account-state-check" },
     ],
   },
   {
@@ -179,18 +175,12 @@ export const experiences = [
     role: "Founder & AI / Full-Stack Engineer",
     period: "Mar 2026 – Present",
     location: "France · Remote",
-    summary: "My own company, a French SASU, through which I invoice freelance work.",
+    summary: "Independent software engineering practice: web apps, SaaS and AI automation for founders, SMEs and agencies.",
     achievements: [
-      "**AI browser automation with jev:** my own task runner drives dedicated browsers from the terminal to enter, extract and update data in back-offices that have no API, hands over to me for logins, captchas and 2FA, and logs every step with a screenshot and its cost.",
-      "**Client acquisition for Vyrion** (a consultancy for companies setting up in China): site redesign, ads, automated social-media content and the strategy around them (SEO, AI search, lead magnets); ==about ten clients signed since==.",
-      "**My own agent harness:** hooks that turn repeated corrections into enforced checks, scheduled routines that alert me when they fail, and local models on an RTX 3080 20 GB, each benchmarked before it reaches production: a 35B mixture-of-experts for daily work, a 180B for long contexts.",
+      "**Client acquisition for Vyrion** (a consultancy for companies setting up in China): site redesign, ads, SEO and automated social-media content.",
+      "**browser-agents**, my own task runner: it runs AI browser agents on accounts that stay signed in, and hands over to me for logins and 2FA.",
     ],
-    stack: ["TypeScript", "Python", "Next.js", "Node.js", "Supabase", "Docker", "OpenAI, Claude, Gemini APIs", "MCP", "Browser Use", "Claude Code"],
-    // the two articles already linked from "How I work with AI" on /cv are not repeated here
-    links: [
-      { label: "Tour of the harness", href: "/harness" },
-      { label: "Article: browser agents at work", href: "/blog/browser-agents-at-work-jev" },
-    ],
+    stack: ["TypeScript", "Python", "Next.js", "Node.js", "Supabase", "Docker", "MCP", "Claude Code"],
   },
   {
     company: "KSUR",
@@ -198,11 +188,10 @@ export const experiences = [
     role: "CTO",
     period: "Mar 2026 – Present",
     location: "France · Morocco",
-    summary: "Web agency (agence-ksur.com) that builds websites for small businesses.",
+    summary: "Web agency for small businesses (agence-ksur.com).",
     achievements: [
-      "KSUR builds client websites, mostly in Morocco, plus La Réunion; I run the **technical side, delivery and hosting**.",
-      "**Partnership with THE ICON** (the-icon.be), a Belgian marketing and sales agency: KSUR built THE ICON's website, and the sites of several of its Belgian clients in French, English and Dutch.",
-      "Run the agency's hosting: deployment on every push to GitHub, and a daily check that each client site's mailbox and contact form still work, with an alert when one fails.",
+      "I run the **technical side, delivery and hosting**.",
+      "**Partner of THE ICON** (the-icon.be), a Belgian marketing and sales agency.",
     ],
   },
   {
@@ -213,7 +202,7 @@ export const experiences = [
     location: "Paris (Hybrid)",
     summary: "AI training for the teams of DRIVECO, an electric-vehicle charging operator.",
     achievements: [
-      "Designed and delivered **two AI training sessions**, in French and English, including the ChatGPT workshop \"Make AI work for you\", with ten hands-on exercises (sales, HR, finance, supply chain, support) on ChatGPT connectors (Notion, Outlook, SharePoint, Slack) and custom GPTs.",
+      "Designed and led **two ChatGPT workshops**, \"Make AI work for you\", in French and English, with hands-on exercises on connectors (Notion, Outlook, SharePoint, Slack) and custom GPTs.",
     ],
     links: [
       { label: "Public testimonial on LinkedIn", href: "https://www.linkedin.com/posts/el-mahdi-moubarak_merci-%C3%A0-toute-l%C3%A9quipe-driveco-de-mavoir-share-7480266785208926210-AIX7/" },
@@ -238,10 +227,10 @@ export const experiences = [
     role: "Full-Stack & AI Engineer",
     period: "Sep 2021 – Sep 2022",
     location: "Lille (On-site)",
-    summary: "**Sole engineer** on a new medical platform that corrects hospital discharge summaries, replacing a workflow split across several tools.",
+    summary: "**Sole engineer** on a new medical platform that helps hospitals correct their discharge summaries: ==5,000+ documents processed==.",
     achievements: [
-      "Processed ==5,000+ documents== through the platform; tests on past documents before rollout estimated the savings for hospitals at ==€700,000==.",
-      "Ran requirement sessions with doctors, wrote specs, and integrated the Data Science team's **ML prediction models** and rule engines.",
+      "Ran requirement sessions with doctors, wrote the specs and designed the screens.",
+      "Integrated the Data Science team's **ML prediction models** and rule engines.",
       "Deployed and monitored the AWS infrastructure (EC2, Route53, Amplify).",
     ],
     stack: ["Vue.js", "Django", "Python", "PostgreSQL", "AWS (EC2, Route53, Amplify)"],
@@ -267,7 +256,7 @@ export const experiences = [
     location: "Seclin (On-site)",
     summary: "Internal tool for the R&D team to create, store and replay payment test sets over MQTT.",
     achievements: [
-      "Designed and built the tool, which replaced test requests written by hand; tests before rollout measured the team's development speed ==70%== higher.",
+      "Designed and built the tool, which replaced test requests written by hand.",
     ],
     stack: ["Vue.js", "Spring Boot", "Java", "MQTT", "Docker"],
   },
@@ -767,7 +756,7 @@ const allProjects = [
     category: 'web-app',
     categoryLabel: 'Web App',
     role: 'Full-Stack Engineer',
-    description: 'Web application that corrects discharge summaries (RSS, the French standardized format) for French hospitals, with ML models from ALTAO\'s data-science team. Built solo; 5,000+ documents processed; tests on past documents before rollout estimated €700,000 in savings for hospitals.',
+    description: 'Web application that corrects discharge summaries (RSS, the French standardized format) for French hospitals, with ML models from ALTAO\'s data-science team. Built solo; 5,000+ documents processed.',
     previews: [
       { label: 'Recoding tool', src: `${base}/portfolio/altao-devices.webp` },
       { label: 'Full app', src: `${base}/portfolio/altao-mockup.webp` },
@@ -785,7 +774,7 @@ const allProjects = [
     category: 'web-app',
     categoryLabel: 'Web App',
     role: 'Full-Stack Engineer',
-    description: 'Web tool for an R&D team to create, store and replay payment test sets over MQTT, with message visualization, payload publishing and logging. Tests before rollout measured the team\'s development speed 70% higher.',
+    description: 'Web tool for an R&D team to create, store and replay payment test sets over MQTT, with message visualization, payload publishing and logging.',
     previews: [
       { label: 'MQTT debugger', src: `${base}/portfolio/worldline-devices.webp` },
       { label: 'Full app', src: `${base}/portfolio/worldline-mockup.webp` },

@@ -17,7 +17,7 @@ export const GET: APIRoute = async () => {
     '## Pages',
     '',
     `- [Home](${site}/): services, selected work, testimonials`,
-    `- [CV](${site}/cv): experience, skills, how I work with AI; PDF in English (${site}/cv-en.pdf) and French (${site}/cv-fr.pdf)`,
+    `- [CV](${site}/cv): experience, skills and projects; PDF in English (${site}/cv-en.pdf) and French (${site}/cv-fr.pdf)`,
     `- [Portfolio](${site}/portfolio): ${projects.length} projects with screenshots`,
     `- [Harness](${site}/harness): the agent setup I work with and how each part is checked`,
     `- [Blog](${site}/blog): case studies and articles`,
