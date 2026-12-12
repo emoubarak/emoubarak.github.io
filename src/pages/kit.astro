@@ -52,30 +52,14 @@ Diplôme d'ingénieur de l'IMT Nord Europe (informatique, réseaux et télécoms
     label: 'LinkedIn About (≤ 2,600 characters)',
     en: `Software and AI engineer. I build SaaS products, LLM features and browser agents for founders and agencies, and ship them to production.
 
-Most days I work in Claude Code. As the only engineer on Piktechs, a B2B SaaS for digital business cards, I took it from a two-week prototype to a production product with live Stripe billing, multi-tenant workspaces and an Android app on Google Play. The case study lists what broke on the way and what I changed: https://moubarak.dev/blog/case-study-piktechs
+I'm the only engineer on Piktechs, a B2B SaaS for digital business cards: live Stripe billing, multi-tenant workspaces, an Android app on Google Play. Before that, three years at Board of Cyber on Security Rating®, and a medical platform for hospital discharge summaries at ALTAO Santé.
 
-A few things I hold to:
-• When an agent says "done", I check it on the deployed app, with a browser agent signed in as each kind of user. I open-sourced that approach as account-state-check.
-• An AI feature starts with its threat model. Our card scanner reads text written by strangers, so I chose its fallback model by testing prompt injection.
-• Measure before believing. My paper-trading research on Polymarket ended on "no tradable edge", and I published it with the method.
-• When an agent gets something wrong, I write the fix into its own files (a hook, a skill or a rule), where the next session reads it. When a written rule fails twice, I turn it into an automatic check.
-
-I have experimented with LLMs since ChatGPT launched in November 2022. At ALTAO Santé I was the only software engineer on a medical platform for hospital discharge summaries; at Board of Cyber I spent three years on Security Rating®, in a team of 20 developers. For DRIVECO's teams I ran two ChatGPT workshops (FR/EN): ten exercises on connectors (Notion, Outlook, SharePoint, Slack) and custom GPTs.
-
-I write about all of this, mistakes included, on moubarak.dev. Based in France, working remotely worldwide, open to hybrid.`,
+Based in France, working remotely, open to hybrid.`,
     fr: `Ingénieur logiciel et IA. Je conçois des SaaS, des fonctionnalités LLM et des agents navigateur pour des fondateurs et des agences, et je les mets en production.
 
-Je travaille au quotidien dans Claude Code. Seul ingénieur de Piktechs, un SaaS B2B de cartes de visite numériques, je l'ai fait passer d'un prototype de deux semaines à un produit en production, avec la facturation Stripe, des espaces de travail multi-locataires et une application Android sur Google Play. L'étude de cas (en anglais) détaille ce qui a cassé en route et ce que j'ai changé : https://moubarak.dev/blog/case-study-piktechs
+Je suis le seul ingénieur de Piktechs, un SaaS B2B de cartes de visite numériques : facturation Stripe en production, espaces de travail multi-locataires, application Android sur Google Play. Avant, trois ans chez Board of Cyber sur Security Rating®, et une plateforme médicale pour les comptes rendus d'hospitalisation chez ALTAO Santé.
 
-Quelques principes auxquels je tiens :
-• Quand un agent dit « fini », je vérifie sur l'app déployée, avec un agent navigateur connecté sous chaque type de compte. J'ai publié cette méthode en open source : account-state-check.
-• Une fonctionnalité IA commence par son modèle de menace. Notre scanner de cartes lit du texte écrit par des inconnus : j'ai donc choisi son modèle de repli en testant l'injection de prompt.
-• Mesurer avant de croire. Ma recherche sur Polymarket, en trading simulé, a conclu qu'il n'y avait pas d'avantage exploitable, et je l'ai publiée avec la méthode.
-• Quand un agent se trompe, j'écris la correction dans ses propres fichiers (un hook, un skill ou une règle), là où la session suivante la lira. Quand une règle écrite échoue deux fois, j'en fais une vérification automatique.
-
-J'expérimente avec les LLM depuis le lancement de ChatGPT en novembre 2022. Chez ALTAO Santé, j'étais le seul ingénieur logiciel d'une plateforme médicale pour les comptes rendus d'hospitalisation ; chez Board of Cyber, j'ai passé trois ans sur Security Rating®, dans une équipe de 20 développeurs. Pour les équipes de DRIVECO, j'ai animé deux ateliers ChatGPT (FR/EN) : dix exercices sur les connecteurs (Notion, Outlook, SharePoint, Slack) et les GPT personnalisés.
-
-J'écris sur tout cela, erreurs comprises, sur moubarak.dev. Basé en France, en télétravail dans le monde entier, hybride possible.`,
+Basé en France, en télétravail, hybride possible.`,
   },
   {
     label: 'How I work with AI (CV, LinkedIn Featured, proposals)',
@@ -119,12 +103,9 @@ const experiences = [
     en: `Founder & AI / Full-Stack Engineer - EMM
 March 2026 – Present · France
 
-Independent software engineering practice: web apps, SaaS and AI automation for founders, SMEs and agencies. What I offer: self-hosted AI agents with custom skills and MCP, rescue of apps built with AI app builders or coding agents (Lovable, Bolt, Cursor, Claude Code), and LLM features inside existing products.
+Independent software engineering practice: web apps, SaaS and AI automation for founders, SMEs and agencies.
 
-• AI browser automation with jev, Browser Use's browser agent: my own task runner, in use since October 2026, drives dedicated browsers from the terminal to enter, extract and update data in back-offices that have no API. It hands over to a human for logins, captchas and 2FA, and logs every step with a screenshot and its cost.
-• My own agent harness, versioned and shared across my machines: hooks that turn a correction I keep repeating into an automatic check, scheduled routines that alert me when they fail, and local models on an RTX 3080 20 GB: a 35B mixture-of-experts (about 3B active per token) for daily work and a 180B for long contexts, each benchmarked before it reaches production. A router hook I wrote raised the share of needed skills that load from 57% to 84% on held-out prompts. Tour: https://moubarak.dev/harness
-
-Stack: TypeScript · Python · Next.js · Node.js · Supabase · Docker · OpenAI, Claude, Gemini APIs · MCP · Browser Use · Claude Code
+Stack: TypeScript · Python · Next.js · Node.js · Supabase · Docker · MCP · Claude Code
 
 Skills: AI Agents · Artificial Intelligence (AI) · Automation · Large Language Models (LLM) · Software Architecture · Full-Stack Development · Software as a Service (SaaS) · Web Development`,
     fr: `Fondateur & Ingénieur IA / Full-Stack - EMM
@@ -147,29 +128,20 @@ March 2026 – Present · France
 
 B2B SaaS for field sales teams: digital business cards (NFC/QR), lead capture and qualification, sync to the CRM and team workspaces.
 
-• Sole engineer: took a two-week prototype to a production B2B SaaS for field sales lead capture, with an Android app on Google Play.
-• Live Stripe billing (checkout, customer portal, webhooks, per-seat team plans, scheduled reconciliation) and multi-tenant workspaces secured by Postgres row-level security and role-based permissions.
-• Shipped an AI business-card scanner: vision LLM with strict JSON output, a per-user quota and on-device OCR as the last resort; chose the cross-provider fallback by prompt-injection testing (2 of 4 candidate models obeyed an injected card).
-• Agentic QA with jev, Browser Use's browser agent: it signs in to the test app as each account state (free, Pro, lapsed, team member, frozen team) and follows a plain-English goal; a SQL query on the database then checks the outcome. Standing checks cover what each plan unlocks and who can do what. Open-sourced as account-state-check.
-• Android app on Google Play from the same codebase (Capacitor).
-• Separate test and production environments and unit and Playwright tests in CI on every push; a billing or permission change also needs a review by a different model from the one that wrote it, and my approval before production.
+• Sole engineer, from a two-week prototype to a production product, with an Android app on Google Play from the same codebase (Capacitor).
+• Live Stripe billing (customer portal, webhooks, per-seat team plans) and multi-tenant workspaces secured by Postgres row-level security.
+• AI business-card scanner: vision LLM with a per-user quota and an on-device OCR fallback.
+• Automated tests in CI on every push, plus a browser agent that checks each plan's permissions on the deployed app.
 
-Stack: React · TypeScript · Vite · Tailwind · Supabase (Postgres, RLS, Edge Functions) · Stripe · Capacitor · OpenRouter · Resend · Playwright · Vitest · jev (Browser Use) · GitHub Actions · Cloudflare Pages · Claude Code
+Stack: React · TypeScript · Supabase (Postgres, RLS, Edge Functions) · Stripe · Capacitor · Playwright · GitHub Actions · Cloudflare Pages · Claude Code
 
 Skills: Artificial Intelligence (AI) · Large Language Models (LLM) · Software as a Service (SaaS) · Software Architecture · Full-Stack Development · Supabase · Stripe (Software) · TypeScript · React.js · DevOps`,
     fr: `Cofondateur & CTO - Piktechs
 Mars 2026 – Aujourd'hui · France
 
-SaaS B2B pour les équipes commerciales terrain : cartes de visite numériques (NFC/QR), capture et qualification de leads, synchronisation avec le CRM et espaces d'équipe.
+Activité indépendante de conception logicielle : applications web, SaaS et automatisation par l'IA pour des fondateurs, des PME et des agences.
 
-• Seul ingénieur : j'ai fait d'un prototype de deux semaines un SaaS B2B en production pour la capture de leads des équipes terrain, développé avec Claude Code.
-• Facturation Stripe en production (paiement, portail client, webhooks, offres d'équipe facturées par siège, rapprochement planifié) et espaces de travail multi-locataires protégés par la sécurité au niveau des lignes (RLS) de Postgres et des permissions par rôle.
-• Scanner de cartes de visite par IA : modèle de vision avec sortie JSON stricte, quota par utilisateur et OCR sur l'appareil en dernier recours ; modèle de repli choisi par des tests d'injection de prompt (2 modèles candidats sur 4 ont obéi à une carte piégée).
-• QA automatisée avec jev, l'agent navigateur de Browser Use : il se connecte à l'app de test sous chaque état de compte (gratuit, Pro, expiré, membre d'équipe, équipe gelée) et suit un objectif écrit en langage courant ; une requête SQL sur la base vérifie ensuite le résultat. Des vérifications permanentes couvrent ce que débloque chaque offre et qui a le droit de faire quoi. Publié en open source : account-state-check.
-• Application Android publiée sur Google Play depuis le même code (Capacitor).
-• Environnements de test et de production séparés, et tests unitaires et Playwright dans la CI à chaque push ; un changement de facturation ou de permissions demande en plus la relecture d'un autre modèle que celui qui l'a écrit, et mon accord avant la mise en production.
-
-Stack : React · TypeScript · Vite · Tailwind · Supabase (Postgres, RLS, Edge Functions) · Stripe · Capacitor · OpenRouter · Resend · Playwright · Vitest · jev (Browser Use) · GitHub Actions · Cloudflare Pages · Claude Code
+Stack : TypeScript · Python · Next.js · Node.js · Supabase · Docker · MCP · Claude Code
 
 Compétences : Artificial Intelligence (AI) · Large Language Models (LLM) · Software as a Service (SaaS) · Software Architecture · Full-Stack Development · Supabase · Stripe (Software) · TypeScript · React.js · DevOps`,
   },
@@ -179,21 +151,20 @@ Compétences : Artificial Intelligence (AI) · Large Language Models (LLM) · So
     en: `CTO - KSUR
 March 2026 – Present · France · Morocco
 
-KSUR (agence-ksur.com) is a web agency for small businesses. It has built more than twenty client websites, mostly in Morocco, plus La Réunion; as CTO I run the technical side, delivery and hosting.
-
-• Partnership with THE ICON (the-icon.be), a Belgian marketing and sales agency: KSUR built THE ICON's website and the sites of two of its clients, in French, English and Dutch.
-• E-commerce: an online store connected to Odoo for sales, stock and accounting.
-• Set up and run the hosting on an Apache VPS: push-to-deploy from GitHub, and a daily check that each client site's mailbox and contact form still work, with an alert when one fails.
+Web agency for small businesses (agence-ksur.com). I run the technical side, delivery and hosting. Partner of THE ICON (the-icon.be), a Belgian marketing and sales agency.
 
 Skills: Web Development · Full-Stack Development · Software Architecture · DevOps · E-Commerce · Odoo · Search Engine Optimization (SEO) · Internationalization`,
     fr: `CTO - KSUR
 Mars 2026 – Aujourd'hui · France · Maroc
 
-KSUR (agence-ksur.com) est une agence web pour les petites entreprises. Elle a réalisé plus de vingt sites clients, surtout au Maroc, et à La Réunion ; j'en dirige la partie technique, la livraison et l'hébergement.
+SaaS B2B pour les équipes commerciales terrain : cartes de visite numériques (NFC/QR), capture et qualification de leads, synchronisation avec le CRM et espaces d'équipe.
 
-• Partenariat avec THE ICON (the-icon.be), agence belge de marketing et d'accompagnement commercial : KSUR a réalisé le site de THE ICON et ceux de deux de ses clients, en français, anglais et néerlandais.
-• E-commerce : une boutique en ligne connectée à Odoo pour les ventes, le stock et la comptabilité.
-• Mise en place et exploitation de l'hébergement sur un VPS Apache : déploiement à chaque push sur GitHub, et vérification quotidienne de la messagerie et du formulaire de contact de chaque site client, avec une alerte en cas d'échec.
+• Seul ingénieur, d'un prototype de deux semaines à un produit en production, avec une application Android sur Google Play depuis le même code (Capacitor).
+• Facturation Stripe en production (portail client, webhooks, offres d'équipe facturées par siège) et espaces de travail multi-locataires protégés par la sécurité au niveau des lignes (RLS) de Postgres.
+• Scanner de cartes de visite par IA : modèle de vision avec quota par utilisateur et OCR sur l'appareil en repli.
+• Tests automatisés dans la CI à chaque push, et un agent navigateur qui vérifie les permissions de chaque offre sur l'app déployée.
+
+Stack : React · TypeScript · Supabase (Postgres, RLS, Edge Functions) · Stripe · Capacitor · Playwright · GitHub Actions · Cloudflare Pages · Claude Code
 
 Compétences : Web Development · Full-Stack Development · Software Architecture · DevOps · E-Commerce · Odoo · Search Engine Optimization (SEO) · Internationalization`,
   },
@@ -212,10 +183,7 @@ Skills: Corporate Training · Employee Training · Prompt Engineering · Generat
     fr: `Formateur IA - DRIVECO
 Juillet 2026 · Paris (hybride)
 
-Deux ateliers ChatGPT, « Make AI work for you », en français et en anglais, pour les équipes de DRIVECO, opérateur de recharge de véhicules électriques.
-
-• Conception des supports dans les deux langues : un deck et dix exercices pratiques (ventes, RH, finance, supply chain, support) sur les connecteurs ChatGPT (Notion, Outlook, SharePoint, Slack) et les GPT personnalisés.
-• Animation des deux sessions, du premier prompt à l'automatisation d'un processus métier complet.
+Agence web pour les petites entreprises (agence-ksur.com). J'en dirige la partie technique, la livraison et l'hébergement. Partenaire de THE ICON (the-icon.be), agence belge de marketing et d'accompagnement commercial.
 
 Compétences : Corporate Training · Employee Training · Prompt Engineering · Generative AI · Large Language Models (LLM) · Public Speaking`,
   },
