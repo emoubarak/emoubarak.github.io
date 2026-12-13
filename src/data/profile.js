@@ -160,12 +160,12 @@ export const experiences = [
     location: "France",
     summary: "B2B SaaS for field sales teams: digital business cards (NFC/QR), lead capture and qualification, CRM sync and team workspaces.",
     achievements: [
-      "**Sole engineer**, from a two-week prototype to a **B2B SaaS in production**, with an **Android app on Google Play** from the same codebase (Capacitor).",
-      "**Live Stripe billing** (customer portal, webhooks, per-seat team plans) and multi-tenant workspaces secured by **Postgres row-level security**.",
-      "**AI business-card scanner**: vision LLM with a per-user quota and an on-device OCR fallback.",
-      "Automated tests in CI on every push, plus a **browser agent** that checks each plan's permissions on the deployed app.",
+      "**Took the platform to production**, including an **Android app on Google Play** from the same codebase (Capacitor).",
+      "**Live Stripe billing** (customer portal, webhooks, per-seat team plans) and multi-tenant workspaces isolated by **Postgres row-level security**.",
+      "**AI business-card scanner**: vision LLM with per-user quotas and an on-device OCR fallback.",
+      "Automated CI tests and a **browser agent** verifying plan permissions on the deployed app.",
     ],
-    stack: ["React", "TypeScript", "Supabase (Postgres, RLS, Edge Functions)", "Stripe", "Capacitor", "Playwright", "GitHub Actions", "Cloudflare Pages", "Claude Code"],
+    stack: ["React", "TypeScript", "Supabase (Postgres, RLS, Edge Functions)", "Stripe", "Capacitor", "Playwright", "GitHub Actions", "Cloudflare Pages"],
     links: [
       { label: "Case study: Piktechs", href: "/blog/case-study-piktechs" },
     ],
@@ -321,7 +321,7 @@ const allProjects = [
     category: 'saas',
     categoryLabel: 'SaaS',
     role: 'Co-Founder & CTO',
-    description: 'B2B SaaS for field sales teams: digital business cards (NFC and QR), lead capture with an AI card scanner, sync to the CRM and team workspaces. I am its only engineer: workspace isolation with Postgres row-level security, per-seat Stripe billing with webhooks and a scheduled reconciliation, and a scanner fallback model I chose by prompt-injection tests. A billing or permission change needs a review by a second model and my approval before production.',
+    description: 'B2B SaaS for field sales teams: digital business cards (NFC and QR), lead capture with an AI card scanner, CRM sync and team workspaces. Workspace isolation with Postgres row-level security, per-seat Stripe billing with webhooks and a scheduled reconciliation, and a scanner fallback model chosen through prompt-injection tests. Billing or permission changes require a review by a second model and my approval before production.',
     previews: [
       { label: 'Dashboard', src: `${base}/portfolio/piktechs-devices.webp` },
       { label: 'Live site', src: 'https://piktechs.com' },
