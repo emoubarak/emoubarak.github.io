@@ -31,7 +31,7 @@ export const icons = {
 };
 
 export const harness = {
-  counted: '6 December 2026',
+  counted: '13 December 2026',
 
   stats: [
     { n: '57% → 84%', label: 'of the skills a prompt needs that Claude loads, before and after my router hook (November), on prompts the rules were never tuned on' },
@@ -166,8 +166,8 @@ export const harness = {
   ],
 
   agents: {
-    intro: 'Claude Code is the main agent. opencode reads the same instruction files and runs the same hooks through a plugin. The other agents follow the rules on their card.',
-    hub: { title: 'Shared by Claude Code and opencode', items: ['Global and project instructions', 'The same hooks', 'Skills', 'Permission rules'] },
+    intro: 'Claude Code is the main agent. opencode and Antigravity CLI read the same instruction files and run the same hooks, each through a plugin. The other agents follow the rules on their card.',
+    hub: { title: 'Shared by Claude Code, opencode and Antigravity CLI', items: ['Global and project instructions', 'The same hooks', 'Skills', 'Permission rules'] },
     list: [
       { name: 'Claude Code', icon: icons.type, role: 'Main engineering agent, three or four sessions in parallel.', brains: 'Haiku, Sonnet or Opus, picked per prompt by a router', rules: 'Rules, hooks, skills, memory' },
       { name: 'opencode', icon: icons.route, role: 'Second coding agent, on the local model.', brains: 'Local 35B, the 180B for long contexts', rules: 'Same instruction files; same hooks through a plugin' },
