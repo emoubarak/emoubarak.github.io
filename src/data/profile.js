@@ -153,60 +153,61 @@ export const services = [
 // `url` links the company name; `links` are the proofs shown under the role (case studies, store, testimonial).
 export const experiences = [
   {
-    company: "Piktechs",
-    url: "https://piktechs.com",
-    role: "Co-Founder & CTO",
-    period: "Mar 2026 – Present",
-    location: "France",
-    summary: "B2B SaaS for field sales teams: digital business cards (NFC/QR), lead capture and qualification, CRM sync and team workspaces.",
-    achievements: [
-      "**Took the platform to production**, including an **Android app on Google Play** from the same codebase (Capacitor).",
-      "**Live Stripe billing** (customer portal, webhooks, per-seat team plans) and multi-tenant workspaces isolated by **Postgres row-level security**.",
-      "**AI business-card scanner**: vision LLM with per-user quotas and an on-device OCR fallback.",
-      "Automated CI tests and a **browser agent** verifying plan permissions on the deployed app.",
-    ],
-    stack: ["React", "TypeScript", "Supabase (Postgres, RLS, Edge Functions)", "Stripe", "Capacitor", "Playwright", "GitHub Actions", "Cloudflare Pages"],
-    links: [
-      { label: "Case study: Piktechs", href: "/blog/case-study-piktechs" },
-    ],
-  },
-  {
-    company: "Amazzool (Nile Intelligence)",
-    url: "https://amazzool.com/en/",
-    role: "Co-Founder & CTO",
-    period: "Nov 2026 – Present",
-    location: "France · Remote",
-    summary: "Mobile marketplace for Sudan and its diaspora: listings, parcels carried by travelers between cities, in-app chat, in Arabic and English.",
-    achievements: [
-      "**Built the whole product alone**: Android and web app from one codebase (Capacitor), moderation back-office, landing page and release pipeline to Google Play.",
-      "**Arabic-first interface** (right to left), search that normalises Arabic spelling, 29 countries and 110,000 cities imported from GeoNames and OpenStreetMap.",
-      "Access rules in **Postgres row-level security**, tested per role; end-to-end Playwright tests on staging and a **restore drill actually run**.",
-    ],
-    stack: ["React", "TypeScript", "Capacitor", "Supabase (Postgres, RLS, Edge Functions)", "Playwright", "GitHub Actions", "Cloudflare Pages"],
-  },
-  {
-    company: "EMM",
-    role: "Founder & AI / Full-Stack Engineer",
+    // 2026-12-19: Piktechs, Amazzool, KSUR and EMM grouped in one block for recruiters (one story since March 2026
+    // rather than four parallel jobs); each keeps its own title in `ventures`. LinkedIn (kit) keeps separate positions.
+    company: "Own ventures",
+    role: "Founder & CTO",
     period: "Mar 2026 – Present",
     location: "France · Remote",
-    summary: "Independent software engineering practice: web apps, SaaS and AI automation for founders, SMEs and agencies.",
-    achievements: [
-      "**browser-agents**, my own task runner: it runs AI browser agents on accounts that stay signed in, and hands over to me for logins and 2FA.",
+    summary: "Since March 2026 I build my own products, as co-founder and CTO, and run the technical side of a web agency.",
+    achievements: [],
+    ventures: [
+      {
+        name: "Piktechs",
+        since: "Mar 2026",
+        url: "https://piktechs.com",
+        role: "Co-Founder & CTO",
+        summary: "B2B SaaS for field sales teams, in production: digital business cards (NFC/QR), lead capture, CRM sync and team workspaces.",
+        achievements: [
+          "**Took the platform to production**, with an **Android app on Google Play** from the same codebase (Capacitor) and **live Stripe billing** (customer portal, webhooks, per-seat team plans).",
+          "Multi-tenant workspaces isolated by **Postgres row-level security**; **AI business-card scanner** with per-user quotas and an on-device OCR fallback.",
+          "Automated CI tests and a **browser agent** verifying plan permissions on the deployed app.",
+        ],
+        links: [
+          { label: "Case study: Piktechs", href: "/blog/case-study-piktechs" },
+        ],
+      },
+      {
+        name: "Amazzool",
+        since: "Nov 2026",
+        url: "https://amazzool.com/en/",
+        role: "Co-Founder & CTO",
+        summary: "Mobile marketplace for Sudan and its diaspora (Nile Intelligence), before its public launch.",
+        achievements: [
+          "**Built the Android and web app alone** from one codebase: **Arabic right to left**, access rules in **Postgres row-level security** tested per role, automated releases to Google Play.",
+        ],
+      },
+      {
+        name: "KSUR",
+        since: "Mar 2026",
+        url: "https://www.agence-ksur.com/",
+        role: "CTO",
+        summary: "Web agency for small businesses, in France and Morocco.",
+        achievements: [
+          "I run the **technical side, delivery and hosting**; **client acquisition for Vyrion** (a consultancy for companies setting up in China), ==about ten clients signed since==; partner of THE ICON (Belgium).",
+        ],
+      },
+      {
+        name: "EMM",
+        since: "Mar 2026",
+        role: "Founder",
+        summary: "My engineering company (SASU): web apps, SaaS and AI automation for founders, SMEs and agencies.",
+        achievements: [
+          "**browser-agents**, my own task runner: it runs AI browser agents on accounts that stay signed in, and hands over to me for logins and 2FA.",
+        ],
+      },
     ],
-    stack: ["TypeScript", "Python", "Next.js", "Node.js", "Supabase", "Docker", "MCP", "Claude Code"],
-  },
-  {
-    company: "KSUR",
-    url: "https://www.agence-ksur.com/",
-    role: "CTO",
-    period: "Mar 2026 – Present",
-    location: "France · Morocco",
-    summary: "Web agency for small businesses (agence-ksur.com).",
-    achievements: [
-      "I run the **technical side, delivery and hosting**.",
-      "**Client acquisition for Vyrion** (a consultancy for companies setting up in China): site redesign, ads, SEO and automated social-media content; ==about ten clients signed since==.",
-      "**Partner of THE ICON** (the-icon.be), a Belgian marketing and sales agency.",
-    ],
+    stack: ["React", "TypeScript", "Supabase (Postgres, RLS, Edge Functions)", "Stripe", "Capacitor", "Playwright", "Python", "GitHub Actions", "Cloudflare Pages"],
   },
   {
     company: "DRIVECO",
@@ -354,7 +355,7 @@ const allProjects = [
     categories: ['mobile', 'web-app'],
     categoryLabel: 'Mobile App',
     role: 'Co-Founder & CTO',
-    description: 'Marketplace app for Sudan and its diaspora, from Nile Intelligence, which I co-founded and where I built the whole product: listings for goods, homes, vehicles and services, travelers who carry parcels between cities, in-app chat and a moderation back-office. Arabic first (right to left) and English, search that finds Arabic words however they are spelled, 29 countries and 110,000 cities. Every access rule sits in Postgres row-level security and is tested per role. The web app is live; the Android app is in Google Play testing before the public launch.',
+    description: 'Marketplace app for Sudan and its diaspora, from Nile Intelligence, which I co-founded and where I built the whole product: listings for goods, homes, vehicles and services, travelers who carry parcels between cities, in-app chat and a moderation back-office. Arabic first (right to left) and English, with search that finds Arabic words however they are spelled. Every access rule sits in Postgres row-level security and is tested per role. The web app is live; the Android app is in Google Play testing before the public launch.',
     // amazzool.com sends X-Frame-Options: DENY, so it cannot be previewed in an iframe.
     previews: [
       { label: 'Screens', src: `${base}/portfolio/amazzool-screens.webp` },

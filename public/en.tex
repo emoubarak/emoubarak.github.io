@@ -72,6 +72,7 @@
 \newcommand{\m}[1]{{\color{accent}\bfseries #1}}
 % \role{Title}{Company}{Location}{Dates}
 \newcommand{\role}[4]{\par\vspace{5pt}\needspace{4\baselineskip}{\bfseries #1}\sep{\color{accent}\bfseries #2}{\color{muted}, #3}\hfill{\color{muted}#4}\par}
+\newcommand{\venture}[3]{\par\vspace{4pt}\needspace{3\baselineskip}{\bfseries #1}\sep #2{\color{muted}, #3}\par}
 % thin rule between two experiences: left-aligned like the role titles, a third of the width
 \newcommand{\expsep}{\par\vspace{8.5pt}\nointerlineskip\hbox to\linewidth{{\color{rolerule}\rule{0.3\linewidth}{0.6pt}}\hfil}\vspace{-3.5pt}}
 % \project{Name}{URL or empty}{Description}
@@ -98,32 +99,26 @@ Full-stack and AI engineer. Three years on a cyber-rating SaaS used by 200+ orga
 
 \section*{EXPERIENCE}
 
-\role{Co-Founder \& CTO}{\org{https://piktechs.com}{Piktechs}}{France}{Mar 2026 -- Present}
+\role{Founder \& CTO}{Own ventures}{France}{Mar 2026 -- Present}
+\venture{\org{https://piktechs.com}{Piktechs}}{Co-Founder \& CTO}{B2B SaaS for field sales teams, in production}
 \begin{itemize}
-    \item Took a \textbf{B2B SaaS for field sales teams} to production, with an \textbf{Android app on Google Play} from the same codebase (Capacitor)
-    \item \textbf{Live Stripe billing} (customer portal, webhooks, per-seat team plans) and multi-tenant workspaces isolated by \textbf{Postgres row-level security}
-    \item \textbf{AI business-card scanner}: vision LLM with per-user quotas and on-device OCR fallback
+    \item Took the platform to production, with an \textbf{Android app on Google Play} from the same codebase (Capacitor) and \textbf{live Stripe billing} (customer portal, webhooks, per-seat team plans)
+    \item Multi-tenant workspaces isolated by \textbf{Postgres row-level security}; \textbf{AI business-card scanner} with per-user quotas and on-device OCR fallback
     \item Automated CI tests and a \textbf{browser agent} verifying plan permissions on the deployed app
 \end{itemize}
-\stackline{React\sep TypeScript\sep Supabase (Postgres, RLS, Edge Functions)\sep Stripe\sep Capacitor\sep Playwright\sep GitHub Actions\sep Cloudflare Pages}
-
-\expsep
-\role{Co-Founder \& CTO}{\org{https://amazzool.com/en/}{Amazzool}}{Nile Intelligence, France}{Nov 2026 -- Present}
+\venture{\org{https://amazzool.com/en/}{Amazzool}}{Co-Founder \& CTO}{mobile marketplace for Sudan (Nile Intelligence), since Nov 2026, before launch}
 \begin{itemize}
-    \item Built alone a \textbf{mobile marketplace for Sudan}: Android and web app from one codebase (Capacitor), in-app chat, moderation back-office, release pipeline to Google Play
-    \item \textbf{Arabic-first interface} (right to left), search that normalises Arabic spelling, 29 countries and 110,000 cities
-    \item Access rules in \textbf{Postgres row-level security}, tested per role; end-to-end Playwright tests and a restore drill actually run
+    \item \textbf{Built the Android and web app alone} from one codebase: \textbf{Arabic right to left}, access rules in Postgres row-level security tested per role, automated releases to Google Play
 \end{itemize}
-\stackline{React\sep TypeScript\sep Capacitor\sep Supabase (Postgres, RLS, Edge Functions)\sep Playwright\sep GitHub Actions}
-
-\expsep
-\role{Founder \& AI / Full-Stack Engineer}{\org{https://moubarak.dev}{EMM}}{my engineering company (SASU), France}{Mar 2026 -- Present}
+\venture{\org{https://www.agence-ksur.com}{KSUR}}{CTO}{web agency for small businesses, France and Morocco}
 \begin{itemize}
-    \item Web apps, SaaS and AI automation for founders, SMEs and agencies
+    \item Technical side, delivery and hosting; client acquisition for Vyrion (China-entry consultancy), with \m{about ten clients signed since}; partner of \link{https://the-icon.be}{THE ICON} (Belgium)
+\end{itemize}
+\venture{\org{https://moubarak.dev}{EMM}}{Founder}{my engineering company (SASU)}
+\begin{itemize}
     \item \textbf{AI training} for DRIVECO (EV charging operator): two ChatGPT workshops, in French and English, with a \link{https://www.linkedin.com/posts/el-mahdi-moubarak_merci-\%C3\%A0-toute-l\%C3\%A9quipe-driveco-de-mavoir-share-7480266785208926210-AIX7/}{public testimonial} from its Chief People Officer
-    \item CTO of \link{https://www.agence-ksur.com}{KSUR}, a web agency for small businesses: technical side, delivery and hosting; client acquisition for Vyrion (China-entry consultancy), with \m{about ten clients signed since}; partner of \link{https://the-icon.be}{THE ICON} (Belgium)
 \end{itemize}
-\stackline{TypeScript\sep Python\sep Next.js\sep Node.js\sep Supabase\sep Docker\sep MCP\sep Claude Code}
+\stackline{React\sep TypeScript\sep Supabase (Postgres, RLS, Edge Functions)\sep Stripe\sep Capacitor\sep Playwright\sep Python\sep GitHub Actions}
 
 \expsep
 \role{Full-Stack Engineer}{\org{https://www.boardofcyber.io}{Board of Cyber}}{Paris (remote)}{Mar 2023 -- Feb 2026}

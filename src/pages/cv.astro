@@ -75,9 +75,33 @@ const toc = [
                   : exp.company}</h3>
                 <p class="font-medium text-2 mt-1">{exp.role}</p>
                 <p class="mt-4 leading-relaxed" set:html={md(exp.summary)} />
-                <ul class="bullet-list mt-5 text-2 leading-relaxed">
-                  {exp.achievements.map((a) => <li set:html={md(a)} />)}
-                </ul>
+                {exp.achievements.length > 0 && (
+                  <ul class="bullet-list mt-5 text-2 leading-relaxed">
+                    {exp.achievements.map((a) => <li set:html={md(a)} />)}
+                  </ul>
+                )}
+                {exp.ventures && exp.ventures.map((v) => (
+                  <div class="mt-7">
+                    <p class="flex flex-wrap items-baseline gap-x-2">
+                      <span class="font-semibold">{v.url
+                        ? <a href={v.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:text-[var(--accent)] transition-colors">{v.name}<span class="inline-block w-[0.8em] text-[var(--accent)]"><Icon name="out" /></span></a>
+                        : v.name}</span>
+                      <span class="text-2">· {v.role}</span>
+                      <span class="t-meta">· since {v.since}</span>
+                    </p>
+                    <p class="mt-2 leading-relaxed text-2" set:html={md(v.summary)} />
+                    <ul class="bullet-list mt-3 text-2 leading-relaxed">
+                      {v.achievements.map((a) => <li set:html={md(a)} />)}
+                    </ul>
+                    {v.links && (
+                      <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                        {v.links.map((l) => (
+                          <a href={href(l.href)} target={ext(l.href) ? '_blank' : undefined} rel={ext(l.href) ? 'noopener noreferrer' : undefined} class="link-arrow text-[0.95rem] !text-[var(--accent)]">{l.label} <Icon name="arrow" /></a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
                 {exp.stack && <p class="t-meta mt-5"><span class="font-semibold !text-[var(--text)]">Stack</span> · {exp.stack.join(' · ')}</p>}
                 {exp.links && (
                   <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2">

@@ -73,6 +73,7 @@
 \newcommand{\m}[1]{{\color{accent}\bfseries #1}}
 % \role{Title}{Company}{Location}{Dates}
 \newcommand{\role}[4]{\par\vspace{5pt}\needspace{4\baselineskip}{\bfseries #1}\sep{\color{accent}\bfseries #2}{\color{muted}, #3}\hfill{\color{muted}#4}\par}
+\newcommand{\venture}[3]{\par\vspace{4pt}\needspace{3\baselineskip}{\bfseries #1}\sep #2{\color{muted}, #3}\par}
 % thin rule between two experiences: left-aligned like the role titles, a third of the width
 \newcommand{\expsep}{\par\vspace{8.5pt}\nointerlineskip\hbox to\linewidth{{\color{rolerule}\rule{0.3\linewidth}{0.6pt}}\hfil}\vspace{-3.5pt}}
 % \project{Name}{URL or empty}{Description}
@@ -99,32 +100,26 @@ Ingénieur full-stack et IA. Trois ans sur un SaaS de notation cyber utilisé pa
 
 \section*{EXPÉRIENCE}
 
-\role{Cofondateur et CTO}{\org{https://piktechs.com}{Piktechs}}{France}{Mars 2026 -- Aujourd'hui}
+\role{Fondateur et CTO}{Mes propres entreprises}{France}{Mars 2026 -- Aujourd'hui}
+\venture{\org{https://piktechs.com}{Piktechs}}{Cofondateur et CTO}{SaaS B2B pour les équipes commerciales terrain, en production}
 \begin{itemize}
-    \item Mise en production d'un \textbf{SaaS B2B} pour les équipes commerciales terrain, avec une \textbf{application Android sur Google Play} issue du même code (Capacitor)
-    \item \textbf{Facturation Stripe en production} (portail client, webhooks, offres d'équipe par siège) et espaces multi-tenant isolés par la \textbf{RLS de Postgres}
-    \item \textbf{Scanner de cartes de visite par IA} : modèle de vision avec quotas par utilisateur et OCR embarqué en repli
+    \item Mise en production de la plateforme, avec une \textbf{application Android sur Google Play} issue du même code (Capacitor) et la \textbf{facturation Stripe en production} (portail client, webhooks, offres d'équipe par siège)
+    \item Espaces multi-tenant isolés par la \textbf{RLS de Postgres} ; \textbf{scanner de cartes de visite par IA} avec quotas par utilisateur et OCR embarqué en repli
     \item Tests automatisés en CI et \textbf{agent navigateur} vérifiant les permissions de chaque offre sur l'application déployée
 \end{itemize}
-\stackline{React\sep TypeScript\sep Supabase (Postgres, RLS, Edge Functions)\sep Stripe\sep Capacitor\sep Playwright\sep GitHub Actions\sep Cloudflare Pages}
-
-\expsep
-\role{Cofondateur et CTO}{\org{https://amazzool.com/en/}{Amazzool}}{Nile Intelligence, France}{Nov. 2026 -- Aujourd'hui}
+\venture{\org{https://amazzool.com/en/}{Amazzool}}{Cofondateur et CTO}{marketplace mobile pour le Soudan (Nile Intelligence), depuis nov. 2026, avant lancement}
 \begin{itemize}
-    \item \textbf{Marketplace mobile pour le Soudan} construite seul : application Android et web issue du même code (Capacitor), messagerie, back-office de modération, publication automatique sur Google Play
-    \item \textbf{Interface arabe d'abord} (de droite à gauche), recherche qui reconnaît les variantes d'écriture de l'arabe, 29 pays et 110 000 villes
-    \item Règles d'accès dans la \textbf{RLS de Postgres}, testées rôle par rôle ; tests de bout en bout Playwright et restauration de sauvegarde réellement testée
+    \item \textbf{Application Android et web construite seul} à partir d'un seul code : \textbf{arabe de droite à gauche}, règles d'accès dans la RLS de Postgres testées rôle par rôle, publication automatique sur Google Play
 \end{itemize}
-\stackline{React\sep TypeScript\sep Capacitor\sep Supabase (Postgres, RLS, Edge Functions)\sep Playwright\sep GitHub Actions}
-
-\expsep
-\role{Fondateur, ingénieur IA et full-stack}{\org{https://moubarak.dev}{EMM}}{ma société (SASU), France}{Mars 2026 -- Aujourd'hui}
+\venture{\org{https://www.agence-ksur.com}{KSUR}}{CTO}{agence web pour les petites entreprises, France et Maroc}
 \begin{itemize}
-    \item Applications web, SaaS et automatisation par l'IA pour des fondateurs, des PME et des agences
+    \item Partie technique, livraison et hébergement ; acquisition de clients pour Vyrion (cabinet d'implantation en Chine), avec \m{une dizaine de clients signés depuis} ; partenaire de \link{https://the-icon.be}{THE ICON} (Belgique)
+\end{itemize}
+\venture{\org{https://moubarak.dev}{EMM}}{Fondateur}{ma société d'ingénierie (SASU)}
+\begin{itemize}
     \item \textbf{Formation IA} pour DRIVECO (opérateur de bornes de recharge) : deux ateliers ChatGPT, en français et en anglais, avec un \link{https://www.linkedin.com/posts/el-mahdi-moubarak_merci-\%C3\%A0-toute-l\%C3\%A9quipe-driveco-de-mavoir-share-7480266785208926210-AIX7/}{témoignage public} de sa DRH
-    \item CTO de \link{https://www.agence-ksur.com}{KSUR}, agence web pour les petites entreprises : partie technique, livraison et hébergement ; acquisition de clients pour Vyrion (cabinet d'implantation en Chine), avec \m{une dizaine de clients signés depuis} ; partenaire de \link{https://the-icon.be}{THE ICON} (Belgique)
 \end{itemize}
-\stackline{TypeScript\sep Python\sep Next.js\sep Node.js\sep Supabase\sep Docker\sep MCP\sep Claude Code}
+\stackline{React\sep TypeScript\sep Supabase (Postgres, RLS, Edge Functions)\sep Stripe\sep Capacitor\sep Playwright\sep Python\sep GitHub Actions}
 
 \expsep
 \role{Ingénieur full-stack}{\org{https://www.boardofcyber.io}{Board of Cyber}}{Paris (télétravail)}{Mars 2023 -- Févr. 2026}
