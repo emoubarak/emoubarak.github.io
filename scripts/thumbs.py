@@ -17,6 +17,7 @@ W, H = 1600, 1000  # 16:10, shown at most ~800 CSS px wide
 # slug -> source image (relative to SRC, or absolute). *-illustration.webp come from scripts/illustrate.py
 SOURCES = {
     "piktechs": "portfolio/piktechs-devices.webp",
+    "amazzool": "portfolio/amazzool-store.webp",
     "pdfold": "portfolio/pdfold-illustration.webp",
     "ai-visibility": "portfolio/ai-visibility-illustration.webp",
     "jev-check": "portfolio/jev-check-audit.webp",

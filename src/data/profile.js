@@ -171,6 +171,20 @@ export const experiences = [
     ],
   },
   {
+    company: "Amazzool (Nile Intelligence)",
+    url: "https://amazzool.com/en/",
+    role: "Co-Founder & CTO",
+    period: "Nov 2026 – Present",
+    location: "France · Remote",
+    summary: "Mobile marketplace for Sudan and its diaspora: listings, parcels carried by travelers between cities, in-app chat, in Arabic and English.",
+    achievements: [
+      "**Built the whole product alone**: Android and web app from one codebase (Capacitor), moderation back-office, landing page and release pipeline to Google Play.",
+      "**Arabic-first interface** (right to left), search that normalises Arabic spelling, 29 countries and 110,000 cities imported from GeoNames and OpenStreetMap.",
+      "Access rules in **Postgres row-level security**, tested per role; end-to-end Playwright tests on staging and a **restore drill actually run**.",
+    ],
+    stack: ["React", "TypeScript", "Capacitor", "Supabase (Postgres, RLS, Edge Functions)", "Playwright", "GitHub Actions", "Cloudflare Pages"],
+  },
+  {
     company: "EMM",
     role: "Founder & AI / Full-Stack Engineer",
     period: "Mar 2026 – Present",
@@ -328,6 +342,24 @@ const allProjects = [
     ],
     url: 'https://piktechs.com',
     tags: ['React', 'TypeScript', 'Supabase', 'Stripe', 'Vision LLM'],
+  },
+  {
+    title: 'Amazzool',
+    thumb: `${base}/work/amazzool.webp`,
+    thumbAlt: 'Amazzool Google Play banner: buy and sell in Sudan, with the app home screen and a Cairo to Port Sudan delivery route',
+    subtitle: 'amazzool.com',
+    category: 'mobile',
+    categoryLabel: 'Mobile App',
+    role: 'Co-Founder & CTO',
+    description: 'Marketplace app for Sudan and its diaspora, from Nile Intelligence, which I co-founded and where I built the whole product: listings for goods, homes, vehicles and services, travelers who carry parcels between cities, in-app chat and a moderation back-office. Arabic first (right to left) and English, search that finds Arabic words however they are spelled, 29 countries and 110,000 cities. Every access rule sits in Postgres row-level security and is tested per role. The web app is live; the Android app is in Google Play testing before the public launch.',
+    // amazzool.com sends X-Frame-Options: DENY, so it cannot be previewed in an iframe.
+    previews: [
+      { label: 'Screens', src: `${base}/portfolio/amazzool-screens.webp` },
+      { label: 'Store listing', src: `${base}/portfolio/amazzool-store.webp` },
+      { label: 'Landing page', src: `${base}/portfolio/amazzool-landing.webp` },
+    ],
+    url: 'https://amazzool.com/en/',
+    tags: ['React', 'Capacitor', 'Supabase', 'Arabic RTL'],
   },
   {
     title: 'PDFold',
@@ -788,7 +820,7 @@ const allProjects = [
 // Display order (portfolio, CV): flagship product and the agent tools first, then client work, research,
 // and older confidential work last (2026-11-26 selection).
 const order = [
-  'Piktechs', 'browser-agents', 'account-state-check', 'Claude Skill Router', 'KSUR',
+  'Piktechs', 'Amazzool', 'browser-agents', 'account-state-check', 'Claude Skill Router', 'KSUR',
   'Vyrion International Consulting', 'Mon Jouet Montessori', 'THE ICON', 'Atandem Agency',
   'Group BW Invest', 'ID Advise', 'Forest Pneus', 'Meca Forest', 'Prestige Auto Ecoservice', 'Central Garage', 'Polymarket Up/Down Lab', 'Local AI Harness',
   'Signal LLM Bot', 'Altao Discharge Summary Tool', 'Deuspi',
