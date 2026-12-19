@@ -170,8 +170,8 @@ export const experiences = [
         summary: "B2B SaaS for field sales teams, in production: digital business cards (NFC/QR), lead capture, CRM sync and team workspaces.",
         achievements: [
           "**Designed the architecture and took it to production**: multi-tenant workspaces isolated by **Postgres row-level security**, web app and **Android app on Google Play**.",
-          "**Live Stripe billing** with per-seat team plans: webhooks plus a **scheduled reconciliation**, so a missed event cannot leave an account on the wrong plan.",
-          "**AI business-card scanner** with a fallback model chosen through **prompt-injection tests**; plan permissions checked on the deployed app by a **browser agent** in CI.",
+          "**Live Stripe billing** with per-seat team plans: webhooks, plus a **daily reconciliation** that re-reads every live subscription to catch missed events.",
+          "**AI business-card scanner** with a fallback model chosen through **prompt-injection tests**; a **browser agent** signs in to the test app as each kind of account, and a SQL query checks what it was allowed to do.",
         ],
         links: [
           { label: "Case study: Piktechs", href: "/blog/case-study-piktechs" },

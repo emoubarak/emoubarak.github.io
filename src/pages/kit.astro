@@ -96,9 +96,9 @@ March 2026 – Present · France
 B2B SaaS for field sales teams: NFC/QR digital business cards, lead capture and qualification, CRM sync and team workspaces.
 
 • Designed the architecture and took it to production: multi-tenant workspaces isolated by Postgres row-level security, web app and Android app on Google Play.
-• Live Stripe billing with per-seat team plans: webhooks plus a scheduled reconciliation, so a missed event cannot leave an account on the wrong plan.
+• Live Stripe billing with per-seat team plans: webhooks, plus a daily reconciliation that re-reads every live subscription to catch missed events.
 • AI business-card scanner with a fallback model chosen through prompt-injection tests, per-user quotas and on-device OCR.
-• Plan permissions checked on the deployed app by a browser agent in CI.
+• A browser agent signs in to the test app as each kind of account, and a SQL query checks what it was allowed to do.
 
 Stack: React · TypeScript · Supabase (Postgres, RLS, Edge Functions) · Stripe · Capacitor · Playwright · GitHub Actions · Cloudflare Pages
 
@@ -109,9 +109,9 @@ Mars 2026 – Aujourd'hui · France
 SaaS B2B pour les équipes commerciales terrain : cartes de visite numériques (NFC/QR), capture et qualification de leads, synchronisation CRM et espaces d'équipe.
 
 • Architecture conçue et mise en production : espaces multi-tenant isolés par Postgres RLS, application web et application Android sur Google Play.
-• Facturation Stripe en production avec offres d'équipe par siège : webhooks et réconciliation planifiée, pour qu'un événement manqué ne laisse jamais un compte sur la mauvaise offre.
+• Facturation Stripe en production avec offres d'équipe par siège : webhooks, et réconciliation quotidienne qui relit chaque abonnement actif pour rattraper les événements manqués.
 • Scanner de cartes de visite par IA dont le modèle de repli a été choisi par des tests d'injection de prompt, avec quotas par utilisateur et OCR embarqué.
-• Permissions de chaque offre vérifiées sur l'application déployée par un agent navigateur en CI.
+• Un agent navigateur se connecte à l'application de test avec chaque type de compte, et une requête SQL vérifie ce qu'il a pu faire.
 
 Stack : React · TypeScript · Supabase (Postgres, RLS, Edge Functions) · Stripe · Capacitor · Playwright · GitHub Actions · Cloudflare Pages
 

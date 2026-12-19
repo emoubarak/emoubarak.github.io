@@ -103,8 +103,8 @@ Full-stack and AI engineer. Three years on a cyber-rating SaaS used by 200+ orga
 \venture{\org{https://piktechs.com}{Piktechs}}{Co-Founder \& CTO}{B2B SaaS for field sales teams, in production}
 \begin{itemize}
     \item \textbf{Designed the architecture and took it to production}: multi-tenant workspaces isolated by \textbf{Postgres row-level security}, web app and \textbf{Android app on Google Play}
-    \item \textbf{Live Stripe billing} with per-seat team plans: webhooks plus a \textbf{scheduled reconciliation}, so a missed event cannot leave an account on the wrong plan
-    \item \textbf{AI business-card scanner} with a fallback model chosen through \textbf{prompt-injection tests}; plan permissions checked on the deployed app by a \textbf{browser agent} in CI
+    \item \textbf{Live Stripe billing} with per-seat team plans: webhooks, plus a \textbf{daily reconciliation} that re-reads every live subscription to catch missed events
+    \item \textbf{AI business-card scanner} with a fallback model chosen through \textbf{prompt-injection tests}; a \textbf{browser agent} signs in to the test app as each kind of account, and a SQL query checks what it was allowed to do
 \end{itemize}
 \venture{\org{https://amazzool.com/en/}{Amazzool}}{Co-Founder \& CTO}{mobile marketplace for Sudan (Nile Intelligence), since Nov 2026, before launch}
 \begin{itemize}

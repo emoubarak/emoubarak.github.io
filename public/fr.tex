@@ -104,8 +104,8 @@ Ingénieur full-stack et IA. Trois ans sur un SaaS de notation cyber utilisé pa
 \venture{\org{https://piktechs.com}{Piktechs}}{Cofondateur et CTO}{SaaS B2B pour les équipes commerciales terrain, en production}
 \begin{itemize}
     \item \textbf{Architecture conçue et mise en production} : espaces multi-tenant isolés par la \textbf{RLS de Postgres}, application web et \textbf{application Android sur Google Play}
-    \item \textbf{Facturation Stripe en production} avec offres d'équipe par siège : webhooks et \textbf{réconciliation planifiée}, pour qu'un événement manqué ne laisse jamais un compte sur la mauvaise offre
-    \item \textbf{Scanner de cartes de visite par IA} dont le modèle de repli a été choisi par des \textbf{tests d'injection de prompt} ; permissions de chaque offre vérifiées sur l'application déployée par un \textbf{agent navigateur} en CI
+    \item \textbf{Facturation Stripe en production} avec offres d'équipe par siège : webhooks, et \textbf{réconciliation quotidienne} qui relit chaque abonnement actif pour rattraper les événements manqués
+    \item \textbf{Scanner de cartes de visite par IA} dont le modèle de repli a été choisi par des \textbf{tests d'injection de prompt} ; un \textbf{agent navigateur} se connecte à l'application de test avec chaque type de compte, et une requête SQL vérifie ce qu'il a pu faire
 \end{itemize}
 \venture{\org{https://amazzool.com/en/}{Amazzool}}{Cofondateur et CTO}{marketplace mobile pour le Soudan (Nile Intelligence), depuis nov. 2026, avant lancement}
 \begin{itemize}
