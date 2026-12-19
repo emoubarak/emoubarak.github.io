@@ -95,10 +95,10 @@ March 2026 – Present · France
 
 B2B SaaS for field sales teams: NFC/QR digital business cards, lead capture and qualification, CRM sync and team workspaces.
 
-• Took the platform to production, including an Android app on Google Play from the same codebase (Capacitor).
-• Live Stripe billing (customer portal, webhooks, per-seat team plans) and multi-tenant workspaces isolated by Postgres row-level security.
-• AI business-card scanner: vision LLM with per-user quotas and on-device OCR fallback.
-• Automated CI tests and a browser agent verifying plan permissions on the deployed app.
+• Designed the architecture and took it to production: multi-tenant workspaces isolated by Postgres row-level security, web app and Android app on Google Play.
+• Live Stripe billing with per-seat team plans: webhooks plus a scheduled reconciliation, so a missed event cannot leave an account on the wrong plan.
+• AI business-card scanner with a fallback model chosen through prompt-injection tests, per-user quotas and on-device OCR.
+• Plan permissions checked on the deployed app by a browser agent in CI.
 
 Stack: React · TypeScript · Supabase (Postgres, RLS, Edge Functions) · Stripe · Capacitor · Playwright · GitHub Actions · Cloudflare Pages
 
@@ -108,10 +108,10 @@ Mars 2026 – Aujourd'hui · France
 
 SaaS B2B pour les équipes commerciales terrain : cartes de visite numériques (NFC/QR), capture et qualification de leads, synchronisation CRM et espaces d'équipe.
 
-• Mise en production de la plateforme, avec une application Android sur Google Play issue du même code (Capacitor).
-• Facturation Stripe en production (portail client, webhooks, offres d'équipe par siège) et espaces de travail multi-tenant isolés par Postgres RLS.
-• Scanner de cartes de visite par IA : modèle de vision avec quotas par utilisateur et OCR embarqué en repli.
-• Tests automatisés en CI et agent navigateur vérifiant les permissions de chaque offre sur l'application déployée.
+• Architecture conçue et mise en production : espaces multi-tenant isolés par Postgres RLS, application web et application Android sur Google Play.
+• Facturation Stripe en production avec offres d'équipe par siège : webhooks et réconciliation planifiée, pour qu'un événement manqué ne laisse jamais un compte sur la mauvaise offre.
+• Scanner de cartes de visite par IA dont le modèle de repli a été choisi par des tests d'injection de prompt, avec quotas par utilisateur et OCR embarqué.
+• Permissions de chaque offre vérifiées sur l'application déployée par un agent navigateur en CI.
 
 Stack : React · TypeScript · Supabase (Postgres, RLS, Edge Functions) · Stripe · Capacitor · Playwright · GitHub Actions · Cloudflare Pages
 
@@ -125,7 +125,7 @@ November 2026 – Present · France · Remote
 
 Mobile marketplace for Sudan and its diaspora: listings for goods, homes, vehicles and services, parcels carried by travelers between cities, in-app chat, in Arabic and English.
 
-• Built the whole product alone: Android and web app from one codebase (Capacitor), moderation back-office, landing page and release pipeline to Google Play.
+• Designed and built the product: Android and web app (Capacitor), moderation back-office, landing page and automated releases to Google Play.
 • Arabic-first interface (right to left) and search that normalises Arabic spelling.
 • Access rules in Postgres row-level security, tested per role; end-to-end Playwright tests on staging and a tested backup restore.
 
@@ -137,7 +137,7 @@ Novembre 2026 – Aujourd'hui · France · À distance
 
 Marketplace mobile pour le Soudan et sa diaspora : annonces (produits, immobilier, véhicules, services), colis transportés par des voyageurs d'une ville à l'autre, messagerie intégrée, en arabe et en anglais.
 
-• Produit entier construit seul : application Android et web issue du même code (Capacitor), back-office de modération, landing et publication automatique sur Google Play.
+• Produit conçu et construit : application Android et web (Capacitor), back-office de modération, landing et publication automatisée sur Google Play.
 • Interface arabe d'abord (de droite à gauche) et recherche qui reconnaît les variantes d'écriture de l'arabe.
 • Règles d'accès dans Postgres (RLS), testées rôle par rôle ; tests de bout en bout Playwright sur la préproduction et restauration de sauvegarde testée.
 
@@ -151,13 +151,13 @@ Compétences : Mobile Application Development · Software Architecture · Full-S
     en: `CTO - KSUR
 March 2026 – Present · France · Morocco
 
-Web agency for small businesses (agence-ksur.com). I lead architecture, delivery and hosting, and partner with THE ICON (the-icon.be) in Belgium. Built Vyrion's client acquisition setup (trilingual site, SEO, ads, automated content; about ten clients signed since).
+Web agency that helps small businesses go digital (agence-ksur.com): websites, SEO and AI-search visibility (GEO), web apps and mobile apps. I run the technical side: architecture, delivery and hosting. Partner of THE ICON (the-icon.be) in Belgium.
 
 Skills: Web Development · Full-Stack Development · Software Architecture · DevOps · E-Commerce · Odoo · Search Engine Optimization (SEO) · Internationalization`,
     fr: `CTO - KSUR
 Mars 2026 – Aujourd'hui · France · Maroc
 
-Agence web pour PME (agence-ksur.com). Je dirige l'architecture technique, la livraison et l'hébergement, en partenariat avec THE ICON (the-icon.be) en Belgique. Refonte et dispositif d'acquisition pour Vyrion (site trilingue, SEO, publicité, contenu automatisé ; une dizaine de clients signés depuis).
+Agence web qui aide les PME à se digitaliser (agence-ksur.com) : sites web, SEO et visibilité dans les moteurs IA (GEO), applications web et mobiles. Je dirige la partie technique : architecture, livraison et hébergement. Partenaire de THE ICON (the-icon.be) en Belgique.
 
 Compétences : Web Development · Full-Stack Development · Software Architecture · DevOps · E-Commerce · Odoo · Search Engine Optimization (SEO) · Internationalization`,
   },
@@ -313,13 +313,13 @@ Compétences : Stripe (Software) · React.js · Software as a Service (SaaS) · 
     project: 'amazzool',
     link: 'https://amazzool.com/en/',
     en: `Amazzool - https://amazzool.com/en/
-Mobile marketplace for Sudan and its diaspora, in Arabic and English: listings, parcels carried by travelers between cities, in-app chat and a moderation back-office. Android and web app from one codebase.
+Mobile marketplace for Sudan and its diaspora, in Arabic and English: listings, parcels carried by travelers between cities, in-app chat and a moderation back-office, on Android and the web.
 
 Stack: React · TypeScript · Capacitor · Supabase
 
 Skills: Mobile Application Development · React.js · Full-Stack Development · Product Development · Internationalization · TypeScript · Supabase`,
     fr: `Amazzool - https://amazzool.com/en/
-Marketplace mobile pour le Soudan et sa diaspora, en arabe et en anglais : annonces, colis transportés par des voyageurs d'une ville à l'autre, messagerie et back-office de modération. Application Android et web issue du même code.
+Marketplace mobile pour le Soudan et sa diaspora, en arabe et en anglais : annonces, colis transportés par des voyageurs d'une ville à l'autre, messagerie et back-office de modération, sur Android et sur le web.
 
 Stack : React, TypeScript, Capacitor, Supabase
 

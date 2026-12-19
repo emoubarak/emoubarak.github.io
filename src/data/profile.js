@@ -169,9 +169,9 @@ export const experiences = [
         role: "Co-Founder & CTO",
         summary: "B2B SaaS for field sales teams, in production: digital business cards (NFC/QR), lead capture, CRM sync and team workspaces.",
         achievements: [
-          "**Took the platform to production**, with an **Android app on Google Play** from the same codebase (Capacitor) and **live Stripe billing** (customer portal, webhooks, per-seat team plans).",
-          "Multi-tenant workspaces isolated by **Postgres row-level security**; **AI business-card scanner** with per-user quotas and an on-device OCR fallback.",
-          "Automated CI tests and a **browser agent** verifying plan permissions on the deployed app.",
+          "**Designed the architecture and took it to production**: multi-tenant workspaces isolated by **Postgres row-level security**, web app and **Android app on Google Play**.",
+          "**Live Stripe billing** with per-seat team plans: webhooks plus a **scheduled reconciliation**, so a missed event cannot leave an account on the wrong plan.",
+          "**AI business-card scanner** with a fallback model chosen through **prompt-injection tests**; plan permissions checked on the deployed app by a **browser agent** in CI.",
         ],
         links: [
           { label: "Case study: Piktechs", href: "/blog/case-study-piktechs" },
@@ -184,7 +184,7 @@ export const experiences = [
         role: "Co-Founder & CTO",
         summary: "Mobile marketplace for Sudan and its diaspora (Nile Intelligence), before its public launch.",
         achievements: [
-          "**Built the Android and web app alone** from one codebase: **Arabic right to left**, access rules in **Postgres row-level security** tested per role, automated releases to Google Play.",
+          "**Designed and built the product**: access rules enforced in **Postgres row-level security** and tested role by role, **Arabic right-to-left** interface with spelling-tolerant search, automated Android releases and a **tested backup restore**.",
         ],
       },
       {
@@ -192,9 +192,9 @@ export const experiences = [
         since: "Mar 2026",
         url: "https://www.agence-ksur.com/",
         role: "CTO",
-        summary: "Web agency for small businesses, in France and Morocco.",
+        summary: "Web agency that helps small businesses go digital, in France and Morocco: websites, SEO and AI-search visibility (GEO), web apps and mobile apps.",
         achievements: [
-          "I run the **technical side, delivery and hosting**; **client acquisition for Vyrion** (a consultancy for companies setting up in China), ==about ten clients signed since==; partner of THE ICON (Belgium).",
+          "I run the **technical side**: architecture, delivery and hosting of client projects; partner of THE ICON (Belgium).",
         ],
       },
       {
@@ -351,7 +351,7 @@ const allProjects = [
     thumb: `${base}/work/amazzool.webp`,
     thumbAlt: 'Amazzool Google Play banner: buy and sell in Sudan, with the app home screen and a Cairo to Port Sudan delivery route',
     subtitle: 'amazzool.com',
-    // Android app and web app (app.amazzool.com) from one codebase
+    // Android app and web app (app.amazzool.com)
     categories: ['mobile', 'web-app'],
     categoryLabel: 'Mobile App',
     role: 'Co-Founder & CTO',
