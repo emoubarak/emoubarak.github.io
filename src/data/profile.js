@@ -298,7 +298,7 @@ export const certifications = [
 
 export const techGroups = [
   // 2026-11-26: only skills that a piece of work on the site or the CV shows (emoubarak.github.io-runs/affirmations-cv.md)
-  { label: "AI & Automation", items: ["AI Agents", "Claude Code (skills, hooks, subagents, MCP)", "Browser agents & agentic QA (jev, Browser Use)", "LLM APIs (OpenAI, Claude, Gemini, OpenRouter)", "LLM evaluation & prompt-injection testing", "Local LLMs (llama.cpp, GGUF)", "OCR & Vision pipelines"] },
+  { label: "AI & Automation", items: ["AI Agents", "Claude Code (skills, hooks, subagents, MCP)", "Browser agents & agentic QA (Browser Use, TypeSafe Jev)", "LLM APIs (OpenAI, Claude, Gemini, OpenRouter)", "LLM evaluation & prompt-injection testing", "Local LLMs (llama.cpp, GGUF)", "OCR & Vision pipelines"] },
   { label: "Web & Mobile Dev", items: ["TypeScript", "JavaScript", "Next.js", "React", "React Native", "Capacitor", "Angular", "Vue.js", "Node.js", "Python", "Django", "PostgreSQL", "Supabase"] },
   { label: "Cloud & DevOps", items: ["AWS (EC2, Route53, Amplify)", "Docker", "CI/CD", "Vercel"] },
   { label: "Payments & SEO", items: ["Stripe", "SEO"] },
