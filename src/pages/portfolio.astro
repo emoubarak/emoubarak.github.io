@@ -7,7 +7,7 @@ import { projects, projectCategories } from '../data/profile.js';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // Only the categories that have projects, each with its count
 const categories = projectCategories
-  .map((c) => ({ ...c, n: c.key === 'all' ? projects.length : projects.filter((p) => p.category === c.key).length }))
+  .map((c) => ({ ...c, n: c.key === 'all' ? projects.length : projects.filter((p) => p.categories.includes(c.key)).length }))
   .filter((c) => c.n > 0);
 const fan = [
   { project: 'KSUR', src: `${base}/portfolio/ksur-home.webp`, w: 1440, h: 900, style: '--i:0;--r:5deg;--r0:9deg;width:62%;top:5%;right:1%' },
@@ -59,7 +59,7 @@ const fan = [
           data-previews={JSON.stringify(p.previews)}
           data-url={p.url}
           data-title={p.title}
-          data-category={p.category}
+          data-category={p.categories.join(' ')}
           data-reveal
           style={`--i:${i % 2}`}
         >
@@ -160,7 +160,7 @@ const fan = [
       function apply(filter) {
         buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === filter)); });
         cards.forEach(function (card) {
-          var show = filter === 'all' || card.dataset.category === filter;
+          var show = filter === 'all' || card.dataset.category.split(' ').indexOf(filter) !== -1;
           card.classList.toggle('is-hiding', !show);
           if (show) { card.classList.remove('is-in'); requestAnimationFrame(function () { card.classList.add('is-in'); }); }
         });
