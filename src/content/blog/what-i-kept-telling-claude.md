@@ -33,7 +33,7 @@ This one is on me as much as on the model. When the boundary of autonomy isn't w
 
 ### 3. "I told you to use X."
 
-My browser automation runs on jev, Browser Use's browser agent. My coding agent kept reaching for a different browser integration it was primed toward. The rule was in my global instructions, in two project memories, and in a skill, and I still had to repeat it. One message says: *"that's the fifteenth time you pull this on me."*
+My browser automation runs on jev-ultrafast, Browser Use's browser agent. My coding agent kept reaching for a different browser integration it was primed toward. The rule was in my global instructions, in two project memories, and in a skill, and I still had to repeat it. One message says: *"that's the fifteenth time you pull this on me."*
 
 ![Bernie Sanders meme, me to my coding agent: "I am once again asking you to use jev".](/blog/memes/what-i-kept-telling-claude-2.webp)
 

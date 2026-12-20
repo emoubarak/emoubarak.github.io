@@ -46,7 +46,7 @@ export const identity = {
 export const proof = [
   { claim: { en: 'Medical platform for hospitals, sole engineer: 5,000+ documents processed.', fr: "Plateforme médicale pour hôpitaux, seul ingénieur : 5 000+ documents traités." }, source: 'ALTAO Santé' },
   { claim: { en: 'Security Rating®, a cyber-rating SaaS used by 200+ organizations.', fr: 'Security Rating®, SaaS de cyber-notation utilisé par 200+ organisations.' }, source: 'Board of Cyber' },
-  { claim: { en: "Agentic QA with jev, Browser Use's browser agent: permanent checks on what each plan unlocks and who can do what, each one decided by a SQL query on the database.", fr: "QA par agent navigateur avec jev, l'agent navigateur de Browser Use : des vérifications permanentes sur ce que débloque chaque offre et qui a le droit de faire quoi, chacune tranchée par une requête SQL sur la base." }, source: 'Piktechs' },
+  { claim: { en: "Agentic QA with jev-ultrafast, Browser Use's browser agent: permanent checks on what each plan unlocks and who can do what, each one decided by a SQL query on the database.", fr: "QA par agent navigateur avec jev-ultrafast, l'agent navigateur de Browser Use : des vérifications permanentes sur ce que débloque chaque offre et qui a le droit de faire quoi, chacune tranchée par une requête SQL sur la base." }, source: 'Piktechs' },
   { claim: { en: 'AI card scanner: of four candidate vision models, two obeyed a prompt-injection card and one errored; the fallback is the one that resisted.', fr: "Scanner de cartes IA : sur quatre modèles de vision candidats, deux ont obéi à une carte piégée par injection de prompt et un a planté ; le repli est celui qui a résisté." }, source: 'Piktechs' },
   { claim: { en: 'Paper trading only: ~12,000 simulated trades across 75 strategy configurations (strategy, coin, time frame), settled against the Chainlink oracle; no edge after fees.', fr: "En paper trading seulement : ~12 000 trades simulés sur 75 configurations (stratégie, crypto, durée), réglés contre l'oracle Chainlink ; aucun avantage après frais." }, source: 'Polymarket Up/Down Lab' },
   // PDFold (archived, no paying user) left on 2026-11-26; Mon Jouet Montessori came back the same day with its figures
@@ -467,7 +467,7 @@ const allProjects = [
     categories: ['open-source'],
     categoryLabel: 'Open source',
     role: 'Author · MIT',
-    description: 'Browser extension that carries out a spoken task in your own Chromium profile, already signed in to your accounts. Claude turns the sentence into one or two narrow goals, then jev, Browser Use\'s browser agent, acts one click or keystroke at a time, with no chrome.debugger and no remote-debugging port. A Wikipedia lookup takes 12 to 19 seconds from command to answer.',
+    description: 'Browser extension that carries out a spoken task in your own Chromium profile, already signed in to your accounts. Claude turns the sentence into one or two narrow goals, then jev-ultrafast, Browser Use\'s browser agent, acts one click or keystroke at a time, with no chrome.debugger and no remote-debugging port. A Wikipedia lookup takes 12 to 19 seconds from command to answer.',
     previews: [
       { label: 'How it works', src: `${base}/portfolio/jev-voice-illustration.webp` },
       { label: 'Architecture', src: `${base}/portfolio/jev-voice-arch.webp` },

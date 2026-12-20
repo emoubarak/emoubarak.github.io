@@ -27,7 +27,7 @@ The harness tests the deployed test app, signed in as an account in a chosen sta
 
 1. **Pick a state.** Free, Pro, lapsed, team member, frozen team, stranger. The harness creates a throw-away account in exactly that state, through the app's own code paths, so the data has the shape production writes.
 2. **Sign in without a password.** The session is injected over the DevTools protocol. The agent never sees or types a credential.
-3. **Give one plain-English goal.** "Publish the second card." The harness hands it to jev, Browser Use's browser agent ([jev-ultrafast](https://github.com/browser-use/jev-ultrafast)), which follows it on the deployed test environment and reports every control the account could click.
+3. **Give one plain-English goal.** "Publish the second card." The harness hands it to jev-ultrafast, Browser Use's browser agent ([jev-ultrafast](https://github.com/browser-use/jev-ultrafast)), which follows it on the deployed test environment and reports every control the account could click.
 4. **Let the database decide.** A check is a path, a goal, and SQL assertions. The agent's opinion is not part of the verdict.
 5. **Clean up, always.** Accounts are deleted at the end of every run, on failure too, with a time-based sweep for anything a killed run left behind.
 

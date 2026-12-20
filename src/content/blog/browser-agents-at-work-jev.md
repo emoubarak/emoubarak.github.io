@@ -1,6 +1,6 @@
 ---
 title: "Browser Agents at Work: QA, Web Consoles and Password Handoffs with jev"
-description: "I use jev, Browser Use's browser agent, every day: to QA my own SaaS as each kind of account, to work inside web consoles that have no API, and to hand me the keyboard when a password is needed. The use cases, the architecture, and ten setup lessons."
+description: "I use jev-ultrafast, Browser Use's browser agent, every day: to QA my own SaaS as each kind of account, to work inside web consoles that have no API, and to hand me the keyboard when a password is needed. The use cases, the architecture, and ten setup lessons."
 pubDate: 2026-09-26
 tags: ["AI", "Browser Agents"]
 cover: "/blog/browser-agents-at-work-jev.webp"
