@@ -31,7 +31,7 @@ export const icons = {
 };
 
 export const harness = {
-  counted: '13 December 2026',
+  counted: '20 December 2026',
 
   stats: [
     { n: '57% → 84%', label: 'of the skills a prompt needs that Claude loads, before and after my router hook (November), on prompts the rules were never tuned on' },
@@ -90,7 +90,7 @@ export const harness = {
       id: 'brains', name: 'Brains', title: 'Models', tag: 'local and Claude', icon: icons.brains, layout: 'flip',
       what: 'Claude models answer from the cloud on my subscription. The local models run on an RTX 3080 20 GB plugged into the mini PC over OCuLink, and every local tool asks for the same model name.',
       points: [
-        '<b>A 35B model with 3B active per token</b> answers by default and reads images. It holds about 18 GB of RAM where the 180B held 40. The 180B loads only for jobs past 128k tokens of context, and leaves after five idle minutes.',
+        '<b>A 95B model</b> (256k context) answers by default. <b>A 35B model</b> (3B active per token, reads images) loads on demand or when RAM is short, alongside a <b>30B coding and multimodal model</b>.',
         '<b>A small arbiter service</b> decides what sits on the GPU. A video render or a face swap reserves the card or the RAM first; the model steps aside and comes back when the job ends.',
         'A model or engine reaches production only after <b>A/B/A/B runs against the current one</b>, on the same prompts, with the bar written down before the results.',
         'Confidential tasks run on a separate browser-agent instance that <b>plans with the local model only</b>; the browser agent’s step decisions still go to its remote model.',
@@ -109,9 +109,9 @@ export const harness = {
     },
     {
       id: 'clock', name: 'Clock', title: 'Scheduled jobs', tag: 'scheduled work', icon: icons.clock, layout: 'flip',
-      what: 'Everything scheduled runs on the mini PC, in this order of preference: a plain script, then the local model, then the Claude subscription when quality matters.',
+      what: 'Everything scheduled runs on the mini PC, in this order of preference: a plain script, then the local model, then Antigravity CLI or Claude when quality matters.',
       points: [
-        'Routines run <b>on the Claude subscription or the local GPU</b> and hold no model key of their own. A job that needs an OpenRouter model uses its project\'s key, which has a spending cap.',
+        'Routines run <b>on Antigravity CLI, Claude or the local GPU</b> and hold no model key of their own. A job that needs an OpenRouter model uses its project\'s key, which has a spending cap.',
         'Anything written for the outside world <b>lands in “to review” first</b>. A script sends only what I approved.',
         'Reports reach Telegram: the night\'s fixes in the morning, a failed routine the moment it fails.',
       ],
@@ -170,11 +170,11 @@ export const harness = {
     hub: { title: 'Shared by Claude Code, opencode and Antigravity CLI', items: ['Global and project instructions', 'The same hooks', 'Skills', 'Permission rules'] },
     list: [
       { name: 'Claude Code', icon: icons.type, role: 'Main engineering agent, three or four sessions in parallel.', brains: 'Haiku, Sonnet or Opus, picked per prompt by a router', rules: 'Rules, hooks, skills, memory' },
-      { name: 'opencode', icon: icons.route, role: 'Second coding agent, on the local model.', brains: 'Local 35B, the 180B for long contexts', rules: 'Same instruction files; same hooks through a plugin' },
+      { name: 'opencode', icon: icons.route, role: 'Second coding agent, on the local model.', brains: 'Local 95B by default, 35B and 30B on demand', rules: 'Same instruction files; same hooks through a plugin' },
       { name: 'pi', icon: icons.shield, role: 'Small fixes delegated when code must stay on the machine, in a copy of the repository.', brains: 'Local model', rules: 'A short set of rules that protect the machine; Claude reviews the diff before anything is applied' },
       { name: 'browser-agents', icon: icons.hands, role: 'Web work with no API, one dedicated browser per account.', brains: 'Sonnet, Haiku, DeepSeek or the local model', rules: 'Human hand-off for passwords; every task closed with its result' },
       { name: 'Hermes gateway', icon: icons.brains, role: 'An agent gateway that lets routines and bots run on the local model instead of my Claude plan.', brains: 'The local model', rules: 'Runs as a service with a restart limit and a failure alert' },
-      { name: 'Routines', icon: icons.clock, role: 'Scheduled jobs on the mini PC, each with its run history.', brains: 'Script, local model or Claude', rules: 'Outside-facing text waits in “To review”' },
+      { name: 'Routines', icon: icons.clock, role: 'Scheduled jobs on the mini PC, each with its run history.', brains: 'Script, local model or Antigravity CLI', rules: 'Outside-facing text waits in “To review”' },
     ],
   },
 
