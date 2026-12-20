@@ -88,7 +88,7 @@
 \end{tikzpicture}%
 \vspace*{-1pt}%
 {\fontsize{27}{32}\selectfont\bfseries\color{white} El Mahdi Moubarak}\par\vspace{5pt}
-{\large\color{accentlight} Ingénieur logiciel et IA{\color{onband}\enspace$\cdot$\enspace}full-stack, systèmes LLM, agents}\hfill{\color{onband}France\enspace$\cdot$\enspace télétravail mondial ou hybride}\par\vspace{7pt}
+{\large\color{accentlight} Ingénieur logiciel et IA{\color{onband}\enspace$\cdot$\enspace}full-stack, systèmes LLM, agents}\hfill{\color{onband}France\enspace$\cdot$\enspace télétravail ou déménagement}\par\vspace{7pt}
 {\fontsize{10}{13}\selectfont\color{onband}\contact{mailto:elmahdi@moubarak.dev}{elmahdi@moubarak.dev}\sep
 \contact{https://moubarak.dev}{moubarak.dev}\sep
 \contact{https://www.linkedin.com/in/el-mahdi-moubarak}{linkedin.com/in/el-mahdi-moubarak}\sep
@@ -96,72 +96,69 @@
 \vspace{20pt}
 
 \section*{PROFIL}
-Ingénieur full-stack et IA. Trois ans sur un SaaS de notation cyber utilisé par plus de 200 organisations, un an seul ingénieur d'une plateforme hospitalière, aujourd'hui CTO d'un SaaS B2B en production.
-
+Ingénieur full-stack qui met l'IA en production, avec les évaluations, la facturation et les droits d'accès autour. CTO d'un SaaS B2B en production ; avant cela, 3 ans sur un SaaS de notation cyber (200+ organisations) et 1 an seul ingénieur d'une plateforme hospitalière. Développement quotidien avec des agents de code, sous contrôle de tests et relectures.
 \section*{EXPÉRIENCE}
-
 \role{Fondateur et CTO}{Mes propres entreprises}{France}{Mars 2026 -- Aujourd'hui}
 \venture{\org{https://piktechs.com}{Piktechs}}{Cofondateur et CTO}{SaaS B2B pour les équipes commerciales terrain, en production}
 \begin{itemize}
-    \item \textbf{Architecture conçue et mise en production} : espaces multi-tenant isolés par la \textbf{RLS de Postgres}, application web et \textbf{application Android sur Google Play}
-    \item \textbf{Facturation Stripe en production} avec offres d'équipe par siège : webhooks, et \textbf{réconciliation quotidienne} qui relit chaque abonnement actif pour rattraper les événements manqués
-    \item \textbf{Scanner de cartes de visite par IA} dont le modèle de repli a été choisi par des \textbf{tests d'injection de prompt} ; un \textbf{agent navigateur} se connecte à l'application de test avec chaque type de compte, et une requête SQL vérifie ce qu'il a pu faire
+    \needspace{2\baselineskip}\item \textbf{Fonctionnalité LLM en production} : scanner de cartes (vision) avec schéma JSON strict, repli multi-fournisseur et seuil de confiance par modèle (zéro contact inventé) ; modèles écartés sur \textbf{tests d'injection de prompt}
+    \needspace{2\baselineskip}\item \textbf{Évaluation d'agent contre Postgres} : un agent navigateur se connecte en compte gratuit, payant, expiré ou d'équipe ; une \textbf{requête SQL} valide le résultat, jamais l'agent (\link{https://github.com/emoubarak/account-state-check}{account-state-check})
+    \needspace{2\baselineskip}\item \textbf{Facturation Stripe en prod} (équipes par siège) : \textbf{webhooks idempotents} aux événements tardifs ou désordonnés, et \textbf{réconciliation quotidienne} avec alerte si réparation
+    \needspace{2\baselineskip}\item \textbf{Architecture conçue et mise en production} : espaces multi-tenant isolés par la \textbf{RLS de Postgres}, application web et \textbf{application Android sur Google Play}
+    \needspace{2\baselineskip}\item \textbf{Développement agentique encadré} : workflow Claude Code vérifié par tests unitaires et Playwright en CI ; facturation et droits exigent une relecture par un second modèle et mon accord
 \end{itemize}
-\venture{\org{https://amazzool.com/en/}{Amazzool}}{Cofondateur et CTO}{marketplace mobile pour le Soudan (Nile Intelligence), depuis nov. 2026, avant lancement}
+\venture{\org{https://amazzool.com/en/}{Amazzool}}{Cofondateur et CTO}{marketplace mobile au Soudan (Nile Intelligence), pré-lancement}
 \begin{itemize}
-    \item \textbf{Produit conçu et construit} : règles d'accès imposées par la \textbf{RLS de Postgres} et testées rôle par rôle, interface \textbf{arabe de droite à gauche} avec une recherche qui tolère les variantes d'écriture, publication Android automatisée et restauration de sauvegarde testée
+    \needspace{2\baselineskip}\item \textbf{Produit complet, modération comprise} : blocages, signalements, suspensions, limites et journal admin imposés en \textbf{RLS Postgres} et testés rôle par rôle ; interface arabe RTL, releases Android automatisées
 \end{itemize}
 \venture{\org{https://www.agence-ksur.com}{KSUR}}{CTO}{agence web qui aide les PME à se digitaliser, France et Maroc}
 \begin{itemize}
-    \item Sites web, SEO et visibilité dans les moteurs IA (GEO), applications web et mobiles ; je dirige la \textbf{partie technique} : architecture, livraison et hébergement ; partenaire de \link{https://the-icon.be}{THE ICON} (Belgique)
+    \needspace{2\baselineskip}\item Sites web, SEO et visibilité dans les moteurs IA (GEO), applications web et mobiles ; je dirige la \textbf{partie technique} : architecture, livraison et hébergement ; partenaire de \link{https://the-icon.be}{THE ICON} (Belgique)
 \end{itemize}
 \venture{\org{https://moubarak.dev}{EMM}}{Fondateur}{ma société d'ingénierie (SASU)}
 \begin{itemize}
-    \item \textbf{Formation IA} pour DRIVECO (opérateur de bornes de recharge) : deux ateliers ChatGPT, en français et en anglais, avec un \link{https://www.linkedin.com/posts/el-mahdi-moubarak_merci-\%C3\%A0-toute-l\%C3\%A9quipe-driveco-de-mavoir-share-7480266785208926210-AIX7/}{témoignage public} de la DRH
+    \needspace{2\baselineskip}\item \textbf{Formation IA} pour DRIVECO (opérateur de bornes de recharge) : deux ateliers ChatGPT, en français et en anglais, avec un \link{https://www.linkedin.com/posts/el-mahdi-moubarak_merci-\%C3\%A0-toute-l\%C3\%A9quipe-driveco-de-mavoir-share-7480266785208926210-AIX7/}{témoignage public} de la DRH
 \end{itemize}
 \stackline{React\sep TypeScript\sep Supabase (Postgres, RLS, Edge Functions)\sep Stripe\sep Capacitor\sep Playwright\sep Python\sep GitHub Actions}
 
 \expsep
 \role{Ingénieur full-stack}{\org{https://www.boardofcyber.io}{Board of Cyber}}{Paris (télétravail)}{Mars 2023 -- Févr. 2026}
 \begin{itemize}
-    \item Principalement front-end, dans une \textbf{équipe de 20 développeurs}, sur \textit{Security Rating\textregistered}, plateforme SaaS de notation cyber utilisée par \m{plus de 200 organisations} : espace client, back-office et espace manager
-    \item Création de \textbf{composants Angular} et \textbf{montées de version d'Angular} sur une base de code de grande taille
-    % keeps the last bullet with its stack line when the page breaks inside this role
-    \needspace{3.5\baselineskip}\item Conception d'une \textbf{sonde Python de scan de vulnérabilités} (nmap) qui automatise la collecte de la surface d'attaque
+    \needspace{2\baselineskip}\item Travail sur le \textbf{front-end Angular} de \textit{Security Rating\textregistered{}} dans une \textbf{équipe de 20 développeurs} : plateforme client, back-office et espace manager d'un SaaS de notation cyber utilisé par \m{plus de 200 organisations}
+    \needspace{2\baselineskip}\item \textbf{Composants Angular} testés avec Spectator, participation aux \textbf{montées de version} d'une grande base de code
+    \needspace{2\baselineskip}\item \textbf{Sonde Python de scan de vulnérabilités} (nmap) qui automatise la collecte de la surface d'attaque
 \end{itemize}
 \stackline{Angular\sep TypeScript\sep Python\sep nmap\sep Spectator\sep Docker\sep CI/CD}
 
 \expsep
 \role{Ingénieur full-stack et IA}{\org{https://www.linkedin.com/company/altao---recherche-developpement-marketing-sante}{ALTAO Santé}}{Lille}{Sept. 2021 -- Sept. 2022}
 \begin{itemize}
-    \item \textbf{Seul ingénieur} d'une nouvelle plateforme médicale qui aide les hôpitaux à corriger leurs comptes rendus de sortie : \m{plus de 5~000 documents traités}
-    \item Recueil des besoins avec les médecins, spécifications et conception des écrans
-    \item Intégration des \textbf{modèles de prédiction ML} et des moteurs de règles de l'équipe Data Science
-    \item Déploiement et supervision de l'infrastructure AWS
+    \needspace{2\baselineskip}\item \textbf{Seul ingénieur} d'une nouvelle plateforme médicale qui aide les hôpitaux à corriger leurs comptes rendus de sortie : \m{plus de 5\,000 documents traités}
+    \needspace{2\baselineskip}\item Recueil des besoins avec les médecins, spécifications et conception des écrans
+    \needspace{2\baselineskip}\item Intégration des \textbf{modèles de prédiction ML} et des moteurs de règles de l'équipe Data Science
 \end{itemize}
 \stackline{Vue.js\sep Django\sep Python\sep PostgreSQL\sep AWS (EC2, Route53, Amplify)}
 
 \expsep
 \role{Ingénieur full-stack}{\org{https://worldline.com}{Worldline}}{Seclin}{Avr. 2019 -- Août 2019}
 \begin{itemize}
-    \item Conception d'un outil interne de R\&D qui crée, stocke et rejoue des jeux de tests de paiement sur MQTT, à la place de requêtes écrites à la main
+    \needspace{2\baselineskip}\item Conception d'un outil interne de R\&D qui crée, stocke et rejoue des jeux de tests de paiement sur MQTT, à la place de requêtes écrites à la main
 \end{itemize}
 \stackline{Vue.js\sep Spring Boot\sep Java\sep MQTT\sep Docker}
 
 \section*{OPEN SOURCE \& PROJETS}
 \begin{itemize}
-    \project{account-state-check}{https://github.com/emoubarak/account-state-check}{un agent navigateur se connecte à une app de préproduction sous chaque type de compte, puis une requête SQL décide si le test passe ; skill d'agent open source (MIT) \stack{Python, SQL}}
-    \project{browser-agents}{}{fait tourner des agents navigateur IA sur des comptes qui restent connectés, avec reprise par un humain pour les connexions et la 2FA ; privé \stack{Python, WebRTC, Docker}}
-    \project{Harness IA local}{https://moubarak.dev/harness}{l'installation complète sur laquelle tournent mes agents IA, sur mon propre matériel : modèles locaux, routines planifiées, agents navigateur, mémoire partagée et tableau de bord \stack{Python, llama.cpp, Linux}}
-    \project{claude-skill-router}{https://github.com/emoubarak/claude-skill-router}{hook Claude Code qui nomme les skills dont un prompt a besoin ; open source (MIT) \stack{Python}}
-    \project{Mon Jouet Montessori}{https://mon-jouet-montessori.com}{ma \textbf{boutique Shopify}, avec thème et application sur mesure, développée par le SEO et le marketing : \m{18\,000\,\texteuro{} de chiffre d'affaires} et \m{plus de 1\,000 commandes} la première année, puis revendue}
+    \project{Harness d'agents IA}{https://moubarak.dev/harness}{le système que j'ai construit et dans lequel je travaille chaque jour, sur mes machines : tableau de bord, \textbf{agents navigateur}, routines planifiées et modèles locaux dans une seule appli. Chaque prompt est \textbf{orienté vers les bons skills et le bon modèle}, des hooks bloquent les actions risquées, un \textbf{second agent rejoue les vérifications} des gros changements \stack{Python, Claude Code, Linux}}
+    \project{Inférence locale}{}{\textbf{modèles Mistral, Qwen et Muse, jusqu'à 95B}, sur un mini PC avec un GPU grand public de 20 Go, derrière une seule API qu'appellent tous mes outils. Un arbitre donne le GPU à la tâche qui en a besoin ; un nouveau modèle ou moteur n'entre en service qu'après des \textbf{tests A/B} contre l'actuel \stack{llama.cpp, Strata, NInfer, llama-swap}}
+    \project{claude-skill-router}{https://github.com/emoubarak/claude-skill-router}{hook Claude Code qui nomme les skills utiles à un prompt, avec son \textbf{évaluation} : de vrais prompts rejoués avec et sans le hook, sur des jeux jamais utilisés pour le réglage ; open source (MIT) \stack{Python}}
+    \project{AI Search Visibility Tracker}{https://apify.com/emoubarak/ai-search-visibility-tracker}{mesure comment ChatGPT, Perplexity, Gemini et les AI Overviews décrivent une marque, chaque prompt posé plusieurs fois par moteur ; publié sur Apify et appelable par des agents via \textbf{MCP} \stack{TypeScript, Node.js}}
 \end{itemize}
 
 \section*{COMPÉTENCES}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\bfseries}p{3cm}>{\raggedright\arraybackslash\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}}X@{}}
+IA \& LLM & \chip{API LLM (OpenAI, Anthropic Claude, Gemini, OpenRouter)}\cs \chip{Agents IA, MCP, Claude Code}\cs \chip{Agents navigateur \& QA agentique (Browser Use, TypeSafe Jev)}\cs \chip{Évaluation de LLM \& tests d'injection de prompt}\cs \chip{Pipelines OCR \& vision}\cs \chip{LLM locaux (llama.cpp, GGUF)} \\[5pt]
 Langages & \chip{TypeScript, JavaScript}\cs \chip{Python}\cs \chip{SQL}\cs \chip{Java} \\[5pt]
-IA \& LLM & \chip{API LLM (OpenAI, Anthropic Claude, Gemini, OpenRouter)}\cs \chip{Agents IA, MCP, Claude Code}\cs \chip{Agents navigateur \& QA agentique (Browser Use, TypeSafe Jev)}\cs \chip{Pipelines OCR \& vision}\cs \chip{Évaluation de LLM \& tests d'injection de prompt}\cs \chip{LLM locaux (llama.cpp, GGUF)} \\[5pt]
-Web \& cloud & \chip{React, Next.js, Node.js}\cs \chip{Angular, Vue.js}\cs \chip{Django}\cs \chip{React Native, Capacitor}\cs \chip{PostgreSQL, Supabase}\cs \chip{Stripe}\cs \chip{AWS, Cloudflare}\cs \chip{Docker, CI/CD} \\[5pt]
+Web \& cloud & \chip{React, Next.js, Node.js}\cs \chip{PostgreSQL, Supabase}\cs \chip{Stripe}\cs \chip{Angular, Vue.js}\cs \chip{Django}\cs \chip{React Native, Capacitor}\cs \chip{AWS, Cloudflare}\cs \chip{Docker, CI/CD} \\[5pt]
 Langues & \chip{Français (natif)}\cs \chip{Anglais (C1, TOEIC)}\cs \chip{Espagnol (niveau professionnel)} \\
 \end{tabularx}
 

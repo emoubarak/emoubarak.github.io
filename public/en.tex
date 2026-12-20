@@ -87,7 +87,7 @@
 \end{tikzpicture}%
 \vspace*{-1pt}%
 {\fontsize{27}{32}\selectfont\bfseries\color{white} El Mahdi Moubarak}\par\vspace{5pt}
-{\large\color{accentlight} Software \& AI Engineer{\color{onband}\enspace$\cdot$\enspace}Full-Stack, LLM Systems, Agents}\hfill{\color{onband}France\enspace$\cdot$\enspace Remote worldwide, open to hybrid}\par\vspace{7pt}
+{\large\color{accentlight} Software \& AI Engineer{\color{onband}\enspace$\cdot$\enspace}Full-Stack, LLM Systems, Agents}\hfill{\color{onband}France\enspace$\cdot$\enspace Remote worldwide or relocation}\par\vspace{7pt}
 {\fontsize{10}{13}\selectfont\color{onband}\contact{mailto:elmahdi@moubarak.dev}{elmahdi@moubarak.dev}\sep
 \contact{https://moubarak.dev}{moubarak.dev}\sep
 \contact{https://www.linkedin.com/in/el-mahdi-moubarak}{linkedin.com/in/el-mahdi-moubarak}\sep
@@ -95,71 +95,69 @@
 \vspace{20pt}
 
 \section*{SUMMARY}
-Full-stack and AI engineer. Three years on a cyber-rating SaaS used by 200+ organizations, one as the only engineer of a hospital platform, now CTO of a B2B SaaS in production.
-
+Full-stack engineer who ships AI into production software, with the evaluations, billing and access rules around it. CTO of a B2B SaaS in production; previously 3 years on a cyber-rating SaaS used by 200+ organizations and 1 year as sole engineer of a hospital platform. I build daily with coding agents; tests and reviews decide what ships.
 \section*{EXPERIENCE}
-
 \role{Founder \& CTO}{Own ventures}{France}{Mar 2026 -- Present}
 \venture{\org{https://piktechs.com}{Piktechs}}{Co-Founder \& CTO}{B2B SaaS for field sales teams, in production}
 \begin{itemize}
-    \item \textbf{Designed the architecture and took it to production}: multi-tenant workspaces isolated by \textbf{Postgres row-level security}, web app and \textbf{Android app on Google Play}
-    \item \textbf{Live Stripe billing} with per-seat team plans: webhooks, plus a \textbf{daily reconciliation} that re-reads every live subscription to catch missed events
-    \item \textbf{AI business-card scanner} with a fallback model chosen through \textbf{prompt-injection tests}; a \textbf{browser agent} signs in to the test app as each kind of account, and a SQL query checks what it was allowed to do
+    \needspace{2\baselineskip}\item \textbf{LLM feature in production}: vision-based card scanner with strict JSON schema, cross-provider fallback and per-model confidence threshold (no invented contacts); models vetted via \textbf{prompt-injection tests}
+    \needspace{2\baselineskip}\item \textbf{Agent evaluation against Postgres}: a browser agent signs in as free, paid, lapsed or team accounts; a \textbf{SQL query} decides pass/fail, never the agent's answer (\link{https://github.com/emoubarak/account-state-check}{account-state-check})
+    \needspace{2\baselineskip}\item \textbf{Live Stripe billing} (per-seat team plans): \textbf{idempotent webhooks} resilient to late or out-of-order events, and a \textbf{daily reconciliation job} that alerts on any repair
+    \needspace{2\baselineskip}\item \textbf{Designed the architecture and took it to production}: multi-tenant workspaces isolated by \textbf{Postgres row-level security}, web app and \textbf{Android app on Google Play}
+    \needspace{2\baselineskip}\item \textbf{Agentic development with controls}: Claude Code workflow gated by unit and Playwright tests in CI; billing and permission changes require a second-model review and manual approval
 \end{itemize}
-\venture{\org{https://amazzool.com/en/}{Amazzool}}{Co-Founder \& CTO}{mobile marketplace for Sudan (Nile Intelligence), since Nov 2026, before launch}
+\venture{\org{https://amazzool.com/en/}{Amazzool}}{Co-Founder \& CTO}{mobile marketplace for Sudan (Nile Intelligence), Nov 2026, pre-launch}
 \begin{itemize}
-    \item \textbf{Designed and built the product}: access rules enforced in \textbf{Postgres row-level security} and tested role by role, \textbf{Arabic right-to-left} interface with spelling-tolerant search, automated Android releases and a tested backup restore
+    \needspace{2\baselineskip}\item \textbf{End-to-end build, trust \& safety included}: blocking, reports, suspensions, posting limits and admin-only audit log enforced in \textbf{Postgres RLS} and tested role by role; Arabic RTL UI, automated Android releases
 \end{itemize}
 \venture{\org{https://www.agence-ksur.com}{KSUR}}{CTO}{web agency that helps small businesses go digital, France and Morocco}
 \begin{itemize}
-    \item Websites, SEO and AI-search visibility (GEO), web apps and mobile apps; I run the \textbf{technical side}: architecture, delivery and hosting; partner of \link{https://the-icon.be}{THE ICON} (Belgium)
+    \needspace{2\baselineskip}\item Websites, SEO and AI-search visibility (GEO), web apps and mobile apps; I run the \textbf{technical side}: architecture, delivery and hosting; partner of \link{https://the-icon.be}{THE ICON} (Belgium)
 \end{itemize}
 \venture{\org{https://moubarak.dev}{EMM}}{Founder}{my engineering company (SASU)}
 \begin{itemize}
-    \item \textbf{AI training} for DRIVECO (EV charging operator): two ChatGPT workshops, in French and English, with a \link{https://www.linkedin.com/posts/el-mahdi-moubarak_merci-\%C3\%A0-toute-l\%C3\%A9quipe-driveco-de-mavoir-share-7480266785208926210-AIX7/}{public testimonial} from its Chief People Officer
+    \needspace{2\baselineskip}\item \textbf{AI training} for DRIVECO (EV charging operator): two ChatGPT workshops, in French and English, with a \link{https://www.linkedin.com/posts/el-mahdi-moubarak_merci-\%C3\%A0-toute-l\%C3\%A9quipe-driveco-de-mavoir-share-7480266785208926210-AIX7/}{public testimonial} from its Chief People Officer
 \end{itemize}
 \stackline{React\sep TypeScript\sep Supabase (Postgres, RLS, Edge Functions)\sep Stripe\sep Capacitor\sep Playwright\sep Python\sep GitHub Actions}
 
 \expsep
 \role{Full-Stack Engineer}{\org{https://www.boardofcyber.io}{Board of Cyber}}{Paris (remote)}{Mar 2023 -- Feb 2026}
 \begin{itemize}
-    \item Mostly front-end, in a \textbf{team of 20 developers}, on \textit{Security Rating\textregistered}, a SaaS cyber-rating platform used by \m{200+ organizations}: client platform, back office and manager office
-    \item Built \textbf{Angular components} and worked on the \textbf{Angular version upgrades} of a large codebase
-    \needspace{3.5\baselineskip}\item Built a Python \textbf{vulnerability-scanning probe} on nmap that automated attack-surface data collection for the ratings
+    \needspace{2\baselineskip}\item Worked on the \textbf{Angular front end} of \textit{Security Rating\textregistered{}} in a \textbf{team of 20 developers}: client platform, back office and manager office of a cyber-rating SaaS used by \m{200+ organizations}
+    \needspace{2\baselineskip}\item Built \textbf{Angular components} with Spectator tests and took part in the \textbf{Angular version upgrades} of a large codebase
+    \needspace{2\baselineskip}\item Built a Python \textbf{vulnerability-scanning probe} on nmap that automated attack-surface data collection for the ratings
 \end{itemize}
 \stackline{Angular\sep TypeScript\sep Python\sep nmap\sep Spectator\sep Docker\sep CI/CD}
 
 \expsep
 \role{Full-Stack \& AI Engineer}{\org{https://www.linkedin.com/company/altao---recherche-developpement-marketing-sante}{ALTAO Santé}}{Lille}{Sep 2021 -- Sep 2022}
 \begin{itemize}
-    \item \textbf{Sole engineer} on a new medical platform that helps hospitals correct their discharge summaries: \m{5,000+ documents processed}
-    \item Ran requirement sessions with doctors, wrote the specs and designed the screens
-    \item Integrated the Data Science team's \textbf{ML prediction models} and rule engines
-    \item Deployed and monitored the AWS infrastructure
+    \needspace{2\baselineskip}\item \textbf{Sole engineer} on a new medical platform that helps hospitals correct their discharge summaries: \m{5,000+ documents processed}
+    \needspace{2\baselineskip}\item Ran requirement sessions with doctors, wrote the specs and designed the screens
+    \needspace{2\baselineskip}\item Integrated the Data Science team's \textbf{ML prediction models} and rule engines
 \end{itemize}
 \stackline{Vue.js\sep Django\sep Python\sep PostgreSQL\sep AWS (EC2, Route53, Amplify)}
 
 \expsep
 \role{Full-Stack Engineer}{\org{https://worldline.com}{Worldline}}{Seclin}{Apr 2019 -- Aug 2019}
 \begin{itemize}
-    \item Built an internal R\&D tool to create, store and replay payment test sets over MQTT, in place of requests written by hand
+    \needspace{2\baselineskip}\item Built an internal R\&D tool to create, store and replay payment test sets over MQTT, in place of requests written by hand
 \end{itemize}
 \stackline{Vue.js\sep Spring Boot\sep Java\sep MQTT\sep Docker}
 
 \section*{OPEN SOURCE \& PROJECTS}
 \begin{itemize}
-    \project{account-state-check}{https://github.com/emoubarak/account-state-check}{a browser agent signs in to a staging app as each kind of account, then a SQL query decides pass or fail; open-source agent skill (MIT) \stack{Python, SQL}}
-    \project{browser-agents}{}{runs AI browser agents on accounts that stay signed in, with a human hand-off for logins and 2FA; private \stack{Python, WebRTC, Docker}}
-    \project{Local AI harness}{https://moubarak.dev/harness}{the complete setup my AI agents run on, on my own hardware: local models, scheduled routines, browser agents, shared memory and a dashboard \stack{Python, llama.cpp, Linux}}
-    \project{claude-skill-router}{https://github.com/emoubarak/claude-skill-router}{Claude Code hook that names the skills a prompt needs; open source (MIT) \stack{Python}}
-    \project{Mon Jouet Montessori}{https://mon-jouet-montessori.com}{my own \textbf{Shopify store}, with a custom theme and app, grown through SEO and marketing to \m{\texteuro18,000 in revenue} and \m{1,000+ orders} in its first year, then sold}
+    \project{AI agent harness}{https://moubarak.dev/harness}{the system I built and work in every day, on my own machines: dashboard, \textbf{browser agents}, scheduled routines and local models in one app. Prompts are \textbf{routed to the right skills and model}, hooks block risky actions, a \textbf{second agent replays the checks} on big changes \stack{Python, Claude Code, Linux}}
+    \project{Local inference}{}{\textbf{Mistral, Qwen and Muse models, up to 95B}, on a mini PC with one 20 GB consumer GPU, behind a single API that all my tools call. An arbiter hands the GPU to the job that needs it; a new model or engine goes live only after \textbf{A/B runs} against the current one \stack{llama.cpp, Strata, NInfer, llama-swap}}
+    \project{claude-skill-router}{https://github.com/emoubarak/claude-skill-router}{Claude Code hook that names the agent skills a prompt needs, and the \textbf{eval} behind it: real prompts replayed with and without the hook, on held-out sets never used for tuning; method and results published, open source (MIT) \stack{Python}}
+    \project{AI Search Visibility Tracker}{https://apify.com/emoubarak/ai-search-visibility-tracker}{measures how ChatGPT, Perplexity, Gemini and AI Overviews describe a brand, with each prompt sampled several times per engine; published on Apify and callable by agents through \textbf{MCP} \stack{TypeScript, Node.js}}
 \end{itemize}
 
 \section*{SKILLS}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\bfseries}p{3cm}>{\raggedright\arraybackslash\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt}}X@{}}
-Programming & \chip{TypeScript, JavaScript}\cs \chip{Python}\cs \chip{SQL}\cs \chip{Java} \\[5pt]
 AI \& LLM & \chip{LLM APIs (OpenAI, Anthropic Claude, Gemini, OpenRouter)}\cs \chip{AI agents, MCP, Claude Code}\cs \chip{Browser agents \& agentic QA (Browser Use, TypeSafe Jev)}\cs \chip{LLM evaluation \& prompt-injection testing}\cs \chip{OCR \& vision pipelines}\cs \chip{Local LLMs (llama.cpp, GGUF)} \\[5pt]
-Web \& Cloud & \chip{React, Next.js, Node.js}\cs \chip{Angular, Vue.js}\cs \chip{Django}\cs \chip{React Native, Capacitor}\cs \chip{PostgreSQL, Supabase}\cs \chip{Stripe}\cs \chip{AWS, Cloudflare}\cs \chip{Docker, CI/CD} \\[5pt]
+Programming & \chip{TypeScript, JavaScript}\cs \chip{Python}\cs \chip{SQL}\cs \chip{Java} \\[5pt]
+Web \& Cloud & \chip{React, Next.js, Node.js}\cs \chip{PostgreSQL, Supabase}\cs \chip{Stripe}\cs \chip{Angular, Vue.js}\cs \chip{Django}\cs \chip{React Native, Capacitor}\cs \chip{AWS, Cloudflare}\cs \chip{Docker, CI/CD} \\[5pt]
 Languages & \chip{French (native)}\cs \chip{English (C1, TOEIC)}\cs \chip{Spanish (professional)} \\
 \end{tabularx}
 
