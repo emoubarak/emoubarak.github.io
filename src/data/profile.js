@@ -842,8 +842,9 @@ const allProjects = [
 // and older confidential work last (2026-11-26 selection).
 const order = [
   'Piktechs', 'Amazzool', 'browser-agents', 'account-state-check', 'Claude Skill Router', 'KSUR',
+  'Workshop Assistant',
   'Vyrion International Consulting', 'Mon Jouet Montessori', 'THE ICON', 'Atandem Agency',
-  'Group BW Invest', 'ID Advise', 'Forest Pneus', 'Meca Forest', 'Prestige Auto Ecoservice', 'Central Garage', 'Workshop Assistant', 'Polymarket Up/Down Lab', 'Local AI Harness',
+  'Group BW Invest', 'ID Advise', 'Forest Pneus', 'Meca Forest', 'Prestige Auto Ecoservice', 'Central Garage', 'Polymarket Up/Down Lab', 'Local AI Harness',
   'Signal LLM Bot', 'Altao Discharge Summary Tool', 'Deuspi',
 ];
 const rank = (p) => { const i = order.indexOf(p.title); return i === -1 ? order.length : i; };
