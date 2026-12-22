@@ -758,6 +758,23 @@ const allProjects = [
     tags: ['HTML / CSS / JS', 'Appointments'],
   },
   {
+    title: 'Workshop Assistant',
+    thumb: `${base}/work/workshop-assistant.webp`,
+    thumbAlt: 'Workshop assistant diagram: the diagnostic tablet, the manufacturer software in virtual machines on one PC, ranked hypotheses and the workshop memory',
+    subtitle: 'Central Garage · La Réunion',
+    categories: ['tool'],
+    categoryLabel: 'Client AI tool',
+    role: 'Client work · KSUR',
+    description: 'AI workshop assistant installed in a multi-brand garage in Le Port, La Réunion. The manufacturer diagnostic software (ODIS, DiagBox, XENTRY, PIWIS) runs in Windows virtual machines on one PC; a Claude-based assistant reads the diagnostic tablet\'s scans over the local network, ranks the fault hypotheses and names, for each one, the test that confirms it and the test that rules it out. Every solved fault is written back with its real cause, the measurement that proved it and the false leads, and that workshop memory is read again before the next diagnosis. In daily use since late November 2026; it also drafts the client PDF report, part diagrams and click-by-click screenshots.',
+    previews: [
+      { label: 'Overview', src: `${base}/portfolio/workshop-assistant-illustration.webp` },
+      { label: 'The system', src: `${base}/portfolio/workshop-assistant-system.webp` },
+      { label: 'Workshop memory', src: `${base}/portfolio/workshop-assistant-memory.webp` },
+    ],
+    url: 'https://www.agence-ksur.com/assistant-ia-garage',
+    tags: ['Claude', 'QEMU / KVM', 'Autel diagnostics', 'Local memory'],
+  },
+  {
     title: 'Mon Jouet Montessori',
     // back on 2026-11-26 with Mehdi's figures: €18k revenue and 1,000+ orders in a year, then sold
     thumb: `${base}/work/montessori.webp`,
@@ -826,7 +843,7 @@ const allProjects = [
 const order = [
   'Piktechs', 'Amazzool', 'browser-agents', 'account-state-check', 'Claude Skill Router', 'KSUR',
   'Vyrion International Consulting', 'Mon Jouet Montessori', 'THE ICON', 'Atandem Agency',
-  'Group BW Invest', 'ID Advise', 'Forest Pneus', 'Meca Forest', 'Prestige Auto Ecoservice', 'Central Garage', 'Polymarket Up/Down Lab', 'Local AI Harness',
+  'Group BW Invest', 'ID Advise', 'Forest Pneus', 'Meca Forest', 'Prestige Auto Ecoservice', 'Central Garage', 'Workshop Assistant', 'Polymarket Up/Down Lab', 'Local AI Harness',
   'Signal LLM Bot', 'Altao Discharge Summary Tool', 'Deuspi',
 ];
 const rank = (p) => { const i = order.indexOf(p.title); return i === -1 ? order.length : i; };

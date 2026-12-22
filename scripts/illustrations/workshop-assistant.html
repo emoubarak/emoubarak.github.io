@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Workshop Assistant: the diagnostic tablet, the manufacturer software in VMs on one PC,
+     the assistant that ranks hypotheses, and the workshop memory a solved fault leaves behind. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  body { --field: #f1efe9; }
+  .hd { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .hd h3 { font-size: 32px; }
+  .hd .mono { font-size: 15px; }
+  .row { border: 2.5px solid #14161a; border-radius: 14px; padding: 12px 16px; margin-top: 14px; }
+  .row b { display: block; font-size: 21px; font-weight: 600; }
+  .row small { display: block; margin-top: 4px; font-size: 17px; }
+  .code { display: inline-block; font-family: 'JetBrains Mono'; font-size: 16px; font-weight: 700; padding: 3px 9px; border-radius: 8px; background: #ffe1a8; }
+  .tablet { left: 60px; top: 96px; width: 380px; height: 420px; padding: 28px 30px; }
+  .pc { left: 500px; top: 96px; width: 360px; height: 420px; padding: 28px 30px; }
+  .asst { left: 920px; top: 96px; width: 460px; height: 420px; padding: 28px 30px; }
+  .vm { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .vm span { font-family: 'JetBrains Mono'; font-size: 17px; font-weight: 700; text-align: center; padding: 9px 0; border-radius: 10px; background: #f1efe9; color: #14161a; }
+  .asst .row { border-color: #14161a; }
+  .asst .row.one { background: #fc7b42; }
+  .asst .row small { font-family: 'JetBrains Mono'; font-size: 15px; }
+  .mem { left: 60px; top: 566px; width: 1320px; height: 268px; padding: 26px 34px; }
+  .mem h3 { font-size: 30px; }
+  .cols { display: flex; gap: 26px; margin-top: 18px; }
+  .col { flex: 1; border-top: 2.5px solid #14161a; padding-top: 12px; }
+  .col b { display: block; font-size: 20px; }
+  .col small { display: block; margin-top: 4px; font-size: 16px; }
+  .arw { position: absolute; top: 286px; font-family: 'JetBrains Mono'; font-size: 30px; font-weight: 700; }
+  .rep { position: absolute; right: 34px; top: 34px; font-family: 'JetBrains Mono'; font-size: 15px; font-weight: 700; padding: 7px 12px; border-radius: 20px; border: 2.5px solid #14161a; }
+</style>
+</head>
+<body>
+  <div class="card tablet">
+    <div class="hd"><h3 class="display">Diagnostic tablet</h3><span class="mono muted">scan</span></div>
+    <div class="row"><b><span class="code">P0299</span> Turbo pressure</b><small class="muted">stored · 2 occurrences</small></div>
+    <div class="row"><b><span class="code">P0401</span> EGR flow</b><small class="muted">pending · engine warm</small></div>
+    <div class="row"><b>Live data</b><small class="muted">rail pressure, boost, injectors</small></div>
+  </div>
+
+  <div class="card pc dark">
+    <div class="hd"><h3 class="display">One PC</h3><span class="mono" style="color:#9aa0a8">VMs</span></div>
+    <p class="mono" style="margin-top:10px;font-size:16px;color:#9aa0a8">one Windows machine per brand</p>
+    <div class="vm"><span>ODIS</span><span>DiagBox</span><span>XENTRY</span><span>PIWIS</span></div>
+    <p class="mono" style="margin-top:20px;font-size:16px;line-height:1.6;color:#9aa0a8">settings and backups<br>kept per machine</p>
+  </div>
+
+  <div class="card asst">
+    <div class="hd"><h3 class="display">Assistant</h3><span class="mono muted">ranked</span></div>
+    <div class="row one"><b>1. Boost pressure sensor</b><small>test: read live boost</small></div>
+    <div class="row"><b>2. Turbo</b><small>rule out: pull the pressure hose</small></div>
+    <div class="row"><b>3. Wiring</b><small>test: continuity, key on</small></div>
+  </div>
+
+  <span class="arw" style="left: 448px">→</span>
+  <span class="arw" style="left: 868px">→</span>
+
+  <div class="card mem">
+    <div class="hd"><h3 class="display">Workshop memory</h3><span class="rep">PDF report</span></div>
+    <div class="cols">
+      <div class="col"><b>Solved faults</b><small class="muted">the vehicle, its codes and the repair</small></div>
+      <div class="col"><b>Cause and proof</b><small class="muted">what fixed it, the measure that shows it</small></div>
+      <div class="col"><b>Lessons, dated</b><small class="muted">read again before the next diagnosis</small></div>
+    </div>
+    <p class="mono" style="margin-top:22px;font-size:16px;padding:12px 16px;border-radius:12px;background:#f1efe9">
+      example · Vito OM622 · boost pressure · blocked pressure hose, turbo ruled out
+    </p>
+  </div>
+
+  <script>window.ready = true;</script>
+</body>
+</html>

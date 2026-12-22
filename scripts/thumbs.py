@@ -35,6 +35,7 @@ SOURCES = {
     "strata": "portfolio/strata-illustration.webp",
     "local-harness": "harness/overview.webp",
     "signal-bot": "portfolio/signal-bot-illustration.webp",
+    "workshop-assistant": "portfolio/workshop-assistant-illustration.webp",
     "calcpit": "portfolio/calcpit-home.webp",
     "lumber": "portfolio/lumber-three.webp",
     "atandem": "portfolio/atandem-home.webp",
