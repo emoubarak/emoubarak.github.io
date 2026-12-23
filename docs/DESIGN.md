@@ -72,7 +72,8 @@ Refonte du 2026-10-04. Ce fichier dit ce qui est voulu, pour qu'une retouche res
   trop remplie donne une police minuscule). Affichés à leur taille, 28rem au plus, centrés. Le petit « imgflip.com »
   en bas à gauche vient du compte gratuit.
 - Le rendu HTML vers PNG (images de partage, illustrations) passe par `scripts/shoot.py` (Chrome headless).
-- Portrait HD (`public/portrait.webp`, 1024 px) : restauration OpenRouter `openai/gpt-image-2.5-sunburst`,
-  qualité medium, 0,019 $, à partir de `profile-picture.webp`. Prompt : « Restore and upscale this exact
-  photograph to high resolution. It must remain the same photo of the same real person […] Only recover natural
-  photographic detail, skin texture and sharpness. » Fond aplati à `#fc7b42`. Utilisé seulement dans `/kit`.
+- Photo de profil LinkedIn (`public/linkedin-photo.png`, 1200×1200, PNG pleine qualité) : GPT Image 2.6
+  Sunburst via OpenRouter, qualité max, 0,23 $, le 12/12/2026, à partir de ses photos `1785859538813.png` et du
+  portrait au mur végétal, fond crème de la bannière Piktechs. Aperçu 400 px : `public/profile-picture.webp`.
+  Utilisée seulement dans `/kit`. Les bannières LinkedIn Piktechs crème (FR et EN, 3168×792) viennent de
+  `piktechs-site/docs/visuels/linkedin/b-cream{-fr}` et sont listées dans `/kit` sous Piktechs.
