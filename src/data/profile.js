@@ -544,19 +544,19 @@ const allProjects = [
     tags: ['Local LLM', 'AI agents', 'Automation', 'Self-hosted'],
   },
   {
-    title: 'Signal LLM Bot',
-    thumb: `${base}/work/signal-bot.webp`,
+    title: 'LLM Bot',
+    thumb: `${base}/work/llm-bot.webp`,
     thumbAlt: 'Signal group chat where the bot answers when called by name, next to the list of what it can do',
-    subtitle: 'github.com/emoubarak/signal-bot',
+    subtitle: 'github.com/emoubarak/llm-bot',
     categories: ['open-source'],
     categoryLabel: 'Open source',
     role: 'Author',
-    description: 'Bot for Signal group chats, maintained since April 2026 and used by 7 people in one group since October 2026. Called by name in plain language, it summarizes what was said, transcribes voice notes, makes images, searches the web and posts reminders at the time you set. No message is lost while it restarts, and a reminder that came due meanwhile is posted when it is back. Runs in Docker on OpenRouter models, or on a local model with nothing leaving the machine.',
+    description: 'Bot for Signal group chats that also posts WhatsApp deploy notes, maintained since April 2026 and used by 7 people in one group since October 2026. Called by name in plain language, it summarizes what was said, transcribes voice notes, makes images, searches the web and posts reminders at the time you set. No message is lost while it restarts, and a reminder that came due meanwhile is posted when it is back. Runs in Docker on OpenRouter models, or on a local model with nothing leaving the machine.',
     previews: [
-      { label: 'In a group', src: `${base}/portfolio/signal-bot-illustration.webp` },
-      { label: 'Repository', src: `${base}/portfolio/signal-bot-repo.webp` },
+      { label: 'In a group', src: `${base}/portfolio/llm-bot-illustration.webp` },
+      { label: 'Repository', src: `${base}/portfolio/llm-bot-repo.webp` },
     ],
-    url: 'https://github.com/emoubarak/signal-bot',
+    url: 'https://github.com/emoubarak/llm-bot',
     tags: ['Python', 'OpenRouter', 'Tool use', 'Docker'],
   },
   {
@@ -843,7 +843,7 @@ const order = [
   'Workshop Assistant',
   'Vyrion International Consulting', 'Mon Jouet Montessori', 'THE ICON', 'Atandem Agency',
   'Group BW Invest', 'ID Advise', 'Forest Pneus', 'Meca Forest', 'Prestige Auto Ecoservice', 'Central Garage', 'Polymarket Up/Down Lab', 'Local AI Harness',
-  'Signal LLM Bot', 'Altao Discharge Summary Tool', 'Deuspi',
+  'LLM Bot', 'Altao Discharge Summary Tool', 'Deuspi',
 ];
 const rank = (p) => { const i = order.indexOf(p.title); return i === -1 ? order.length : i; };
 for (const p of allProjects) p.category = p.categories[0];
