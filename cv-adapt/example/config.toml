@@ -1,0 +1,23 @@
+# Settings of cv-adapt. Paths are relative to this folder.
+languages = ["en"]
+template = "template-{lang}.tex"           # LaTeX preamble and header; everything before the first \section* is used
+# profile = "../src/data/profile.js"       # optional: a file that must hold the same employers, titles and dates
+
+[adapt]
+core = ["north-api"]                        # facts every resume keeps
+ventures = "own companies"
+education = "Master's degree in computer science, 2014-2019"
+location = '"relocate" if the job is on-site, else "remote"'
+language = '"en"'
+notes = "English"
+
+[anonymize]                                 # removed before a model scores the resume
+names = ["Ada Example"]
+lines = ["ada@example.com"]
+patterns = ['ada-example\S*']
+
+# The model that picks facts and scores resumes. See engine.py for both kinds.
+# [engine]
+# type = "openai"
+# base_url = "http://127.0.0.1:8080/v1"
+# model = "my-model"

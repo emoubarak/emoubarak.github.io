@@ -18,6 +18,7 @@ src/data/harness.js  content and counts of the /harness page (recount them when 
 src/components/      shared components; layouts and styles sit next to them
 public/              files served as is: CV PDFs and their LaTeX sources, images, Open Graph cards
 scripts/             build-cv.sh (recompiles the CV PDFs from public/*.tex with pdfLaTeX); submit-sitemap.js (Search Console and IndexNow after a deploy); image tooling: Open Graph cards, blog covers and memes, portfolio illustrations, LinkedIn banner
+cv-adapt/            the tool that adapts the CV to a job posting, with its own README; its data stays in instance/ (gitignored)
 docs/                design notes and the inputs of the image scripts
 ```
 

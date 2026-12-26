@@ -1,0 +1,24 @@
+# Employers, titles and dates: fixed, never adapted to a posting.
+jobs = ["north"]
+ventures = []
+[location.remote]
+en = "Lyon, open to remote work"
+[location.relocate]
+en = "Lyon, open to relocation"
+[location.public]                           # the exact text of the template, replaced by one of the lines above
+en = "Lyon, remote or relocation"
+[headings]
+en = { summary = "SUMMARY", experience = "EXPERIENCE", projects = "PROJECTS", skills = "SKILLS", education = "EDUCATION" }
+[education]
+en = "Example University, Master's degree in computer science, 2019"
+[entry.north]
+name = "North Logistics"
+url = "https://example.com"
+en = ["Backend Engineer", "Lyon", "Sep 2019 -- Present"]
+stack = ["Python", "PostgreSQL"]
+[skills.programming]
+title = { en = "Programming" }
+items = ["Python", "SQL"]
+[skills.languages]
+title = { en = "Languages" }
+items = ["French (native)", "English"]

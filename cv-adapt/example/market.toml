@@ -1,0 +1,27 @@
+# What collect.py and shortlist.py read and keep. Rules are regular expressions, case ignored unless they start with (?-i).
+max_years = 5
+compare = ["usa", "europe", "france"]
+
+[home]
+zone = "france"                             # a zone of ZONES in collect.py
+remote = 'worldwide|anywhere|europe|emea|france'
+open = []                                   # zones to keep apart when a posting says nothing about visas
+
+[companies]                                 # names as they appear in the careers page address
+ashby = "supabase"
+greenhouse = "gitlab"
+lever = "mistral"
+skip = []
+
+[titles]
+keep = 'engineer|developer'
+drop = '\bmanager\b|intern\b'
+out_of_scope = 'staff|principal'
+
+[families]
+backend = 'back[- ]?end|software engineer'
+
+[skills]
+"Python" = '\bpython\b'
+"PostgreSQL / SQL" = 'postgres|\bsql\b'
+"Go" = '(?-i)\bGo\b'

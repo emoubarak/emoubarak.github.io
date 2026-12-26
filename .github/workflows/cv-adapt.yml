@@ -1,0 +1,18 @@
+name: cv-adapt tests
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ "cv-adapt/**", ".github/workflows/cv-adapt.yml" ]
+  pull_request:
+    paths: [ "cv-adapt/**", ".github/workflows/cv-adapt.yml" ]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest discover -s cv-adapt/tests

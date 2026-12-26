@@ -1,0 +1,33 @@
+# The only source of the resumes: a resume picks ids from here and never writes a sentence.
+# **bold**, ==result==, *italic*, [text](link). proof = where to check it. status = "private" keeps a fact out.
+[summary.main]
+en = "Backend engineer. Five years on logistics software, from the first prototype to daily use in three warehouses."
+
+[fact.north-api]
+entry = "north"
+en = "Built the **stock API** used by three warehouses, with ==no lost order== since launch"
+skills = ["Python", "PostgreSQL / SQL"]
+proof = "north repository, docs/launch.md"
+[fact.north-api-detail]
+entry = "north"
+replaces = "north-api"
+en = "Built the **stock API** (Python, Postgres): idempotent writes and a nightly reconciliation, ==no lost order== since launch"
+skills = ["Python", "PostgreSQL / SQL"]
+proof = "north repository, jobs/reconcile.py"
+[fact.north-budget]
+entry = "north"
+status = "private"
+en = "Managed the hosting budget"
+proof = "internal"
+[fact.tool-labels]
+entry = "projects"
+name = "label-press"
+url = "https://example.com/label-press"
+en = "prints shipping labels from a spreadsheet; open source"
+stack = "Python"
+skills = ["Python"]
+proof = "public repository"
+
+[forbidden]
+"\\bexpert\\b" = "a word nobody can check"
+"label-press.*million" = "download count never measured"

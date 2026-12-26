@@ -35,3 +35,6 @@ emoubarak.github.io-audits/
 # secrets (Imgflip account for the meme MCP), never committed
 emoubarak.github.io-secrets/
 emoubarak.github.io-runs/
+
+# the owner's data for cv-adapt (facts, journal, postings, resumes), never published
+/instance/
